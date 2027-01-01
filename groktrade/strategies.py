@@ -4,10 +4,22 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 import talib
-from freqtrade.enums import RunMode
-from freqtrade.strategy.interface import IStrategy
 
 from groktrade import config
+
+try:
+    from freqtrade.enums import RunMode
+    from freqtrade.strategy.interface import IStrategy
+    FREQTRADE_AVAILABLE = True
+except Exception:
+    FREQTRADE_AVAILABLE = False
+
+    class RunMode:
+        DRY_RUN = "dry_run"
+
+    class IStrategy:
+        def __init__(self, config: dict) -> None:
+            self.config = config
 
 
 def _cfg() -> dict:
@@ -163,9 +175,14 @@ def build_strategies() -> dict[str, IStrategy]:
 
 def enrich(strategy: IStrategy, df: pd.DataFrame, pair: str) -> pd.DataFrame:
     meta = {"pair": pair}
-    out = strategy.advise_indicators(df.copy(), meta)
-    out = strategy.advise_entry(out, meta)
-    out = strategy.advise_exit(out, meta)
+    if FREQTRADE_AVAILABLE and hasattr(strategy, "advise_indicators"):
+        out = strategy.advise_indicators(df.copy(), meta)
+        out = strategy.advise_entry(out, meta)
+        out = strategy.advise_exit(out, meta)
+        return out
+    out = strategy.populate_indicators(df.copy(), meta)
+    out = strategy.populate_entry_trend(out, meta)
+    out = strategy.populate_exit_trend(out, meta)
     return out
 
 

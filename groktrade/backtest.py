@@ -6,12 +6,22 @@ import time
 
 import numpy as np
 import pandas as pd
-import quantstats as qs
-import vectorbt as vbt
-from skfolio.optimization import HierarchicalRiskParity
 
 from groktrade import config, store
 from groktrade.strategies import build_strategies, enrich
+
+try:
+    import quantstats as qs
+except Exception:
+    qs = None
+try:
+    import vectorbt as vbt
+except Exception:
+    vbt = None
+try:
+    from skfolio.optimization import HierarchicalRiskParity
+except Exception:
+    HierarchicalRiskParity = None
 
 
 def _frame(rows: list[list]) -> pd.DataFrame:
@@ -27,16 +37,65 @@ def _signals(strategy, df: pd.DataFrame, pair: str) -> tuple[pd.Series, pd.Serie
     return entries, exits
 
 
+class _TradeList:
+    def __init__(self, pnls: list[float]) -> None:
+        self._pnls = pnls
+
+    def count(self) -> int:
+        return len(self._pnls)
+
+    @property
+    def pnl(self):
+        return self
+
+    @property
+    def values(self):
+        return np.asarray(self._pnls, dtype=float)
+
+
+class _SimpleBook:
+    """Fee and slippage aware long-only replay used when VectorBT is not installed."""
+
+    def __init__(self, close: pd.Series, entries: pd.Series, exits: pd.Series) -> None:
+        cash = config.STARTING_BALANCE
+        qty = 0.0
+        entry = 0.0
+        pnls: list[float] = []
+        values = []
+        for ts, price in close.items():
+            price = float(price)
+            if qty == 0 and bool(entries.loc[ts]) and price > 0:
+                fill = price * (1 + config.PAPER_SLIPPAGE)
+                qty = (cash * 0.98) / (fill * (1 + config.PAPER_FEE))
+                cash -= qty * fill * (1 + config.PAPER_FEE)
+                entry = fill
+            elif qty > 0 and bool(exits.loc[ts]):
+                fill = price * (1 - config.PAPER_SLIPPAGE)
+                proceeds = qty * fill
+                fee = proceeds * config.PAPER_FEE
+                pnls.append((fill - entry) * qty - fee)
+                cash += proceeds - fee
+                qty = 0.0
+            values.append(cash + qty * price)
+        self._value = pd.Series(values, index=close.index)
+        self.trades = _TradeList(pnls)
+
+    def value(self) -> pd.Series:
+        return self._value
+
+
 def _portfolio(close: pd.Series, entries: pd.Series, exits: pd.Series):
-    return vbt.Portfolio.from_signals(
-        close,
-        entries,
-        exits,
-        fees=config.PAPER_FEE,
-        slippage=config.PAPER_SLIPPAGE,
-        init_cash=config.STARTING_BALANCE,
-        freq="5min",
-    )
+    if vbt is not None:
+        return vbt.Portfolio.from_signals(
+            close,
+            entries,
+            exits,
+            fees=config.PAPER_FEE,
+            slippage=config.PAPER_SLIPPAGE,
+            init_cash=config.STARTING_BALANCE,
+            freq="5min",
+        )
+    return _SimpleBook(close, entries, exits)
 
 
 def _metrics(equity: pd.Series, trades: int, wins: int) -> dict:
@@ -56,6 +115,8 @@ def _metrics(equity: pd.Series, trades: int, wins: int) -> dict:
     vol = 0.0
     mdd = 0.0
     try:
+        if qs is None:
+            raise RuntimeError("quantstats unavailable")
         sharpe = float(qs.stats.sharpe(rets) or 0)
         vol = float(qs.stats.volatility(rets) or 0)
         mdd = float(qs.stats.max_drawdown(equity) or 0)
