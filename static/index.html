@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GROK // TRADING SYSTEM v2.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/hud.css">
+</head>
+<body>
+  <div class="crt" aria-hidden="true"></div>
+  <header class="top">
+    <div class="brand">
+      <div class="logo-lines" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div>
+        <div class="title">GROK // TRADING SYSTEM v2.0</div>
+        <div class="sub" id="modeLine">PAPER · MAINNET LOCKED</div>
+      </div>
+    </div>
+    <div class="counters">
+      <div><span>TOTAL VOLUME</span><b class="odo" data-odo="volume">0</b></div>
+      <div><span>UPDATES / SEC</span><b class="odo" data-odo="ups">0</b></div>
+      <div><span>TRADES</span><b class="odo" data-odo="trades">0</b></div>
+    </div>
+    <div class="clockbox">
+      <div class="tabs">
+        <button id="tabHud" class="on" type="button">HUD</button>
+        <button id="tabDesk" type="button">DESK</button>
+      </div>
+      <div class="clock" id="clock">00:00:00 UTC</div>
+    </div>
+  </header>
+
+  <main id="hud" class="hud">
+    <aside class="col left">
+      <section class="panel">
+        <h2>WALLET</h2>
+        <div class="kv"><span>BAL</span><b class="odo" data-odo="bal">10000</b></div>
+        <div class="kv"><span>PL</span><b class="odo" data-odo="pl">0</b></div>
+        <div class="sqgrid" id="walletGrid"></div>
+      </section>
+      <section class="panel">
+        <h2>AI / AGENTS</h2>
+        <div class="big odo" data-odo="conf">0</div>
+        <div class="sqgrid agents" id="agentGrid"></div>
+      </section>
+      <section class="panel grow">
+        <h2>ENCRYPTION</h2>
+        <div class="marquee" id="hexMarquee"></div>
+      </section>
+    </aside>
+
+    <section class="col center">
+      <div class="panel radar-panel">
+        <h2>DECENTRALIZED SWAP</h2>
+        <canvas id="radar" width="520" height="280"></canvas>
+      </div>
+      <div class="panel torus-panel">
+        <canvas id="torus"></canvas>
+        <div class="torus-label">VOL PULSE <b class="odo" data-odo="vol">0</b></div>
+      </div>
+    </section>
+
+    <aside class="col right">
+      <section class="panel">
+        <h2>GREEK OSCILLATOR</h2>
+        <canvas id="greek" height="110"></canvas>
+      </section>
+      <section class="panel">
+        <h2>ALGO ENGINE</h2>
+        <canvas id="algo" height="90"></canvas>
+      </section>
+      <section class="panel ladder">
+        <h2>SCORE LADDER</h2>
+        <div id="ladder"></div>
+      </section>
+      <section class="panel">
+        <h2>EQUITY // BENCH // AGENTS</h2>
+        <canvas id="multi" height="140"></canvas>
+      </section>
+    </aside>
+
+    <aside class="ticks panel">
+      <h2>TICK FEED</h2>
+      <div id="tickFeed"></div>
+    </aside>
+
+    <section class="bottom">
+      <div class="panel"><h2>NETWORK NODES</h2><canvas id="nodes" height="90"></canvas></div>
+      <div class="panel"><h2>BATCH HASH</h2><div class="marquee" id="hashMarquee"></div></div>
+      <div class="panel wide"><h2>TRADE TAPE</h2><canvas id="tape" height="110"></canvas></div>
+    </section>
+  </main>
+
+  <main id="desk" class="desk hidden">
+    <section class="panel desk-chart">
+      <div class="desk-bar">
+        <h2>CANDLES</h2>
+        <select id="symbolPick"></select>
+      </div>
+      <div id="tvChart"></div>
+    </section>
+    <section class="panel">
+      <h2>OPEN POSITIONS</h2>
+      <div class="table" id="posTable"></div>
+    </section>
+    <section class="panel">
+      <h2>TRADE HISTORY</h2>
+      <div class="table" id="fillTable"></div>
+    </section>
+    <section class="panel">
+      <h2>TRADE JOURNAL</h2>
+      <div class="table" id="journalTable"></div>
+    </section>
+    <section class="panel">
+      <h2>BACKTEST // WALK-FORWARD</h2>
+      <div class="table" id="btTable"></div>
+    </section>
+    <section class="panel">
+      <h2>METRICS</h2>
+      <div class="metrics" id="metricsBox"></div>
+      <p class="comment" id="commentBox"></p>
+      <div class="controls">
+        <input id="adminToken" type="password" autocomplete="off" placeholder="ADMIN TOKEN">
+        <button type="button" data-act="pause">PAUSE</button>
+        <button type="button" data-act="resume">RESUME</button>
+        <button type="button" data-act="kill">KILL</button>
+        <button type="button" data-act="reset">RESET PAPER</button>
+        <button type="button" data-act="mode_paper">PAPER</button>
+        <button type="button" data-act="mode_testnet">TESTNET</button>
+      </div>
+      <p class="hint" id="controlHint">CONTROLS NEED THE ADMIN TOKEN. TESTNET STAYS OFF UNTIL SANDBOX KEYS WORK.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span class="pill">GROK BOT</span>
+    <span class="pill">SIX AGENTS - ONE PROFIT</span>
+    <span class="pill">SPREAD <b class="odo" data-odo="spread">0</b></span>
+    <span class="pill" id="feedPill">FEED —</span>
+    <span class="pill" id="riskPill">RISK 1% / TRADE</span>
+  </footer>
+
+  <script src="/static/vendor/three.min.js"></script>
+  <script src="/static/vendor/lightweight-charts.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

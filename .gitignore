@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+.pglite/
+.env
+*.duckdb
+*.duckdb.wal
+user_data/
+freqtrade_data/
+.pytest_cache/
+feedhandler.log
+*.log

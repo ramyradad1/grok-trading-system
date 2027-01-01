@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS engine_checkpoint (
+  id INTEGER PRIMARY KEY,
+  payload BYTEA NOT NULL,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
