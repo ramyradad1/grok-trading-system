@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T10:52:39Z",
+ "updated_utc": "2027-01-02T10:53:54Z",
  "equity": 735.51,
  "equity_at_entry": true,
  "cash": 735.51,
@@ -30,14 +30,10 @@
   "no-bundle": 1,
   "liquidity>=10k": 82,
   "volume-signal": 12,
-  "no-rebuy-30min": 29
+  "no-rebuy-30min": 29,
+  "lp-locked>=95-not-measured": 1
  },
  "last_skips": [
-  {
-   "ts": 1798881347,
-   "symbol": "Waggle",
-   "check": "liquidity>=10k"
-  },
   {
    "ts": 1798882788,
    "symbol": "EVE",
@@ -82,10 +78,15 @@
    "ts": 1798885461,
    "symbol": "IPO",
    "check": "liquidity>=10k"
+  },
+  {
+   "ts": 1798887234,
+   "symbol": "SliTaz",
+   "check": "lp-locked>=95-not-measured"
   }
  ],
  "gate_last": {
-  "symbol": "AF",
+  "symbol": "SliTaz",
   "checks": {
    "untrusted-metadata": "PASS",
    "slots-full": "PASS",
@@ -100,17 +101,11 @@
   "lp_locked_pct": null,
   "top10_pct": null,
   "tax_pct": null,
-  "liq_usd": 10509.79,
-  "ts": 1798877836
+  "liq_usd": 10077.3,
+  "ts": 1798887234
  },
  "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
  "journal_tail": [
-  "2027-01-02 10:47:26 [Publisher] challenge.json pushed equity $735.51 open 0 commit e9dcd8c7",
-  "2027-01-02 10:48:27 [Scanner] 36 solana tokens surfaced",
-  "2027-01-02 10:48:27 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
-  "2027-01-02 10:48:29 [Publisher] challenge.json pushed equity $735.51 open 0 commit 618e1aa5",
-  "2027-01-02 10:49:30 [Scanner] 36 solana tokens surfaced",
-  "2027-01-02 10:49:30 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
   "2027-01-02 10:49:32 [Publisher] challenge.json pushed equity $735.51 open 0 commit 7d0ca598",
   "2027-01-02 10:50:33 [Scanner] 36 solana tokens surfaced",
   "2027-01-02 10:50:33 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
@@ -119,6 +114,12 @@
   "2027-01-02 10:51:36 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
   "2027-01-02 10:51:38 [Publisher] challenge.json pushed equity $735.51 open 0 commit 7b0cff1e",
   "2027-01-02 10:52:39 [Scanner] 36 solana tokens surfaced",
-  "2027-01-02 10:52:39 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
+  "2027-01-02 10:52:39 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
+  "2027-01-02 10:52:41 [Publisher] challenge.json pushed equity $735.51 open 0 commit 4e5824ad",
+  "2027-01-02 10:53:42 [Scanner] 36 solana tokens surfaced",
+  "2027-01-02 10:53:54 [RugCheckAPI] unreachable/no-data 2JgM3ZW2: HTTPSConnectionPool(host='api.rugcheck.xyz', port=443): Read timed out. (read timeout=12) -> NOT_MEASURED",
+  "2027-01-02 10:53:54 [Gate6] SliTaz pass=False stopping=lp-locked>=95-not-measured checks={'untrusted-metadata': 'PASS', 'slots-full': 'PASS', 'lp-locked>=95': 'NOT_MEASURED', 'mint-revoked': 'NOT_MEASURED', 'freeze-revoked': 'NOT_MEASURED', 'top10<20': 'NOT_MEASURED', 'tax<5': 'NOT_MEASURED', 'liq>=20k-recorded': 'FAIL', 'no-bundle': 'NOT_MEASURED'} lp=None top10=None tax=None liq=10077.3 crowd_sell_m5=58.9",
+  "2027-01-02 10:53:54 [SkipLog] SKIP SliTaz stopping=lp-locked>=95-not-measured {'untrusted-metadata': 'PASS', 'slots-full': 'PASS', 'lp-locked>=95': 'NOT_MEASURED', 'mint-revoked': 'NOT_MEASURED', 'freeze-revoked': 'NOT_MEASURED', 'top10<20': 'NOT_MEASURED', 'tax<5': 'NOT_MEASURED', 'liq>=20k-recorded': 'FAIL', 'no-bundle': 'NOT_MEASURED'}",
+  "2027-01-02 10:53:54 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
  ]
 }
