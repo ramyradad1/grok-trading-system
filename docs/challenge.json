@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T08:44:26Z",
+ "updated_utc": "2027-01-02T08:45:30Z",
  "equity": 735.51,
  "equity_at_entry": true,
  "cash": 735.51,
@@ -30,14 +30,9 @@
   "no-bundle": 1,
   "liquidity>=10k": 72,
   "volume-signal": 9,
-  "no-rebuy-30min": 26
+  "no-rebuy-30min": 27
  },
  "last_skips": [
-  {
-   "ts": 1798878902,
-   "symbol": "7orVKPoK",
-   "check": "no-rebuy-30min"
-  },
   {
    "ts": 1798878964,
    "symbol": "7orVKPoK",
@@ -82,6 +77,11 @@
    "ts": 1798879466,
    "symbol": "7orVKPoK",
    "check": "no-rebuy-30min"
+  },
+  {
+   "ts": 1798879530,
+   "symbol": "7orVKPoK",
+   "check": "no-rebuy-30min"
   }
  ],
  "gate_last": {
@@ -105,10 +105,6 @@
  },
  "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
  "journal_tail": [
-  "2027-01-02 08:41:18 [Scanner] 38 solana tokens surfaced",
-  "2027-01-02 08:41:18 [SkipLog] SKIP 7orVKPoK stopping=no-rebuy-30min ",
-  "2027-01-02 08:41:18 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
-  "2027-01-02 08:41:20 [Publisher] challenge.json pushed equity $735.51 open 0 commit 20377768",
   "2027-01-02 08:42:21 [Scanner] 38 solana tokens surfaced",
   "2027-01-02 08:42:21 [SkipLog] SKIP 7orVKPoK stopping=no-rebuy-30min ",
   "2027-01-02 08:42:21 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
@@ -119,6 +115,10 @@
   "2027-01-02 08:43:25 [Publisher] challenge.json pushed equity $735.51 open 0 commit 565424dd",
   "2027-01-02 08:44:26 [Scanner] 38 solana tokens surfaced",
   "2027-01-02 08:44:26 [SkipLog] SKIP 7orVKPoK stopping=no-rebuy-30min ",
-  "2027-01-02 08:44:26 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
+  "2027-01-02 08:44:26 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
+  "2027-01-02 08:44:29 [Publisher] challenge.json pushed equity $735.51 open 0 commit aba61496",
+  "2027-01-02 08:45:30 [Scanner] 38 solana tokens surfaced",
+  "2027-01-02 08:45:30 [SkipLog] SKIP 7orVKPoK stopping=no-rebuy-30min ",
+  "2027-01-02 08:45:30 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
  ]
 }
