@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T17:17:23Z",
+ "updated_utc": "2027-01-02T17:18:37Z",
  "equity": 735.51,
  "equity_at_entry": true,
  "cash": 735.51,
@@ -29,22 +29,13 @@
  "skip_counts": {
   "no-bundle": 1,
   "liquidity>=10k": 120,
-  "volume-signal": 18,
+  "volume-signal": 19,
   "no-rebuy-30min": 29,
   "lp-locked>=95-not-measured": 3,
-  "fdv<=2M": 1
+  "fdv<=2M": 1,
+  "lp-locked>=95": 1
  },
  "last_skips": [
-  {
-   "ts": 1798908400,
-   "symbol": "SRL",
-   "check": "liquidity>=10k"
-  },
-  {
-   "ts": 1798908780,
-   "symbol": "SPEAKBUILD",
-   "check": "liquidity>=10k"
-  },
   {
    "ts": 1798908780,
    "symbol": "GS3",
@@ -84,36 +75,39 @@
    "ts": 1798910180,
    "symbol": "SPAWN",
    "check": "liquidity>=10k"
+  },
+  {
+   "ts": 1798910316,
+   "symbol": "Grokterminal",
+   "check": "lp-locked>=95"
+  },
+  {
+   "ts": 1798910317,
+   "symbol": "zerocoin",
+   "check": "volume-signal"
   }
  ],
  "gate_last": {
-  "symbol": "MOAB",
+  "symbol": "Grokterminal",
   "checks": {
    "untrusted-metadata": "PASS",
    "slots-full": "PASS",
-   "lp-locked>=95": "NOT_MEASURED",
-   "mint-revoked": "NOT_MEASURED",
-   "freeze-revoked": "NOT_MEASURED",
-   "top10<20": "NOT_MEASURED",
-   "tax<5": "NOT_MEASURED",
-   "liq>=20k-recorded": "FAIL",
-   "no-bundle": "NOT_MEASURED"
+   "lp-locked>=95": "FAIL",
+   "mint-revoked": "PASS",
+   "freeze-revoked": "PASS",
+   "top10<20": "PASS",
+   "tax<5": "PASS",
+   "liq>=20k-recorded": "PASS",
+   "no-bundle": "FAIL"
   },
-  "lp_locked_pct": null,
-  "top10_pct": null,
-  "tax_pct": null,
-  "liq_usd": 15161.16,
-  "ts": 1798907262
+  "lp_locked_pct": 0,
+  "top10_pct": 18.97,
+  "tax_pct": 0,
+  "liq_usd": 20543.9,
+  "ts": 1798910316
  },
  "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
  "journal_tail": [
-  "2027-01-02 17:14:14 [Scanner] 40 solana tokens surfaced",
-  "2027-01-02 17:14:14 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
-  "2027-01-02 17:14:16 [Publisher] challenge.json pushed equity $735.51 open 0 commit db79fda8",
-  "2027-01-02 17:15:16 [Scanner] 41 solana tokens surfaced",
-  "2027-01-02 17:15:17 [Volume] skip GROK5 {'buys_h1': 11780, 'sells_h1': 7521, 'vol_h1': 752950, 'chg_h1_pct': 886, 'crowd_sell_pct_m5': 35.4, 'smart_wallet': 'NOT_MEASURED'}",
-  "2027-01-02 17:15:17 [SkipLog] SKIP GROK5 stopping=volume-signal {'buys_h1': 11780, 'sells_h1': 7521, 'vol_h1': 752950, 'chg_h1_pct': 886, 'crowd_sell_pct_m5': 35.4, 'smart_wallet': 'NOT_MEASURED'}",
-  "2027-01-02 17:15:17 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
   "2027-01-02 17:15:19 [Publisher] challenge.json pushed equity $735.51 open 0 commit 15e1b211",
   "2027-01-02 17:16:20 [Scanner] 41 solana tokens surfaced",
   "2027-01-02 17:16:20 [RugCheck] BLOCK SPAWN failed=['liquidity>=10k'] {'liq': 9134.6, 'fdv': 25414, 'age_min': 5}",
@@ -121,6 +115,13 @@
   "2027-01-02 17:16:20 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
   "2027-01-02 17:16:22 [Publisher] challenge.json pushed equity $735.51 open 0 commit 2df7c39e",
   "2027-01-02 17:17:22 [Scanner] 41 solana tokens surfaced",
-  "2027-01-02 17:17:23 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
+  "2027-01-02 17:17:23 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
+  "2027-01-02 17:17:25 [Publisher] challenge.json pushed equity $735.51 open 0 commit 6409d09d",
+  "2027-01-02 17:18:25 [Scanner] 42 solana tokens surfaced",
+  "2027-01-02 17:18:36 [Gate6] Grokterminal pass=False stopping=lp-locked>=95 checks={'untrusted-metadata': 'PASS', 'slots-full': 'PASS', 'lp-locked>=95': 'FAIL', 'mint-revoked': 'PASS', 'freeze-revoked': 'PASS', 'top10<20': 'PASS', 'tax<5': 'PASS', 'liq>=20k-recorded': 'PASS', 'no-bundle': 'FAIL'} lp=0 top10=18.97 tax=0 liq=20543.9 crowd_sell_m5=43.6",
+  "2027-01-02 17:18:36 [SkipLog] SKIP Grokterminal stopping=lp-locked>=95 {'untrusted-metadata': 'PASS', 'slots-full': 'PASS', 'lp-locked>=95': 'FAIL', 'mint-revoked': 'PASS', 'freeze-revoked': 'PASS', 'top10<20': 'PASS', 'tax<5': 'PASS', 'liq>=20k-recorded': 'PASS', 'no-bundle': 'FAIL'}",
+  "2027-01-02 17:18:37 [Volume] skip zerocoin {'buys_h1': 590, 'sells_h1': 401, 'vol_h1': 110056, 'chg_h1_pct': 561, 'crowd_sell_pct_m5': 41.5, 'smart_wallet': 'NOT_MEASURED'}",
+  "2027-01-02 17:18:37 [SkipLog] SKIP zerocoin stopping=volume-signal {'buys_h1': 590, 'sells_h1': 401, 'vol_h1': 110056, 'chg_h1_pct': 561, 'crowd_sell_pct_m5': 41.5, 'smart_wallet': 'NOT_MEASURED'}",
+  "2027-01-02 17:18:37 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
  ]
 }
