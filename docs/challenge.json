@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T06:38:52Z",
+ "updated_utc": "2027-01-02T06:39:55Z",
  "equity": 815.41,
  "equity_at_entry": true,
  "cash": 815.41,
@@ -20,14 +20,9 @@
  "skip_counts": {
   "no-bundle": 1,
   "liquidity>=10k": 55,
-  "volume-signal": 7
+  "volume-signal": 8
  },
  "last_skips": [
-  {
-   "ts": 1798870550,
-   "symbol": "Willow",
-   "check": "volume-signal"
-  },
   {
    "ts": 1798870550,
    "symbol": "HIGHER",
@@ -72,6 +67,11 @@
    "ts": 1798871493,
    "symbol": "BTC",
    "check": "liquidity>=10k"
+  },
+  {
+   "ts": 1798871995,
+   "symbol": "GROKBOY",
+   "check": "volume-signal"
   }
  ],
  "gate_last": {
@@ -95,11 +95,6 @@
  },
  "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
  "journal_tail": [
-  "2027-01-02 06:33:40 [Publisher] challenge.json pushed equity $815.41 open 0 commit 89f9cc09",
-  "2027-01-02 06:34:40 [Scanner] 48 solana tokens surfaced",
-  "2027-01-02 06:34:40 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
-  "2027-01-02 06:34:43 [Publisher] challenge.json pushed equity $815.41 open 0 commit 0da8d023",
-  "2027-01-02 06:35:43 [Scanner] 48 solana tokens surfaced",
   "2027-01-02 06:35:43 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
   "2027-01-02 06:35:45 [Publisher] challenge.json pushed equity $815.41 open 0 commit 835f9a8a",
   "2027-01-02 06:36:46 [Scanner] 48 solana tokens surfaced",
@@ -109,6 +104,11 @@
   "2027-01-02 06:37:49 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
   "2027-01-02 06:37:51 [Publisher] challenge.json pushed equity $815.41 open 0 commit d39a7557",
   "2027-01-02 06:38:52 [Scanner] 48 solana tokens surfaced",
-  "2027-01-02 06:38:52 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0"
+  "2027-01-02 06:38:52 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
+  "2027-01-02 06:38:54 [Publisher] challenge.json pushed equity $815.41 open 0 commit 32f34050",
+  "2027-01-02 06:39:54 [Scanner] 48 solana tokens surfaced",
+  "2027-01-02 06:39:55 [Volume] skip GROKBOY {'buys_h1': 7972, 'sells_h1': 8601, 'vol_h1': 355421, 'chg_h1_pct': 180, 'crowd_sell_pct_m5': 54.5, 'smart_wallet': 'NOT_MEASURED'}",
+  "2027-01-02 06:39:55 [SkipLog] SKIP GROKBOY stopping=volume-signal {'buys_h1': 7972, 'sells_h1': 8601, 'vol_h1': 355421, 'chg_h1_pct': 180, 'crowd_sell_pct_m5': 54.5, 'smart_wallet': 'NOT_MEASURED'}",
+  "2027-01-02 06:39:55 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0"
  ]
 }
