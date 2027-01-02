@@ -80,6 +80,8 @@ def verify_session_value(value: str) -> bool:
 
 
 def session_valid(request: Request) -> bool:
+    if config.published() and not password_configured():
+        return False
     raw = request.cookies.get(COOKIE_NAME) or ""
     return verify_session_value(raw)
 
@@ -103,7 +105,8 @@ def clear_session_cookie(response: Response, request: Request) -> None:
 
 
 def public_auth_status(request: Request) -> dict[str, Any]:
+    configured = password_configured()
     return {
-        "logged_in": session_valid(request),
-        "password_configured": password_configured(),
+        "logged_in": configured and session_valid(request),
+        "password_configured": configured,
     }

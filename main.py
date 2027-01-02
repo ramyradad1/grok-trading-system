@@ -36,6 +36,9 @@ app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 
 def _client(request: Request) -> str:
+    """Rate-limit / lockout key. On published apps, use the connection peer only (no client XFF)."""
+    if config.published():
+        return request.client.host if request.client else "unknown"
     fwd = (request.headers.get("x-forwarded-for") or "").split(",")[0].strip()
     if fwd:
         return fwd
@@ -86,9 +89,7 @@ def _clear_admin_failures(request: Request) -> None:
 
 
 def _require_admin(request: Request) -> JSONResponse | None:
-    """Require a valid HttpOnly session cookie. Lockout applies to login, not every cookie miss."""
-    if session_auth.session_valid(request):
-        return None
+    """Require TRADING_ADMIN_PASSWORD on the host, then a valid HttpOnly session cookie."""
     if not session_auth.password_configured():
         return JSONResponse(
             {
@@ -99,6 +100,8 @@ def _require_admin(request: Request) -> JSONResponse | None:
             status_code=503,
             headers={"Cache-Control": "no-store"},
         )
+    if session_auth.session_valid(request):
+        return None
     return JSONResponse(
         {"ok": False, "error": "login required", "logged_in": False},
         status_code=401,
@@ -270,6 +273,8 @@ async def settings_llm_save(request: Request):
             keep_existing_key=keep,
         )
         llm.refresh_models()
+    except config.LlmBaseUrlRefused as exc:
+        return JSONResponse({"ok": False, "error": str(exc)}, status_code=400)
     except Exception as exc:
         return JSONResponse({"ok": False, "error": f"save failed: {type(exc).__name__}"}, status_code=500)
     return JSONResponse(
@@ -305,6 +310,8 @@ async def settings_llm_test(request: Request):
                 fast_model=str(body.get("fast_model") or settings_store.public_view()["fast_model"]),
                 keep_existing_key=keep,
             )
+        except config.LlmBaseUrlRefused as exc:
+            return JSONResponse({"ok": False, "error": str(exc)}, status_code=400)
         except Exception as exc:
             return JSONResponse({"ok": False, "error": f"save failed: {type(exc).__name__}"}, status_code=500)
     result = llm.test_connection()

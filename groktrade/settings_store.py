@@ -86,9 +86,10 @@ def save(*, api_key: str | None, base_url: str, model: str, fast_model: str, kee
         elif not keep_existing_key and api_key is not None and str(api_key).strip() == "":
             # Explicit clear only when client sends empty and keep_existing_key is False.
             key = ""
+        safe_base = config.normalize_llm_base_url(base_url or config.LLM_BASE_URL_DEFAULT)
         payload = {
             "api_key": key,
-            "base_url": (base_url or config.LLM_BASE_URL_DEFAULT).strip().rstrip("/") or config.LLM_BASE_URL_DEFAULT,
+            "base_url": safe_base,
             "model": (model or config.LLM_MODEL_DEFAULT).strip() or config.LLM_MODEL_DEFAULT,
             "fast_model": (fast_model or config.LLM_FAST_MODEL_DEFAULT).strip() or config.LLM_FAST_MODEL_DEFAULT,
         }
@@ -134,7 +135,11 @@ def effective_api_key() -> str:
 
 def effective_base_url() -> str:
     data = load()
-    return str(data.get("base_url") or config.env("LLM_BASE_URL") or config.LLM_BASE_URL_DEFAULT).rstrip("/")
+    raw = str(data.get("base_url") or config.env("LLM_BASE_URL") or config.LLM_BASE_URL_DEFAULT)
+    try:
+        return config.normalize_llm_base_url(raw)
+    except config.LlmBaseUrlRefused:
+        return config.normalize_llm_base_url(config.LLM_BASE_URL_DEFAULT)
 
 
 def effective_model() -> str:
