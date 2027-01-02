@@ -20,6 +20,18 @@ body {
   background-size: 28px 28px;
   overflow: hidden;
 }
+/* Never uppercase form fields — mixed-case passwords must type as entered. */
+input,
+textarea,
+select,
+input[type="password"],
+input[type="text"],
+input[type="url"],
+input[type="email"] {
+  text-transform: none !important;
+  letter-spacing: normal;
+  font-variant: normal;
+}
 .crt {
   pointer-events: none;
   position: fixed; inset: 0; z-index: 20;

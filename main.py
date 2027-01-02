@@ -154,10 +154,10 @@ async def login(request: Request):
         body = {}
     if not isinstance(body, dict):
         body = {}
+    # Exact password string from JSON — never trim / case-fold.
     password = body.get("password")
-    if password is None:
-        password = ""
-    password = str(password)  # allow any symbols; only reject empty
+    if not isinstance(password, str):
+        password = "" if password is None else str(password)
     if password == "":
         return JSONResponse({"ok": False, "error": "password required"}, status_code=400)
     if not session_auth.password_matches(password):

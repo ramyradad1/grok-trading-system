@@ -28,18 +28,18 @@ def password_configured() -> bool:
 
 
 def password_matches(submitted: str) -> bool:
+    """Exact UTF-8 byte match to TRADING_ADMIN_PASSWORD. No trim/case fold."""
     expected = admin_password()
-    if not expected or submitted is None:
+    if expected == "" or submitted is None:
         return False
-    # No format/length validation beyond non-empty (caller checks). Exact match.
-    got = str(submitted)
-    if got == "":
+    if not isinstance(submitted, str):
         return False
-    # Constant-time compare; pad lengths via hmac of utf-8 bytes.
-    return hmac.compare_digest(
-        hashlib.sha256(got.encode("utf-8")).digest(),
-        hashlib.sha256(expected.encode("utf-8")).digest(),
-    )
+    if submitted == "":
+        return False
+    # Exact bytes; digest so compare_digest stays constant-time across lengths.
+    got_b = submitted.encode("utf-8")
+    exp_b = expected.encode("utf-8")
+    return hmac.compare_digest(hashlib.sha256(got_b).digest(), hashlib.sha256(exp_b).digest())
 
 
 def _signing_key() -> bytes:

@@ -15,18 +15,28 @@
       <div class="logo-lines" aria-hidden="true"><i></i><i></i><i></i></div>
       <div>
         <div class="title">ADMIN LOGIN</div>
-        <div class="sub">PASSWORD FROM APP SECRET TRADING_ADMIN_PASSWORD</div>
+        <div class="sub">APP SECRET TRADING_ADMIN_PASSWORD</div>
       </div>
     </div>
     <div class="clockbox"><a class="tab-link" href="/">← HUD</a></div>
   </header>
   <main class="settings-main">
     <section class="panel">
-      <h2>PASSWORD</h2>
-      <p class="hint">Any password you set in App Secrets — symbols like @ are fine. 5 wrong tries locks your IP for 15 minutes.</p>
+      <h2>ADMIN PASSWORD</h2>
+      <p class="hint">Exact match to App Secret TRADING_ADMIN_PASSWORD — mixed case and symbols (e.g. @) are kept as typed. 5 wrong tries locks your IP for 15 minutes.</p>
       <label class="field">
-        <span>PASSWORD</span>
-        <input id="password" type="password" autocomplete="current-password" placeholder="ENTER PASSWORD">
+        <span>ADMIN PASSWORD</span>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          autocapitalize="off"
+          autocorrect="off"
+          spellcheck="false"
+          inputmode="text"
+          placeholder="Admin password"
+        >
       </label>
       <div class="btn-row">
         <button type="button" id="loginBtn" class="primary">LOG IN</button>
@@ -38,8 +48,9 @@
     const $ = (id) => document.getElementById(id);
     const next = new URLSearchParams(location.search).get("next") || "/settings";
     async function go() {
-      const password = $("password").value; // do not trim — spaces/symbols are part of the secret if set
-      if (!password) { $("msg").textContent = "PASSWORD REQUIRED"; return; }
+      // Exact value from the field — no trim, no upper/lower.
+      const password = $("password").value;
+      if (password === "") { $("msg").textContent = "PASSWORD REQUIRED"; return; }
       $("msg").textContent = "…";
       const res = await fetch("/api/login", {
         method: "POST",

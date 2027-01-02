@@ -55,6 +55,13 @@
   font-size: 1rem;
   padding: 0.55rem 0.65rem;
   border-radius: 0;
+  text-transform: none !important;
+  letter-spacing: normal;
+  font-variant: normal;
+}
+.field input[type="password"] {
+  text-transform: none !important;
+  -webkit-text-security: disc;
 }
 
 .field small {
