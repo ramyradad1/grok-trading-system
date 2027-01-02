@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T12:00:29Z",
+ "updated_utc": "2027-01-02T16:16:25Z",
  "equity": 735.51,
  "equity_at_entry": true,
  "cash": 735.51,
@@ -107,20 +107,20 @@
  },
  "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
  "journal_tail": [
-  "2027-01-02 11:55:16 [Publisher] challenge.json pushed equity $735.51 open 0 commit 6e490d88",
-  "2027-01-02 11:56:17 [Scanner] 36 solana tokens surfaced",
-  "2027-01-02 11:56:17 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
-  "2027-01-02 11:56:20 [Publisher] challenge.json pushed equity $735.51 open 0 commit 71857c3f",
-  "2027-01-02 11:57:20 [Scanner] 36 solana tokens surfaced",
-  "2027-01-02 11:57:20 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
-  "2027-01-02 11:57:22 [Publisher] challenge.json pushed equity $735.51 open 0 commit a375d643",
-  "2027-01-02 11:58:23 [Scanner] 36 solana tokens surfaced",
-  "2027-01-02 11:58:23 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
-  "2027-01-02 11:58:25 [Publisher] challenge.json pushed equity $735.51 open 0 commit ed2be47a",
-  "2027-01-02 11:59:26 [Scanner] 36 solana tokens surfaced",
-  "2027-01-02 11:59:26 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
-  "2027-01-02 11:59:28 [Publisher] challenge.json pushed equity $735.51 open 0 commit 6746ccf6",
-  "2027-01-02 12:00:29 [Scanner] 36 solana tokens surfaced",
-  "2027-01-02 12:00:29 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
+  "2027-01-02 12:00:32 [Publisher] challenge.json pushed equity $735.51 open 0 commit 44c81fd8",
+  "2027-01-02 12:01:32 [Scanner] 36 solana tokens surfaced",
+  "2027-01-02 12:01:32 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
+  "2027-01-02 12:01:34 [Publisher] publish failed (loop continues): list index out of range",
+  "2027-01-02 16:15:04 [Publisher] publish failed (loop continues): list index out of range",
+  "2027-01-02 16:15:04 [Scanner] /token-profiles/latest/v1 failed: HTTPSConnectionPool(host='api.dexscreener.com', port=443): Max retries exceeded with url: /token-profiles/latest/v1 (Caused by SSLError(SSLError(1, '[SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1000)')))",
+  "2027-01-02 16:15:04 [Scanner] /token-boosts/latest/v1 failed: HTTPSConnectionPool(host='api.dexscreener.com', port=443): Max retries exceeded with url: /token-boosts/latest/v1 (Caused by SSLError(SSLError(1, '[SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1000)')))",
+  "2027-01-02 16:15:04 [Scanner] 0 solana tokens surfaced",
+  "2027-01-02 16:15:04 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
+  "2027-01-02 16:15:04 [Publisher] publish failed (loop continues): list index out of range",
+  "2027-01-02 16:16:04 [Scanner] /token-profiles/latest/v1 failed: HTTPSConnectionPool(host='api.dexscreener.com', port=443): Max retries exceeded with url: /token-profiles/latest/v1 (Caused by SSLError(SSLError(1, '[SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1000)')))",
+  "2027-01-02 16:16:04 [Scanner] /token-boosts/latest/v1 failed: HTTPSConnectionPool(host='api.dexscreener.com', port=443): Max retries exceeded with url: /token-boosts/latest/v1 (Caused by SSLError(SSLError(1, '[SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1000)')))",
+  "2027-01-02 16:16:04 [Scanner] 0 solana tokens surfaced",
+  "2027-01-02 16:16:04 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
+  "2027-01-02 16:16:04 [Publisher] publish failed (loop continues): list index out of range"
  ]
 }
