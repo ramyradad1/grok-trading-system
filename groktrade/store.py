@@ -8,7 +8,24 @@ from pathlib import Path
 import duckdb
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA_DIR = ROOT / "data"
+
+
+def _data_dir() -> Path:
+    """Writable path: repo/data locally; /tmp on published serverless hosts."""
+    if (os.environ.get("CURSOR_APP_ID") or "").strip():
+        return Path("/tmp/groktrade-data")
+    preferred = ROOT / "data"
+    try:
+        preferred.mkdir(parents=True, exist_ok=True)
+        probe = preferred / ".write_probe"
+        probe.write_text("ok", encoding="utf-8")
+        probe.unlink(missing_ok=True)
+        return preferred
+    except Exception:
+        return Path("/tmp/groktrade-data")
+
+
+DATA_DIR = _data_dir()
 DB_PATH = DATA_DIR / "grok.duckdb"
 
 _lock = threading.RLock()
@@ -80,12 +97,18 @@ CREATE TABLE IF NOT EXISTS meta (
 
 
 def connect() -> duckdb.DuckDBPyConnection:
-    global _con
+    global _con, DATA_DIR, DB_PATH
     with _lock:
         if _con is None:
+            DATA_DIR = _data_dir()
+            DB_PATH = DATA_DIR / "grok.duckdb"
             DATA_DIR.mkdir(parents=True, exist_ok=True)
             _restore_checkpoint()
-            _con = duckdb.connect(str(DB_PATH))
+            try:
+                _con = duckdb.connect(str(DB_PATH))
+            except Exception:
+                # Last resort: in-memory DB so the HTTP app still serves.
+                _con = duckdb.connect(":memory:")
             _con.execute(SCHEMA)
         return _con
 

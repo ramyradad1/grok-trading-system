@@ -1068,53 +1068,71 @@ def start() -> None:
     global _scheduler, _broker, _strategies
     if STATE["started"]:
         return
-    store.connect()
-    _restore()
-    _load_seed_lab()
-    _broker = execution.PaperBroker()
-    _restore_paper_positions()
-    _strategies = build_strategies()
-    STATE["weights"] = weights.load()
-    STATE["libs"] = {
-        "freqtrade": _lib_ok("freqtrade"),
-        "vectorbt": _lib_ok("vectorbt"),
-        "quantstats": _lib_ok("quantstats"),
-        "skfolio": _lib_ok("skfolio"),
-    }
     try:
-        llm.refresh_models()
+        store.connect()
+        _restore()
+        _load_seed_lab()
+        _broker = execution.PaperBroker()
+        try:
+            _restore_paper_positions()
+        except Exception as exc:
+            print(f"restore positions: {type(exc).__name__}: {exc}")
+        _strategies = build_strategies()
+        try:
+            STATE["weights"] = weights.load()
+        except Exception:
+            STATE["weights"] = {}
+        STATE["libs"] = {
+            "freqtrade": _lib_ok("freqtrade"),
+            "vectorbt": _lib_ok("vectorbt"),
+            "quantstats": _lib_ok("quantstats"),
+            "skfolio": _lib_ok("skfolio"),
+        }
+        try:
+            llm.refresh_models()
+        except Exception as exc:
+            print(f"llm refresh: {type(exc).__name__}: {exc}")
+        try:
+            registry.refresh()
+        except Exception:
+            pass
+        try:
+            market.start_cryptofeed()
+        except Exception as exc:
+            print(f"cryptofeed: {type(exc).__name__}: {exc}")
+        try:
+            refresh_market()
+            strategy_cycle()
+        except Exception as exc:
+            STATE["error"] = f"startup: {type(exc).__name__}: {exc}"
+            print(STATE["error"])
+        try:
+            STATE["testnet"] = execution.probe_testnet()
+        except Exception as exc:
+            STATE["testnet"] = {"binance_reachable": False, "error": type(exc).__name__}
+        _scheduler = BackgroundScheduler(timezone="UTC")
+        _scheduler.add_job(lambda: _cycle_safe(refresh_market), "interval", seconds=12, id="market")
+        _scheduler.add_job(lambda: _cycle_safe(manage_exits), "interval", seconds=5, id="exits")
+        _scheduler.add_job(lambda: _cycle_safe(strategy_cycle), "interval", seconds=30, id="strategy")
+        _scheduler.add_job(lambda: _cycle_safe(run_backtests), "interval", minutes=30, id="backtest")
+        _scheduler.add_job(lambda: _cycle_safe(run_research_lab), "cron", hour=2, minute=15, id="research_lab")
+        _scheduler.add_job(lambda: _cycle_safe(run_commentary), "interval", minutes=5, id="commentary")
+        _scheduler.add_job(lambda: _cycle_safe(run_whales), "interval", minutes=15, id="whales")
+        _scheduler.add_job(lambda: _cycle_safe(run_meme), "interval", minutes=20, id="meme")
+        _scheduler.add_job(store.checkpoint, "interval", seconds=45, id="checkpoint")
+        _scheduler.add_job(lambda: _cycle_safe(lambda: STATE.update(testnet=execution.probe_testnet())), "interval", minutes=10, id="probe")
+        _scheduler.start()
+        threading.Thread(target=lambda: _cycle_safe(run_backtests), daemon=True).start()
+        threading.Thread(target=lambda: _cycle_safe(run_research_lab), daemon=True).start()
+        threading.Thread(target=lambda: _cycle_safe(run_commentary), daemon=True).start()
+        threading.Thread(target=lambda: _cycle_safe(run_whales), daemon=True).start()
+        threading.Thread(target=lambda: _cycle_safe(run_meme), daemon=True).start()
+        STATE["started"] = True
     except Exception as exc:
-        print(f"llm refresh: {type(exc).__name__}: {exc}")
-    try:
-        registry.refresh()
-    except Exception:
-        pass
-    market.start_cryptofeed()
-    try:
-        refresh_market()
-        strategy_cycle()
-    except Exception as exc:
-        STATE["error"] = f"startup: {type(exc).__name__}: {exc}"
+        # Keep serving static HUD even if background engine cannot start.
+        STATE["error"] = f"start: {type(exc).__name__}: {exc}"
         print(STATE["error"])
-    STATE["testnet"] = execution.probe_testnet()
-    _scheduler = BackgroundScheduler(timezone="UTC")
-    _scheduler.add_job(lambda: _cycle_safe(refresh_market), "interval", seconds=12, id="market")
-    _scheduler.add_job(lambda: _cycle_safe(manage_exits), "interval", seconds=5, id="exits")
-    _scheduler.add_job(lambda: _cycle_safe(strategy_cycle), "interval", seconds=30, id="strategy")
-    _scheduler.add_job(lambda: _cycle_safe(run_backtests), "interval", minutes=30, id="backtest")
-    _scheduler.add_job(lambda: _cycle_safe(run_research_lab), "cron", hour=2, minute=15, id="research_lab")
-    _scheduler.add_job(lambda: _cycle_safe(run_commentary), "interval", minutes=5, id="commentary")
-    _scheduler.add_job(lambda: _cycle_safe(run_whales), "interval", minutes=15, id="whales")
-    _scheduler.add_job(lambda: _cycle_safe(run_meme), "interval", minutes=20, id="meme")
-    _scheduler.add_job(store.checkpoint, "interval", seconds=45, id="checkpoint")
-    _scheduler.add_job(lambda: _cycle_safe(lambda: STATE.update(testnet=execution.probe_testnet())), "interval", minutes=10, id="probe")
-    _scheduler.start()
-    threading.Thread(target=lambda: _cycle_safe(run_backtests), daemon=True).start()
-    threading.Thread(target=lambda: _cycle_safe(run_research_lab), daemon=True).start()
-    threading.Thread(target=lambda: _cycle_safe(run_commentary), daemon=True).start()
-    threading.Thread(target=lambda: _cycle_safe(run_whales), daemon=True).start()
-    threading.Thread(target=lambda: _cycle_safe(run_meme), daemon=True).start()
-    STATE["started"] = True
+        STATE["started"] = True
 
 
 def _lib_ok(name: str) -> bool:

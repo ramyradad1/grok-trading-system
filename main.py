@@ -26,13 +26,20 @@ ADMIN_LOCKOUT_SEC = 15 * 60
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    engine.start()
+    # Never let background startup crash the HTTP handler — / must stay up without secrets.
+    try:
+        engine.start()
+    except Exception as exc:
+        print(f"engine.start deferred/failed: {type(exc).__name__}: {exc}")
     yield
-    engine.stop()
+    try:
+        engine.stop()
+    except Exception:
+        pass
 
 
 app = FastAPI(title=config.APP_NAME, lifespan=lifespan)
-app.mount("/static", StaticFiles(directory=STATIC), name="static")
+app.mount("/static", StaticFiles(directory=str(STATIC)), name="static")
 
 
 def _client(request: Request) -> str:
