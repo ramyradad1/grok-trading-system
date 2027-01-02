@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T17:15:17Z",
+ "updated_utc": "2027-01-02T17:16:20Z",
  "equity": 735.51,
  "equity_at_entry": true,
  "cash": 735.51,
@@ -28,18 +28,13 @@
  "losses": 2,
  "skip_counts": {
   "no-bundle": 1,
-  "liquidity>=10k": 119,
+  "liquidity>=10k": 120,
   "volume-signal": 18,
   "no-rebuy-30min": 29,
   "lp-locked>=95-not-measured": 3,
   "fdv<=2M": 1
  },
  "last_skips": [
-  {
-   "ts": 1798907959,
-   "symbol": "TITV",
-   "check": "liquidity>=10k"
-  },
   {
    "ts": 1798908400,
    "symbol": "SRL",
@@ -84,6 +79,11 @@
    "ts": 1798910117,
    "symbol": "GROK5",
    "check": "volume-signal"
+  },
+  {
+   "ts": 1798910180,
+   "symbol": "SPAWN",
+   "check": "liquidity>=10k"
   }
  ],
  "gate_last": {
@@ -107,11 +107,6 @@
  },
  "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
  "journal_tail": [
-  "2027-01-02 17:12:06 [Scanner] 40 solana tokens surfaced",
-  "2027-01-02 17:12:07 [RugCheck] BLOCK GS3 failed=['liquidity>=10k', 'fdv/liq<=60'] {'liq': 0, 'fdv': 4865.45, 'age_min': 6}",
-  "2027-01-02 17:12:07 [SkipLog] SKIP GS3 stopping=liquidity>=10k {'liq': 0, 'fdv': 4865.45, 'age_min': 6}",
-  "2027-01-02 17:12:07 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
-  "2027-01-02 17:12:09 [Publisher] challenge.json pushed equity $735.51 open 0 commit d4a19b3b",
   "2027-01-02 17:13:10 [Scanner] 40 solana tokens surfaced",
   "2027-01-02 17:13:10 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
   "2027-01-02 17:13:13 [Publisher] challenge.json pushed equity $735.51 open 0 commit 1ef344c6",
@@ -121,6 +116,11 @@
   "2027-01-02 17:15:16 [Scanner] 41 solana tokens surfaced",
   "2027-01-02 17:15:17 [Volume] skip GROK5 {'buys_h1': 11780, 'sells_h1': 7521, 'vol_h1': 752950, 'chg_h1_pct': 886, 'crowd_sell_pct_m5': 35.4, 'smart_wallet': 'NOT_MEASURED'}",
   "2027-01-02 17:15:17 [SkipLog] SKIP GROK5 stopping=volume-signal {'buys_h1': 11780, 'sells_h1': 7521, 'vol_h1': 752950, 'chg_h1_pct': 886, 'crowd_sell_pct_m5': 35.4, 'smart_wallet': 'NOT_MEASURED'}",
-  "2027-01-02 17:15:17 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
+  "2027-01-02 17:15:17 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
+  "2027-01-02 17:15:19 [Publisher] challenge.json pushed equity $735.51 open 0 commit 15e1b211",
+  "2027-01-02 17:16:20 [Scanner] 41 solana tokens surfaced",
+  "2027-01-02 17:16:20 [RugCheck] BLOCK SPAWN failed=['liquidity>=10k'] {'liq': 9134.6, 'fdv': 25414, 'age_min': 5}",
+  "2027-01-02 17:16:20 [SkipLog] SKIP SPAWN stopping=liquidity>=10k {'liq': 9134.6, 'fdv': 25414, 'age_min': 5}",
+  "2027-01-02 17:16:20 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
  ]
 }
