@@ -785,22 +785,25 @@ def run_backtests() -> None:
         mask = report.get("weight_mask") or {}
         masked = {k: (oos.get(k, 0) if mask.get(k, 1) else -1) for k in config.AGENT_IDS}
         STATE["weights"] = weights.adapt(masked, _live_agent_pnl())
-        # Persist seed for published host
-        SEED_PATH.write_text(json.dumps({
-            "ts": report.get("ts"),
-            "backtest": {
-                "oos_sharpe": report.get("oos_sharpe"),
-                "validator": report.get("validator"),
-                "weight_mask": report.get("weight_mask"),
-                "stages": {k: {"stage": v.get("stage"), "reason": v.get("reason")} for k, v in (report.get("stages") or {}).items()},
-                "portfolio": report.get("portfolio"),
-                "caps": report.get("caps"),
-                "heavy_libs": report.get("heavy_libs"),
+        # Persist seed when the filesystem is writable (skip on published read-only roots).
+        try:
+            SEED_PATH.write_text(json.dumps({
                 "ts": report.get("ts"),
-                "reports": report.get("reports"),
-            },
-            "research_lab": STATE.get("research_lab"),
-        }, default=str))
+                "backtest": {
+                    "oos_sharpe": report.get("oos_sharpe"),
+                    "validator": report.get("validator"),
+                    "weight_mask": report.get("weight_mask"),
+                    "stages": {k: {"stage": v.get("stage"), "reason": v.get("reason")} for k, v in (report.get("stages") or {}).items()},
+                    "portfolio": report.get("portfolio"),
+                    "caps": report.get("caps"),
+                    "heavy_libs": report.get("heavy_libs"),
+                    "ts": report.get("ts"),
+                    "reports": report.get("reports"),
+                },
+                "research_lab": STATE.get("research_lab"),
+            }, default=str))
+        except OSError as exc:
+            print(f"seed persist skipped: {type(exc).__name__}: {exc}")
     except Exception as exc:
         STATE["error"] = f"backtest: {type(exc).__name__}: {exc}"
         print(STATE["error"])

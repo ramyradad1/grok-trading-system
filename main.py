@@ -26,11 +26,16 @@ ADMIN_LOCKOUT_SEC = 15 * 60
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Never let background startup crash the HTTP handler — / must stay up without secrets.
-    try:
-        engine.start()
-    except Exception as exc:
-        print(f"engine.start deferred/failed: {type(exc).__name__}: {exc}")
+    # Boot the trading engine off the request path so cold starts can answer / immediately.
+    import threading
+
+    def _boot() -> None:
+        try:
+            engine.start()
+        except Exception as exc:
+            print(f"engine.start deferred/failed: {type(exc).__name__}: {exc}")
+
+    threading.Thread(target=_boot, name="engine-boot", daemon=True).start()
     yield
     try:
         engine.stop()
