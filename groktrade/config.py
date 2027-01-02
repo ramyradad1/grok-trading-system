@@ -169,8 +169,24 @@ def published() -> bool:
     return env("CURSOR_APP_ID") != ""
 
 
+def admin_password() -> str:
+    """Owner-chosen App Secret. Any non-empty string (symbols OK). No format/length rules.
+
+    Does not strip whitespace so the exact secret value is used.
+    """
+    for name in ("TRADING_ADMIN_PASSWORD", "TRADING_ADMIN_TOKEN"):
+        if name not in os.environ:
+            continue
+        raw = os.environ.get(name)
+        if raw is None or raw == "":
+            continue
+        return raw
+    return ""
+
+
 def admin_token() -> str:
-    return env("TRADING_ADMIN_TOKEN")
+    """Legacy alias — prefer admin_password() / session cookie login."""
+    return admin_password()
 
 
 def binance_testnet_keys() -> tuple[str, str]:

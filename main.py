@@ -1,7 +1,6 @@
 """GROK // TRADING SYSTEM v2.0 — paper and testnet only."""
 from __future__ import annotations
 
-import hmac
 import os
 import time
 from collections import defaultdict, deque
@@ -9,15 +8,15 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
-from groktrade import config, engine, llm, settings_store
+from groktrade import config, engine, llm, session_auth, settings_store
 
 ROOT = Path(__file__).resolve().parent
 STATIC = ROOT / "static"
 _hits: dict[str, deque] = defaultdict(deque)
-# Failed admin-auth lockout (public site). Keyed by client IP.
+# Failed password-login lockout (public site). Keyed by client IP.
 _admin_fails: dict[str, deque] = defaultdict(deque)
 _admin_lock_until: dict[str, float] = {}
 ADMIN_FAIL_WINDOW_SEC = 15 * 60
@@ -37,7 +36,6 @@ app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 
 def _client(request: Request) -> str:
-    # Prefer platform forward headers when present; fall back to socket peer.
     fwd = (request.headers.get("x-forwarded-for") or "").split(",")[0].strip()
     if fwd:
         return fwd
@@ -56,7 +54,6 @@ def _rate_ok(request: Request, limit: int = 30) -> bool:
 
 
 def _admin_locked(request: Request) -> tuple[bool, int]:
-    """Return (locked, retry_after_seconds)."""
     ip = _client(request)
     now = time.time()
     until = float(_admin_lock_until.get(ip) or 0)
@@ -69,7 +66,6 @@ def _admin_locked(request: Request) -> tuple[bool, int]:
 
 
 def _register_admin_failure(request: Request) -> int:
-    """Record a failed admin login; may engage lockout. Returns retry_after if locked else 0."""
     ip = _client(request)
     now = time.time()
     bucket = _admin_fails[ip]
@@ -89,50 +85,26 @@ def _clear_admin_failures(request: Request) -> None:
     _admin_lock_until.pop(ip, None)
 
 
-def _admin_ok(request: Request, body_token: str = "") -> bool:
-    expected = config.admin_token()
-    if not expected:
-        return False
-    got = request.headers.get("x-admin-token") or body_token or ""
-    if not got or len(got) != len(expected):
-        return False
-    return hmac.compare_digest(got, expected)
-
-
-def _require_admin(request: Request, body_token: str = "") -> JSONResponse | None:
-    """Return an error response if admin auth fails / locked; None if OK."""
-    locked, retry = _admin_locked(request)
-    if locked:
+def _require_admin(request: Request) -> JSONResponse | None:
+    """Require a valid HttpOnly session cookie. Lockout applies to login, not every cookie miss."""
+    if session_auth.session_valid(request):
+        return None
+    if not session_auth.password_configured():
         return JSONResponse(
-            {"ok": False, "error": "too many failed admin attempts — locked out", "retry_after": retry},
-            status_code=429,
-            headers={"Cache-Control": "no-store", "Retry-After": str(retry)},
-        )
-    if not config.admin_token():
-        return JSONResponse(
-            {"ok": False, "error": "admin token not configured — set TRADING_ADMIN_TOKEN in App Secrets"},
+            {
+                "ok": False,
+                "error": "admin password not configured — set TRADING_ADMIN_PASSWORD in App Secrets",
+                "logged_in": False,
+            },
             status_code=503,
             headers={"Cache-Control": "no-store"},
         )
-    if not _admin_ok(request, body_token):
-        retry = _register_admin_failure(request)
-        if retry:
-            return JSONResponse(
-                {"ok": False, "error": "too many failed admin attempts — locked out", "retry_after": retry},
-                status_code=429,
-                headers={"Cache-Control": "no-store", "Retry-After": str(retry)},
-            )
-        return JSONResponse(
-            {"ok": False, "error": "admin token required"},
-            status_code=401,
-            headers={"Cache-Control": "no-store"},
-        )
-    _clear_admin_failures(request)
-    return None
+    return JSONResponse(
+        {"ok": False, "error": "login required", "logged_in": False},
+        status_code=401,
+        headers={"Cache-Control": "no-store"},
+    )
 
-
-def _admin_denied() -> JSONResponse:
-    return JSONResponse({"ok": False, "error": "admin token required"}, status_code=401, headers={"Cache-Control": "no-store"})
 
 @app.get("/")
 def index():
@@ -144,14 +116,75 @@ def settings_page():
     return FileResponse(STATIC / "settings.html")
 
 
+@app.get("/login")
+def login_page():
+    return FileResponse(STATIC / "login.html")
+
+
 @app.get("/api/health")
 def health():
     return {"ok": True, "mode": engine.STATE["mode"], "mainnet": False, "started": engine.STATE["started"]}
 
 
+@app.get("/api/auth/status")
+def auth_status(request: Request):
+    return JSONResponse(session_auth.public_auth_status(request), headers={"Cache-Control": "no-store"})
+
+
+@app.post("/api/login")
+async def login(request: Request):
+    if not _rate_ok(request, 20):
+        return JSONResponse({"ok": False, "error": "rate limited"}, status_code=429)
+    locked, retry = _admin_locked(request)
+    if locked:
+        return JSONResponse(
+            {"ok": False, "error": "too many failed logins — locked out", "retry_after": retry},
+            status_code=429,
+            headers={"Cache-Control": "no-store", "Retry-After": str(retry)},
+        )
+    if not session_auth.password_configured():
+        return JSONResponse(
+            {"ok": False, "error": "admin password not configured — set TRADING_ADMIN_PASSWORD in App Secrets"},
+            status_code=503,
+            headers={"Cache-Control": "no-store"},
+        )
+    try:
+        body = await request.json()
+    except Exception:
+        body = {}
+    if not isinstance(body, dict):
+        body = {}
+    password = body.get("password")
+    if password is None:
+        password = ""
+    password = str(password)  # allow any symbols; only reject empty
+    if password == "":
+        return JSONResponse({"ok": False, "error": "password required"}, status_code=400)
+    if not session_auth.password_matches(password):
+        retry = _register_admin_failure(request)
+        if retry:
+            return JSONResponse(
+                {"ok": False, "error": "too many failed logins — locked out", "retry_after": retry},
+                status_code=429,
+                headers={"Cache-Control": "no-store", "Retry-After": str(retry)},
+            )
+        return JSONResponse({"ok": False, "error": "wrong password"}, status_code=401, headers={"Cache-Control": "no-store"})
+    _clear_admin_failures(request)
+    resp = JSONResponse({"ok": True, "logged_in": True}, headers={"Cache-Control": "no-store"})
+    session_auth.set_session_cookie(resp, request)
+    return resp
+
+
+@app.post("/api/logout")
+async def logout(request: Request):
+    resp = JSONResponse({"ok": True, "logged_in": False}, headers={"Cache-Control": "no-store"})
+    session_auth.clear_session_cookie(resp, request)
+    return resp
+
+
 @app.get("/api/state")
 def state():
-    # Public dashboard snapshot — engine.snapshot / llm.status never include secrets.
+    # Public dashboard snapshot — never includes secrets.
     return JSONResponse(engine.snapshot(), headers={"Cache-Control": "no-store"})
 
 
@@ -165,20 +198,19 @@ def candles(symbol: str = "BTC/USDT"):
 
 @app.post("/api/control")
 async def control(request: Request):
-    """Admin-only: pause/resume/kill/reset/mode switches. Public callers get 401."""
+    """Admin-only via session cookie. Public callers get 401."""
     if not _rate_ok(request, 12):
         return JSONResponse({"ok": False, "error": "rate limited"}, status_code=429)
+    denied = _require_admin(request)
+    if denied is not None:
+        return denied
     try:
         body = await request.json()
     except Exception:
         body = {}
     if not isinstance(body, dict):
         return JSONResponse({"ok": False, "error": "bad request"}, status_code=400)
-    denied = _require_admin(request, str(body.get("token") or ""))
-    if denied is not None:
-        return denied
     action = str(body.get("action") or "")
-    # Never accept free-form payloads that could place arbitrary orders.
     allowed = {"pause", "resume", "kill", "reset", "mode_paper", "mode_testnet", "mode_hl_testnet"}
     if action not in allowed:
         return JSONResponse({"ok": False, "error": "unknown action"}, status_code=400)
@@ -191,12 +223,10 @@ async def control(request: Request):
 async def settings_llm_get(request: Request):
     if not _rate_ok(request, 30):
         return JSONResponse({"ok": False, "error": "rate limited"}, status_code=429)
-    token = request.headers.get("x-admin-token") or request.query_params.get("token") or ""
-    denied = _require_admin(request, token)
+    denied = _require_admin(request)
     if denied is not None:
         return denied
     view = settings_store.public_view()
-    # Refresh model list when a key exists (settings or secret); never return the key.
     try:
         st = llm.refresh_models()
         view["available_models"] = st.get("available_models") or []
@@ -217,18 +247,17 @@ async def settings_llm_get(request: Request):
 async def settings_llm_save(request: Request):
     if not _rate_ok(request, 12):
         return JSONResponse({"ok": False, "error": "rate limited"}, status_code=429)
+    denied = _require_admin(request)
+    if denied is not None:
+        return denied
     try:
         body = await request.json()
     except Exception:
         body = {}
     if not isinstance(body, dict):
         return JSONResponse({"ok": False, "error": "bad request"}, status_code=400)
-    denied = _require_admin(request, str(body.get("token") or ""))
-    if denied is not None:
-        return denied
     raw_key = body.get("api_key")
     keep = bool(body.get("keep_existing_key", True))
-    # Ignore placeholder / masked submissions so we never overwrite with "sk-…abcd".
     if isinstance(raw_key, str) and ("…" in raw_key or "•" in raw_key or raw_key.strip() == ""):
         raw_key = None
         keep = True
@@ -242,7 +271,6 @@ async def settings_llm_save(request: Request):
         )
         llm.refresh_models()
     except Exception as exc:
-        # Never include exception details that might echo secrets.
         return JSONResponse({"ok": False, "error": f"save failed: {type(exc).__name__}"}, status_code=500)
     return JSONResponse(
         {"ok": True, "settings": settings_store.public_view()},
@@ -254,16 +282,15 @@ async def settings_llm_save(request: Request):
 async def settings_llm_test(request: Request):
     if not _rate_ok(request, 8):
         return JSONResponse({"ok": False, "error": "rate limited"}, status_code=429)
+    denied = _require_admin(request)
+    if denied is not None:
+        return denied
     try:
         body = await request.json()
     except Exception:
         body = {}
     if not isinstance(body, dict):
         body = {}
-    denied = _require_admin(request, str(body.get("token") or ""))
-    if denied is not None:
-        return denied
-    # Optional: save first if fields provided (key only if non-masked).
     if any(k in body for k in ("base_url", "model", "fast_model", "api_key")):
         raw_key = body.get("api_key")
         keep = bool(body.get("keep_existing_key", True))
@@ -281,7 +308,6 @@ async def settings_llm_test(request: Request):
         except Exception as exc:
             return JSONResponse({"ok": False, "error": f"save failed: {type(exc).__name__}"}, status_code=500)
     result = llm.test_connection()
-    # Strip nested status to public fields only (already safe).
     return JSONResponse(
         {
             "ok": bool(result.get("ok")),

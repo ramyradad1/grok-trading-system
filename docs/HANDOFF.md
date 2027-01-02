@@ -68,7 +68,7 @@ Admin controls (DESK tab): header `X-Admin-Token` or body `token` = `TRADING_ADM
 
 | Name | Required | Purpose |
 |------|----------|---------|
-| `TRADING_ADMIN_TOKEN` | yes for controls /settings | Owner-chosen admin password (App Secrets — typed by owner, not generated). 5 fails / 15 min → IP lockout |
+| `TRADING_ADMIN_PASSWORD` | yes for login | Owner-typed App Secret (any non-empty string, symbols OK). Login at `/login` → HttpOnly session cookie. 5 fails / 15 min → IP lockout. Legacy `TRADING_ADMIN_TOKEN` still accepted as fallback. |
 | `BINANCE_TESTNET_API_KEY` | for Binance testnet | Spot testnet trading |
 | `BINANCE_TESTNET_API_SECRET` | for Binance testnet | Spot testnet trading |
 | `BYBIT_TESTNET_API_KEY` | optional | Alternate testnet |
@@ -82,7 +82,7 @@ Admin controls (DESK tab): header `X-Admin-Token` or body `token` = `TRADING_ADM
 | `DATABASE_URL` | platform | Postgres checkpoint when published |
 | `CURSOR_APP_ID` | platform | Set when published |
 
-**Public site:** `/api/control` and `/api/settings/*` require `X-Admin-Token` / body `token`. Public `/api/state` never returns API keys. Settings UI: `/settings`.
+**Public site:** Log in at `/login` with `TRADING_ADMIN_PASSWORD`. Session cookie (`grok_admin_session`, HttpOnly) gates `/api/control` and `/api/settings/*`. Public `/api/state` never returns API keys. Settings UI: `/settings` (redirects to login if needed).
 
 **Do not use / unbound:** `XAI_API_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`.
 

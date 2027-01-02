@@ -540,14 +540,35 @@ async function poll() {
   }
 }
 
+async function refreshAuth() {
+  try {
+    const res = await fetch("/api/auth/status", { credentials: "same-origin" });
+    const data = await res.json();
+    const on = !!data.logged_in;
+    if ($("loginLink")) $("loginLink").classList.toggle("hidden", on);
+    if ($("logoutBtn")) $("logoutBtn").classList.toggle("hidden", !on);
+    if (!on && $("controlHint") && (!$("controlHint").textContent || $("controlHint").textContent.startsWith("OK"))) {
+      $("controlHint").textContent = "LOG IN TO USE CONTROLS. MAINNET REFUSED.";
+    }
+    return on;
+  } catch (_) {
+    return false;
+  }
+}
+
 async function sendControl(action) {
-  const token = $("adminToken").value;
   const res = await fetch("/api/control", {
     method: "POST",
-    headers: { "Content-Type": "application/json", "X-Admin-Token": token },
-    body: JSON.stringify({ action, token }),
+    credentials: "same-origin",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action }),
   });
-  const body = await res.json();
+  const body = await res.json().catch(() => ({}));
+  if (res.status === 401) {
+    $("controlHint").textContent = "LOGIN REQUIRED";
+    location.href = "/login?next=/";
+    return;
+  }
   $("controlHint").textContent = body.ok ? `OK ${action}` : (body.error || "CONTROL FAILED");
 }
 
@@ -575,6 +596,14 @@ function boot() {
   $("tabDesk").onclick = () => showTab("desk");
   if ($("tabMeme")) $("tabMeme").onclick = () => showTab("meme");
   document.querySelectorAll("[data-act]").forEach((btn) => btn.onclick = () => sendControl(btn.dataset.act));
+  if ($("logoutBtn")) {
+    $("logoutBtn").onclick = async () => {
+      await fetch("/api/logout", { method: "POST", credentials: "same-origin" });
+      refreshAuth();
+      $("controlHint").textContent = "LOGGED OUT";
+    };
+  }
+  refreshAuth();
   initTorus();
   clock();
   setInterval(clock, 250);

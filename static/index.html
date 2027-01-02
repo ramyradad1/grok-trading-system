@@ -142,7 +142,8 @@
       <div class="metrics" id="metricsBox"></div>
       <p class="comment" id="commentBox"></p>
       <div class="controls">
-        <input id="adminToken" type="password" autocomplete="off" placeholder="ADMIN TOKEN">
+        <a class="tab-link" href="/login?next=/" id="loginLink">LOG IN</a>
+        <button type="button" id="logoutBtn" class="hidden">LOG OUT</button>
         <button type="button" data-act="pause">PAUSE</button>
         <button type="button" data-act="resume">RESUME</button>
         <button type="button" data-act="kill">KILL</button>
@@ -151,9 +152,9 @@
         <button type="button" data-act="mode_testnet">BINANCE TESTNET</button>
         <button type="button" data-act="mode_hl_testnet">HL TESTNET</button>
       </div>
-      <p class="hint" id="controlHint">CONTROLS NEED THE ADMIN TOKEN. MAINNET REFUSED. PUBLIC VIEWERS CANNOT TRADE OR RESET.</p>
+      <p class="hint" id="controlHint">LOG IN TO USE CONTROLS. MAINNET REFUSED. PUBLIC VIEWERS CANNOT TRADE OR RESET.</p>
       <p class="hint" id="llmHint">LLM: —</p>
-      <p class="hint"><a href="/settings" style="color:inherit">OPEN SETTINGS // LLM</a> (admin token)</p>
+      <p class="hint"><a href="/settings" style="color:inherit">OPEN SETTINGS // LLM</a> (after login)</p>
     </section>
   </main>
 

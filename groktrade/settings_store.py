@@ -23,7 +23,7 @@ def _fernet() -> Fernet:
     # Prefer a durable host secret; fall back to admin-token-derived key for local/dev.
     material = (
         config.env("SETTINGS_ENCRYPTION_KEY")
-        or config.admin_token()
+        or config.admin_password()
         or config.env("CURSOR_APP_ID")
         or "grok-trading-local-dev-only"
     )

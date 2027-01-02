@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LOGIN — GROK TRADING SYSTEM</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/hud.css">
+  <link rel="stylesheet" href="/static/settings.css">
+</head>
+<body class="settings-body">
+  <div class="crt" aria-hidden="true"></div>
+  <header class="top settings-top">
+    <div class="brand">
+      <div class="logo-lines" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div>
+        <div class="title">ADMIN LOGIN</div>
+        <div class="sub">PASSWORD FROM APP SECRET TRADING_ADMIN_PASSWORD</div>
+      </div>
+    </div>
+    <div class="clockbox"><a class="tab-link" href="/">← HUD</a></div>
+  </header>
+  <main class="settings-main">
+    <section class="panel">
+      <h2>PASSWORD</h2>
+      <p class="hint">Any password you set in App Secrets — symbols like @ are fine. 5 wrong tries locks your IP for 15 minutes.</p>
+      <label class="field">
+        <span>PASSWORD</span>
+        <input id="password" type="password" autocomplete="current-password" placeholder="ENTER PASSWORD">
+      </label>
+      <div class="btn-row">
+        <button type="button" id="loginBtn" class="primary">LOG IN</button>
+      </div>
+      <p class="hint" id="msg"></p>
+    </section>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const next = new URLSearchParams(location.search).get("next") || "/settings";
+    async function go() {
+      const password = $("password").value; // do not trim — spaces/symbols are part of the secret if set
+      if (!password) { $("msg").textContent = "PASSWORD REQUIRED"; return; }
+      $("msg").textContent = "…";
+      const res = await fetch("/api/login", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const wait = data.retry_after ? ` · RETRY IN ${data.retry_after}s` : "";
+        $("msg").textContent = (data.error || "LOGIN FAILED") + wait;
+        return;
+      }
+      location.href = next.startsWith("/") ? next : "/settings";
+    }
+    $("loginBtn").addEventListener("click", go);
+    $("password").addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
+    fetch("/api/auth/status", { credentials: "same-origin" })
+      .then((r) => r.json())
+      .then((d) => { if (d.logged_in) location.href = next.startsWith("/") ? next : "/settings"; })
+      .catch(() => {});
+  </script>
+</body>
+</html>

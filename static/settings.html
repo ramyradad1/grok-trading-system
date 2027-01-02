@@ -16,27 +16,17 @@
       <div class="logo-lines" aria-hidden="true"><i></i><i></i><i></i></div>
       <div>
         <div class="title">SETTINGS // LLM</div>
-        <div class="sub">ADMIN TOKEN REQUIRED · KEYS NEVER SHOWN FULL</div>
+        <div class="sub">ADMIN SESSION · KEYS NEVER SHOWN FULL</div>
       </div>
     </div>
     <div class="clockbox">
+      <button type="button" id="logoutBtn" class="tab-link" style="background:transparent;cursor:pointer">LOG OUT</button>
       <a class="tab-link" href="/">← HUD</a>
     </div>
   </header>
 
   <main class="settings-main">
-    <section class="panel settings-gate" id="gatePanel">
-      <h2>UNLOCK</h2>
-      <p class="hint">Public site — desk controls and LLM settings use the admin password you set as App Secret <code>TRADING_ADMIN_TOKEN</code>. After 5 failed attempts your IP is locked for 15 minutes.</p>
-      <label class="field">
-        <span>ADMIN PASSWORD</span>
-        <input id="adminToken" type="password" autocomplete="current-password" placeholder="YOUR TRADING_ADMIN_TOKEN">
-      </label>
-      <button type="button" id="unlockBtn">UNLOCK SETTINGS</button>
-      <p class="hint" id="gateMsg"></p>
-    </section>
-
-    <section class="panel settings-form hidden" id="formPanel">
+    <section class="panel settings-form" id="formPanel">
       <h2>LLM PROVIDER</h2>
       <p class="hint">Saved server-side encrypted. Settings override App Secrets. The full key is never returned to the browser.</p>
 
