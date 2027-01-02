@@ -1,7 +1,9 @@
 """Hard limits and runtime settings. Mainnet trading stays impossible."""
 from __future__ import annotations
 
+import ipaddress
 import os
+from urllib.parse import urlparse
 
 APP_NAME = "GROK // TRADING SYSTEM v2.0"
 
@@ -201,6 +203,46 @@ def bybit_testnet_keys() -> tuple[str, str]:
 LLM_BASE_URL_DEFAULT = "https://api.mwapi.dev/v1"
 LLM_MODEL_DEFAULT = "claude-opus-5"  # debate / research
 LLM_FAST_MODEL_DEFAULT = "claude-sonnet-5"  # frequent cheap calls
+
+# HTTPS-only allowlist for LLM base URLs (settings + runtime). Blocks SSRF to internal hosts.
+LLM_BASE_URL_ALLOWED_HOSTS = frozenset({
+    "api.mwapi.dev",
+    "api.openai.com",
+    "api.anthropic.com",
+    "openrouter.ai",
+    "api.x.ai",
+})
+
+
+class LlmBaseUrlRefused(ValueError):
+    pass
+
+
+def normalize_llm_base_url(raw: str) -> str:
+    """Return stripped https base URL or raise LlmBaseUrlRefused."""
+    url = (raw or LLM_BASE_URL_DEFAULT).strip().rstrip("/")
+    if not url:
+        url = LLM_BASE_URL_DEFAULT
+    parsed = urlparse(url)
+    if parsed.scheme != "https" or not parsed.netloc:
+        raise LlmBaseUrlRefused("LLM base URL must be https with a public hostname")
+    host = (parsed.hostname or "").lower()
+    if not host or host in ("localhost",) or host.endswith(".local"):
+        raise LlmBaseUrlRefused("LLM base URL host not permitted")
+    try:
+        ip = ipaddress.ip_address(host)
+        if not ip.is_global:
+            raise LlmBaseUrlRefused("LLM base URL must not target private or loopback addresses")
+    except ValueError:
+        pass
+    allowed = set(LLM_BASE_URL_ALLOWED_HOSTS)
+    extra = env("LLM_BASE_URL_ALLOW_EXTRA")
+    if extra:
+        allowed.update(h.strip().lower() for h in extra.split(",") if h.strip())
+    if host not in allowed:
+        raise LlmBaseUrlRefused("LLM base URL host not on allowlist")
+    path = (parsed.path or "").rstrip("/")
+    return f"https://{parsed.netloc.lower()}{path}"
 
 
 def llm_base_url() -> str:

@@ -46,7 +46,12 @@
   </main>
   <script>
     const $ = (id) => document.getElementById(id);
-    const next = new URLSearchParams(location.search).get("next") || "/settings";
+    function safeNext(raw) {
+      const d = typeof raw === "string" ? raw : "/settings";
+      if (!d.startsWith("/") || d.startsWith("//") || d.includes("\\") || d.includes(":")) return "/settings";
+      return d;
+    }
+    const next = safeNext(new URLSearchParams(location.search).get("next") || "/settings");
     async function go() {
       // Exact value from the field — no trim, no upper/lower.
       const password = $("password").value;
@@ -64,13 +69,13 @@
         $("msg").textContent = (data.error || "LOGIN FAILED") + wait;
         return;
       }
-      location.href = next.startsWith("/") ? next : "/settings";
+      location.href = next;
     }
     $("loginBtn").addEventListener("click", go);
     $("password").addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
     fetch("/api/auth/status", { credentials: "same-origin" })
       .then((r) => r.json())
-      .then((d) => { if (d.logged_in) location.href = next.startsWith("/") ? next : "/settings"; })
+      .then((d) => { if (d.logged_in) location.href = next; })
       .catch(() => {});
   </script>
 </body>

@@ -15,6 +15,15 @@ function fmt(n, d = 2) {
   return x.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
 }
 
+function esc(s) {
+  return String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 function setOdo(key, value, digits) {
   const el = document.querySelector(`[data-odo="${key}"]`);
   if (!el) return;
@@ -284,7 +293,7 @@ function hashOf(text) {
 
 function renderMarquee(id, lines) {
   const el = $(id);
-  const body = lines.concat(lines).map((l) => `<div>${l}</div>`).join("");
+  const body = lines.concat(lines).map((l) => `<div>${esc(l)}</div>`).join("");
   el.innerHTML = `<div class="track">${body}</div>`;
 }
 
@@ -355,13 +364,13 @@ function renderHud(data) {
   ladder.innerHTML = rows.map((r, i) => `
     <div class="row">
       <span class="blk">${String(i + 1).padStart(2, "0")}</span>
-      <div><div>${r.sym.replace("/USDT", "")} ${fmt(r.px, 2)}</div><div class="gauge"><i style="width:${Math.max(4, r.pct)}%"></i></div></div>
+      <div><div>${esc(r.sym.replace("/USDT", ""))} ${fmt(r.px, 2)}</div><div class="gauge"><i style="width:${Math.max(4, r.pct)}%"></i></div></div>
       <span>${r.pct.toFixed(0)}% SIG</span>
     </div>`).join("");
 
   const feed = $("tickFeed");
   feed.innerHTML = (data.trades || []).slice(0, 18).map((t) =>
-    `<div class="${t.side === "buy" ? "up" : "dn"}"><span>${(t.symbol || "").replace("/USDT", "")}</span><span>${fmt(t.price, 2)}</span></div>`
+    `<div class="${t.side === "buy" ? "up" : "dn"}"><span>${esc((t.symbol || "").replace("/USDT", ""))}</span><span>${fmt(t.price, 2)}</span></div>`
   ).join("");
 
   const rsi = btc.rsi || 50;
@@ -381,34 +390,34 @@ function renderHud(data) {
 function renderDesk(data) {
   const pos = $("posTable");
   pos.innerHTML = (data.positions || []).map((p) =>
-    `<div><span>${p.symbol} ${p.side || "buy"}</span><span>${fmt(p.qty, 5)}</span><span>${fmt(p.entry, 2)}</span><span class="${p.upnl >= 0 ? "up" : "dn"}">${fmt(p.upnl, 2)}</span></div>`
+    `<div><span>${esc(p.symbol)} ${esc(p.side || "buy")}</span><span>${fmt(p.qty, 5)}</span><span>${fmt(p.entry, 2)}</span><span class="${p.upnl >= 0 ? "up" : "dn"}">${fmt(p.upnl, 2)}</span></div>`
   ).join("") || "<div>NO OPEN POSITIONS</div>";
   $("fillTable").innerHTML = (data.fills || []).map((f) =>
-    `<div><span>${f.symbol}</span><span>${f.side}</span><span>${fmt(f.price, 2)}</span><span>${fmt(f.qty, 5)}</span></div>`
+    `<div><span>${esc(f.symbol)}</span><span>${esc(f.side)}</span><span>${fmt(f.price, 2)}</span><span>${fmt(f.qty, 5)}</span></div>`
   ).join("") || "<div>NO FILLS YET</div>";
   $("journalTable").innerHTML = (data.journal || []).map((j) => {
     const debate = j.payload && j.payload.transcript ? String(j.payload.transcript).slice(0, 80) : j.reason;
-    return `<div><span>${j.symbol}</span><span>${j.action}</span><span>${debate}</span><span>${new Date(j.ts).toISOString().slice(11, 19)}</span></div>`;
+    return `<div><span>${esc(j.symbol)}</span><span>${esc(j.action)}</span><span>${esc(debate)}</span><span>${new Date(j.ts).toISOString().slice(11, 19)}</span></div>`;
   }).join("") || "<div>JOURNAL EMPTY</div>";
   const briefs = data.briefs || [];
   $("briefTable").innerHTML = briefs.slice(0, 12).map((b) =>
-    `<div><span>${b.kind || ""}</span><span>${b.role || ""}</span><span>${(b.text || "").slice(0, 90)}</span><span>${b.ts ? new Date(b.ts).toISOString().slice(11, 19) : ""}</span></div>`
+    `<div><span>${esc(b.kind || "")}</span><span>${esc(b.role || "")}</span><span>${esc((b.text || "").slice(0, 90))}</span><span>${b.ts ? new Date(b.ts).toISOString().slice(11, 19) : ""}</span></div>`
   ).join("") || "<div>NO BRIEFS YET</div>";
   $("morningBox").textContent = ((data.morning_report || {}).lines || []).join(" · ") || "";
   const validator = ((data.backtest || {}).validator) || {};
   const reports = ((data.backtest || {}).reports || []);
   $("btTable").innerHTML = Object.keys(validator).length
     ? Object.entries(validator).map(([name, v]) =>
-      `<div><span>${name}</span><span>${v.validated ? "PASS" : "REJECT"}</span><span>OOS ${(v.avg_oos_sharpe ?? "—")}</span><span>stress ${(v.avg_stress_sharpe ?? "—")}</span></div>`
+      `<div><span>${esc(name)}</span><span>${v.validated ? "PASS" : "REJECT"}</span><span>OOS ${esc(v.avg_oos_sharpe ?? "—")}</span><span>stress ${esc(v.avg_stress_sharpe ?? "—")}</span></div>`
     ).join("")
     : (reports.map((r) => {
         const b15 = (((r.agents || {}).breakout15 || {}).out_of_sample) || (((r.agents || {}).trend || {}).out_of_sample) || {});
-        return `<div><span>${r.symbol || ""}</span><span>OOS SH ${b15.sharpe ?? "—"}</span><span>PNL ${b15.total_pnl ?? "—"}</span><span>DD ${b15.max_drawdown ?? "—"}</span></div>`;
+        return `<div><span>${esc(r.symbol || "")}</span><span>OOS SH ${esc(b15.sharpe ?? "—")}</span><span>PNL ${esc(b15.total_pnl ?? "—")}</span><span>DD ${esc(b15.max_drawdown ?? "—")}</span></div>`;
       }).join("") || "<div>BACKTEST RUNNING</div>");
   const stages = ((data.stages || {}).stages) || {};
   $("stageTable").innerHTML = Object.keys(stages).length
     ? Object.entries(stages).map(([name, s]) =>
-      `<div><span>${name}</span><span>${s.stage || "research"}</span><span>${s.reason || ""}</span><span></span></div>`
+      `<div><span>${esc(name)}</span><span>${esc(s.stage || "research")}</span><span>${esc(s.reason || "")}</span><span></span></div>`
     ).join("")
     : "<div>STAGES PENDING</div>";
   const libs = data.libs || ((data.backtest || {}).heavy_libs) || {};
@@ -432,7 +441,7 @@ function renderDesk(data) {
   if ($("labTable")) {
     $("labTable").innerHTML = recent.length
       ? recent.slice(0, 15).map((e) =>
-        `<div><span>${(e.kind || "").slice(0, 18)}</span><span>${(e.verdict || "").slice(0, 18)}</span><span>${(e.hypothesis || "").slice(0, 70)}</span><span>${e.ts ? new Date(e.ts).toISOString().slice(11, 19) : ""}</span></div>`
+        `<div><span>${esc((e.kind || "").slice(0, 18))}</span><span>${esc((e.verdict || "").slice(0, 18))}</span><span>${esc((e.hypothesis || "").slice(0, 70))}</span><span>${e.ts ? new Date(e.ts).toISOString().slice(11, 19) : ""}</span></div>`
       ).join("")
       : "<div>LAB EMPTY — SEED OR NIGHTLY RUN PENDING</div>";
   }
@@ -440,9 +449,9 @@ function renderDesk(data) {
   $("whaleTable").innerHTML = whales.length
     ? whales.map((w) => {
         const fill = (w.fills || [])[0];
-        return `<div><span>${(w.address || "").slice(0, 10)}…</span><span>AV ${w.account_value ?? "—"}</span><span>${fill ? (fill.coin + " " + fill.side) : "no fills"}</span><span>${fill && fill.closedPnl != null ? fill.closedPnl : ""}</span></div>`;
+        return `<div><span>${esc((w.address || "").slice(0, 10))}…</span><span>AV ${esc(w.account_value ?? "—")}</span><span>${fill ? esc(fill.coin + " " + fill.side) : "no fills"}</span><span>${fill && fill.closedPnl != null ? esc(fill.closedPnl) : ""}</span></div>`;
       }).join("")
-    : `<div>${(data.whales || {}).error || "WHALE WATCH LOADING / UNREACHABLE"}</div>`;
+    : `<div>${esc((data.whales || {}).error || "WHALE WATCH LOADING / UNREACHABLE")}</div>`;
   const m = data.metrics || {};
   $("metricsBox").innerHTML = [
     ["EQUITY", fmt(m.equity, 2)], ["PNL", fmt(m.pnl, 2)], ["WIN RATE", fmt((m.win_rate || 0) * 100, 1) + "%"],
@@ -478,12 +487,12 @@ function renderMeme(data) {
   }
   if ($("memeOk")) {
     $("memeOk").innerHTML = (meme.candidates || []).map((c) =>
-      `<div><span>${c.name}</span><span>$${fmt(c.liquidity_usd || 0, 0)}</span><span>${(c.mint || "").slice(0, 8)}…</span><span>OK</span></div>`
+      `<div><span>${esc(c.name)}</span><span>$${fmt(c.liquidity_usd || 0, 0)}</span><span>${esc((c.mint || "").slice(0, 8))}…</span><span>OK</span></div>`
     ).join("") || "<div>NO PASSING CANDIDATES</div>";
   }
   if ($("memeBad")) {
     $("memeBad").innerHTML = (meme.rejected || []).slice(0, 20).map((c) =>
-      `<div><span>${c.name}</span><span>$${(c.liquidity_usd || 0).toFixed?.(0) || c.liquidity_usd}</span><span>${(c.reasons || []).join("; ").slice(0, 60)}</span><span>REJECT</span></div>`
+      `<div><span>${esc(c.name)}</span><span>$${esc((c.liquidity_usd || 0).toFixed?.(0) || c.liquidity_usd)}</span><span>${esc((c.reasons || []).join("; ").slice(0, 60))}</span><span>REJECT</span></div>`
     ).join("") || "<div>NO REJECTS YET</div>";
   }
 }
