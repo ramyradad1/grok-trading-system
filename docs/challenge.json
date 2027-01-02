@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T03:11:02Z",
+ "updated_utc": "2027-01-02T03:12:05Z",
  "equity": 815.41,
  "equity_at_entry": true,
  "cash": 815.41,
@@ -20,14 +20,9 @@
  "skip_counts": {
   "no-bundle": 1,
   "liquidity>=10k": 34,
-  "volume-signal": 3
+  "volume-signal": 4
  },
  "last_skips": [
-  {
-   "ts": 1798856921,
-   "symbol": "IRAN",
-   "check": "volume-signal"
-  },
   {
    "ts": 1798856921,
    "symbol": "$HAVHAV",
@@ -72,6 +67,11 @@
    "ts": 1798859020,
    "symbol": "CLOT",
    "check": "liquidity>=10k"
+  },
+  {
+   "ts": 1798859525,
+   "symbol": "LiveWar",
+   "check": "volume-signal"
   }
  ],
  "gate_last": {
@@ -95,11 +95,6 @@
  },
  "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
  "journal_tail": [
-  "2027-01-02 03:05:48 [Publisher] challenge.json pushed equity $815.41 open 0 commit a98a823d",
-  "2027-01-02 03:06:49 [Scanner] 51 solana tokens surfaced",
-  "2027-01-02 03:06:49 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
-  "2027-01-02 03:06:53 [Publisher] challenge.json pushed equity $815.41 open 0 commit 87699b5e",
-  "2027-01-02 03:07:53 [Scanner] 51 solana tokens surfaced",
   "2027-01-02 03:07:53 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
   "2027-01-02 03:07:56 [Publisher] challenge.json pushed equity $815.41 open 0 commit 5b178617",
   "2027-01-02 03:08:56 [Scanner] 51 solana tokens surfaced",
@@ -109,6 +104,11 @@
   "2027-01-02 03:09:59 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
   "2027-01-02 03:10:02 [Publisher] challenge.json pushed equity $815.41 open 0 commit 828d77d4",
   "2027-01-02 03:11:02 [Scanner] 51 solana tokens surfaced",
-  "2027-01-02 03:11:02 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0"
+  "2027-01-02 03:11:02 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
+  "2027-01-02 03:11:04 [Publisher] challenge.json pushed equity $815.41 open 0 commit 4ef01184",
+  "2027-01-02 03:12:05 [Scanner] 51 solana tokens surfaced",
+  "2027-01-02 03:12:05 [Volume] skip LiveWar {'buys_h1': 5985, 'sells_h1': 6400, 'vol_h1': 533323, 'chg_h1_pct': 854, 'crowd_sell_pct_m5': 47.6, 'smart_wallet': 'NOT_MEASURED'}",
+  "2027-01-02 03:12:05 [SkipLog] SKIP LiveWar stopping=volume-signal {'buys_h1': 5985, 'sells_h1': 6400, 'vol_h1': 533323, 'chg_h1_pct': 854, 'crowd_sell_pct_m5': 47.6, 'smart_wallet': 'NOT_MEASURED'}",
+  "2027-01-02 03:12:05 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0"
  ]
 }
