@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T07:56:09Z",
+ "updated_utc": "2027-01-02T07:57:12Z",
  "equity": 815.41,
  "equity_at_entry": true,
  "cash": 815.41,
@@ -19,15 +19,10 @@
  "losses": 1,
  "skip_counts": {
   "no-bundle": 1,
-  "liquidity>=10k": 68,
+  "liquidity>=10k": 69,
   "volume-signal": 9
  },
  "last_skips": [
-  {
-   "ts": 1798873622,
-   "symbol": "HYDRA",
-   "check": "liquidity>=10k"
-  },
   {
    "ts": 1798873622,
    "symbol": "OUTCOME",
@@ -72,6 +67,11 @@
    "ts": 1798876383,
    "symbol": "NEO",
    "check": "liquidity>=10k"
+  },
+  {
+   "ts": 1798876632,
+   "symbol": "RIG",
+   "check": "liquidity>=10k"
   }
  ],
  "gate_last": {
@@ -95,11 +95,6 @@
  },
  "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
  "journal_tail": [
-  "2027-01-02 07:52:00 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
-  "2027-01-02 07:52:02 [Publisher] challenge.json pushed equity $815.41 open 0 commit c4cb1a85",
-  "2027-01-02 07:53:02 [Scanner] 43 solana tokens surfaced",
-  "2027-01-02 07:53:03 [RugCheck] BLOCK NEO failed=['liquidity>=10k', 'fdv/liq<=60'] {'liq': 0, 'fdv': 9559.68, 'age_min': 139}",
-  "2027-01-02 07:53:03 [SkipLog] SKIP NEO stopping=liquidity>=10k {'liq': 0, 'fdv': 9559.68, 'age_min': 139}",
   "2027-01-02 07:53:03 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
   "2027-01-02 07:53:04 [Publisher] challenge.json pushed equity $815.41 open 0 commit 6654fcb1",
   "2027-01-02 07:54:05 [Scanner] 43 solana tokens surfaced",
@@ -109,6 +104,11 @@
   "2027-01-02 07:55:07 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
   "2027-01-02 07:55:09 [Publisher] challenge.json pushed equity $815.41 open 0 commit c9e44e54",
   "2027-01-02 07:56:09 [Scanner] 43 solana tokens surfaced",
-  "2027-01-02 07:56:09 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0"
+  "2027-01-02 07:56:09 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
+  "2027-01-02 07:56:11 [Publisher] challenge.json pushed equity $815.41 open 0 commit 40d9c7bf",
+  "2027-01-02 07:57:12 [Scanner] 43 solana tokens surfaced",
+  "2027-01-02 07:57:12 [RugCheck] BLOCK RIG failed=['liquidity>=10k', 'age>=5min', 'fdv/liq<=60'] {'liq': 0, 'fdv': 8926.45, 'age_min': 4}",
+  "2027-01-02 07:57:12 [SkipLog] SKIP RIG stopping=liquidity>=10k {'liq': 0, 'fdv': 8926.45, 'age_min': 4}",
+  "2027-01-02 07:57:12 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0"
  ]
 }
