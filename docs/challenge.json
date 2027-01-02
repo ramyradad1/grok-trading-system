@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T07:21:39Z",
+ "updated_utc": "2027-01-02T07:22:42Z",
  "equity": 815.41,
  "equity_at_entry": true,
  "cash": 815.41,
@@ -19,15 +19,10 @@
  "losses": 1,
  "skip_counts": {
   "no-bundle": 1,
-  "liquidity>=10k": 62,
+  "liquidity>=10k": 63,
   "volume-signal": 9
  },
  "last_skips": [
-  {
-   "ts": 1798871493,
-   "symbol": "BTC",
-   "check": "liquidity>=10k"
-  },
   {
    "ts": 1798871995,
    "symbol": "GROKBOY",
@@ -72,6 +67,11 @@
    "ts": 1798874249,
    "symbol": "SAME",
    "check": "liquidity>=10k"
+  },
+  {
+   "ts": 1798874562,
+   "symbol": "Family",
+   "check": "liquidity>=10k"
   }
  ],
  "gate_last": {
@@ -95,11 +95,6 @@
  },
  "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
  "journal_tail": [
-  "2027-01-02 07:17:29 [RugCheck] BLOCK SAME failed=['liquidity>=10k', 'fdv/liq<=60'] {'liq': 0, 'fdv': 9037.8, 'age_min': 6}",
-  "2027-01-02 07:17:29 [SkipLog] SKIP SAME stopping=liquidity>=10k {'liq': 0, 'fdv': 9037.8, 'age_min': 6}",
-  "2027-01-02 07:17:29 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
-  "2027-01-02 07:17:31 [Publisher] challenge.json pushed equity $815.41 open 0 commit ed1b048d",
-  "2027-01-02 07:18:31 [Scanner] 47 solana tokens surfaced",
   "2027-01-02 07:18:31 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
   "2027-01-02 07:18:33 [Publisher] challenge.json pushed equity $815.41 open 0 commit 9a62e001",
   "2027-01-02 07:19:33 [Scanner] 47 solana tokens surfaced",
@@ -109,6 +104,11 @@
   "2027-01-02 07:20:36 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
   "2027-01-02 07:20:38 [Publisher] challenge.json pushed equity $815.41 open 0 commit b7fe9ce6",
   "2027-01-02 07:21:39 [Scanner] 47 solana tokens surfaced",
-  "2027-01-02 07:21:39 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0"
+  "2027-01-02 07:21:39 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
+  "2027-01-02 07:21:41 [Publisher] challenge.json pushed equity $815.41 open 0 commit e69d8ed1",
+  "2027-01-02 07:22:41 [Scanner] 47 solana tokens surfaced",
+  "2027-01-02 07:22:42 [RugCheck] BLOCK Family failed=['liquidity>=10k', 'fdv/liq<=60'] {'liq': 0, 'fdv': 6222.36, 'age_min': 119}",
+  "2027-01-02 07:22:42 [SkipLog] SKIP Family stopping=liquidity>=10k {'liq': 0, 'fdv': 6222.36, 'age_min': 119}",
+  "2027-01-02 07:22:42 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0"
  ]
 }
