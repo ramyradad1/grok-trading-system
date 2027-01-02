@@ -195,8 +195,52 @@ def refresh_models() -> dict:
 
 
 def status() -> dict:
+    """Public-safe LLM status — never includes API keys or secrets."""
     with _lock:
-        return dict(_STATE)
+        out = {
+            "configured": bool(_STATE.get("configured")),
+            "has_key": bool(_STATE.get("has_key")),
+            "base_url": str(_STATE.get("base_url") or ""),
+            "model": str(_STATE.get("model") or ""),
+            "fast_model": str(_STATE.get("fast_model") or ""),
+            "available_models": list(_STATE.get("available_models") or [])[:40],
+            "selected_model": str(_STATE.get("selected_model") or ""),
+            "selected_fast_model": str(_STATE.get("selected_fast_model") or ""),
+            "protocol": str(_STATE.get("protocol") or ""),
+            "ok": bool(_STATE.get("ok")),
+            "mode": str(_STATE.get("mode") or "rules"),
+            "error": str(_STATE.get("error") or "")[:300],
+            "quota": str(_STATE.get("quota") or "")[:200],
+            "last_call_ts": int(_STATE.get("last_call_ts") or 0),
+            "calls": int(_STATE.get("calls") or 0),
+            "fallbacks": int(_STATE.get("fallbacks") or 0),
+        }
+        return out
+
+
+def test_connection() -> dict:
+    """Admin-only: refresh models + one tiny chat. Never returns the key."""
+    st = refresh_models()
+    if not st.get("has_key"):
+        return {"ok": False, "error": "no API key configured", "status": st}
+    result = chat(
+        [
+            {"role": "system", "content": "Reply with exactly: OK"},
+            {"role": "user", "content": "ping"},
+        ],
+        fast=True,
+        max_tokens=16,
+        purpose="settings_test",
+    )
+    return {
+        "ok": bool(result.get("ok")),
+        "error": result.get("error") or "",
+        "quota": result.get("quota") or "",
+        "model": result.get("model") or "",
+        "protocol": result.get("protocol") or "",
+        "mode": result.get("mode") or "",
+        "status": status(),
+    }
 
 
 def _sanitize_user_content(text: str) -> str:

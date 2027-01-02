@@ -1,0 +1,109 @@
+.settings-body {
+  min-height: 100vh;
+  background: var(--bg, #05050A);
+}
+
+.settings-top {
+  position: relative;
+  z-index: 2;
+}
+
+.tab-link {
+  color: var(--cyan, #00FFFF);
+  text-decoration: none;
+  font-family: "VT323", "Share Tech Mono", monospace;
+  font-size: 1.4rem;
+  letter-spacing: 0.08em;
+  border: 1px solid rgba(0, 255, 255, 0.35);
+  padding: 0.35rem 0.8rem;
+}
+
+.settings-main {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 1.5rem auto 3rem;
+  padding: 0 1rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.settings-main .panel {
+  padding: 1.1rem 1.2rem 1.3rem;
+}
+
+.settings-main h2 {
+  margin: 0 0 0.6rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.85rem 0;
+  color: var(--text, #D7F7FF);
+  font-family: "Share Tech Mono", monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+}
+
+.field input,
+.field select {
+  background: rgba(0, 20, 40, 0.85);
+  border: 1px solid rgba(0, 255, 255, 0.35);
+  color: var(--cyan, #00FFFF);
+  font-family: "Share Tech Mono", monospace;
+  font-size: 1rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 0;
+}
+
+.field small {
+  color: var(--gold, #FFB300);
+  margin-left: 0.4rem;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1rem;
+}
+
+.settings-main button {
+  background: transparent;
+  border: 1px solid var(--cyan, #00FFFF);
+  color: var(--cyan, #00FFFF);
+  font-family: "VT323", monospace;
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+}
+
+.settings-main button.primary {
+  border-color: var(--gold, #FFB300);
+  color: var(--gold, #FFB300);
+}
+
+.settings-main button:hover {
+  background: rgba(0, 255, 255, 0.08);
+}
+
+.status-box {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  color: var(--text, #D7F7FF);
+  font-family: "Share Tech Mono", monospace;
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+  min-height: 3rem;
+}
+
+.hidden { display: none !important; }
+
+@media (max-width: 720px) {
+  .btn-row { flex-direction: column; }
+  .settings-main button { width: 100%; }
+}

@@ -188,20 +188,37 @@ LLM_FAST_MODEL_DEFAULT = "claude-sonnet-5"  # frequent cheap calls
 
 
 def llm_base_url() -> str:
-    return env("LLM_BASE_URL") or LLM_BASE_URL_DEFAULT
+    # Settings page overrides env when a value is saved there.
+    try:
+        from groktrade import settings_store
+        return settings_store.effective_base_url()
+    except Exception:
+        return env("LLM_BASE_URL") or LLM_BASE_URL_DEFAULT
 
 
 def llm_api_key() -> str:
-    # Prefer LLM_API_KEY; legacy names kept only as silent fallbacks (not asked on Secrets card).
-    return env("LLM_API_KEY") or env("ANTHROPIC_API_KEY") or env("OPENAI_API_KEY") or env("XAI_API_KEY")
+    # Settings override; then LLM_API_KEY; legacy names as silent fallbacks.
+    try:
+        from groktrade import settings_store
+        return settings_store.effective_api_key()
+    except Exception:
+        return env("LLM_API_KEY") or env("ANTHROPIC_API_KEY") or env("OPENAI_API_KEY") or env("XAI_API_KEY")
 
 
 def llm_model() -> str:
-    return env("LLM_MODEL") or LLM_MODEL_DEFAULT
+    try:
+        from groktrade import settings_store
+        return settings_store.effective_model()
+    except Exception:
+        return env("LLM_MODEL") or LLM_MODEL_DEFAULT
 
 
 def llm_fast_model() -> str:
-    return env("LLM_FAST_MODEL") or LLM_FAST_MODEL_DEFAULT
+    try:
+        from groktrade import settings_store
+        return settings_store.effective_fast_model()
+    except Exception:
+        return env("LLM_FAST_MODEL") or LLM_FAST_MODEL_DEFAULT
 
 
 def llm_key() -> tuple[str, str]:

@@ -15,3 +15,4 @@ httpx
 yfinance==1.9.0
 hyperliquid-python-sdk==0.20.0
 eth-account
+cryptography>=42.0.0

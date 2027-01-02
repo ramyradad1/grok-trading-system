@@ -30,7 +30,7 @@ Working paper-trading desk with live public crypto prices, 7-agent UI, Breakout1
 ### Pending / blockers
 1. **Publish live app** — prior `publish-app` hit host size (~1.5GB with Freqtrade/VectorBT/QuantStats/skfolio transitive deps vs ~500MB function limit). Owner wants all 4 libs **integrated** (results on same dashboard). `requirements.txt` is slim for publish; `requirements-full.txt` has the four. Seed + worker keep results visible. **Republish after size strategy confirmed.**
 2. **Testnet live check** — after publish, verify Binance testnet connection + balance with bound keys (VM often 451/geo-blocked).
-3. **LLM_API_KEY** — owner must add mwapi `sk-…` via Secrets card (optional; rules mode until set).
+3. **LLM_API_KEY** — optional App Secret **or** paste via in-app **`/settings`** (admin-token gated). Settings encrypt at rest and override secrets.
 4. **HYPERLIQUID_TESTNET_PRIVATE_KEY** — optional third venue.
 5. **PR** — branch pushed; Create PR still pending user click on the agent card if not opened.
 6. Rename repo to `grok-trading-system` — only possible in Origin settings if desired (publish-repo will not rename an already-published draft).
@@ -74,12 +74,15 @@ Admin controls (DESK tab): header `X-Admin-Token` or body `token` = `TRADING_ADM
 | `BYBIT_TESTNET_API_KEY` | optional | Alternate testnet |
 | `BYBIT_TESTNET_API_SECRET` | optional | Alternate testnet |
 | `HYPERLIQUID_TESTNET_PRIVATE_KEY` | optional | HL testnet only |
-| `LLM_API_KEY` | optional | mwapi / OpenAI-compatible Claude |
+| `LLM_API_KEY` | optional | mwapi / OpenAI-compatible Claude (overridden by `/settings`) |
 | `LLM_BASE_URL` | optional | default `https://api.mwapi.dev/v1` |
 | `LLM_MODEL` | optional | default `claude-opus-5` |
 | `LLM_FAST_MODEL` | optional | default `claude-sonnet-5` |
+| `SETTINGS_ENCRYPTION_KEY` | optional generated | Fernet material for encrypted LLM settings at rest |
 | `DATABASE_URL` | platform | Postgres checkpoint when published |
 | `CURSOR_APP_ID` | platform | Set when published |
+
+**Public site:** `/api/control` and `/api/settings/*` require `X-Admin-Token` / body `token`. Public `/api/state` never returns API keys. Settings UI: `/settings`.
 
 **Do not use / unbound:** `XAI_API_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`.
 

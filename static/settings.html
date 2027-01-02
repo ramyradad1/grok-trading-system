@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SETTINGS // LLM — GROK TRADING SYSTEM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/hud.css">
+  <link rel="stylesheet" href="/static/settings.css">
+</head>
+<body class="settings-body">
+  <div class="crt" aria-hidden="true"></div>
+  <header class="top settings-top">
+    <div class="brand">
+      <div class="logo-lines" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div>
+        <div class="title">SETTINGS // LLM</div>
+        <div class="sub">ADMIN TOKEN REQUIRED · KEYS NEVER SHOWN FULL</div>
+      </div>
+    </div>
+    <div class="clockbox">
+      <a class="tab-link" href="/">← HUD</a>
+    </div>
+  </header>
+
+  <main class="settings-main">
+    <section class="panel settings-gate" id="gatePanel">
+      <h2>UNLOCK</h2>
+      <p class="hint">Public site — desk controls and LLM settings require the admin token (TRADING_ADMIN_TOKEN).</p>
+      <label class="field">
+        <span>ADMIN TOKEN</span>
+        <input id="adminToken" type="password" autocomplete="current-password" placeholder="PASTE ADMIN TOKEN">
+      </label>
+      <button type="button" id="unlockBtn">UNLOCK SETTINGS</button>
+      <p class="hint" id="gateMsg"></p>
+    </section>
+
+    <section class="panel settings-form hidden" id="formPanel">
+      <h2>LLM PROVIDER</h2>
+      <p class="hint">Saved server-side encrypted. Settings override App Secrets. The full key is never returned to the browser.</p>
+
+      <label class="field">
+        <span>BASE URL</span>
+        <input id="baseUrl" type="url" spellcheck="false" value="https://api.mwapi.dev/v1">
+      </label>
+
+      <label class="field">
+        <span>API KEY <small id="keyMeta"></small></span>
+        <input id="apiKey" type="password" autocomplete="off" placeholder="LEAVE BLANK TO KEEP CURRENT · PASTE TO REPLACE">
+      </label>
+
+      <label class="field">
+        <span>MODEL (DEBATE / RESEARCH)</span>
+        <select id="modelPick"></select>
+      </label>
+
+      <label class="field">
+        <span>FAST MODEL (COMMENTARY)</span>
+        <select id="fastModelPick"></select>
+      </label>
+
+      <div class="btn-row">
+        <button type="button" id="refreshModelsBtn">REFRESH /MODELS</button>
+        <button type="button" id="testBtn">TEST CONNECTION</button>
+        <button type="button" id="saveBtn" class="primary">SAVE</button>
+      </div>
+      <p class="hint" id="formMsg"></p>
+      <pre class="status-box" id="statusBox"></pre>
+    </section>
+  </main>
+
+  <script src="/static/settings.js"></script>
+</body>
+</html>

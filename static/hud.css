@@ -54,7 +54,14 @@ body {
 .counters span { display: block; color: #7aa; font-size: 14px; }
 .counters b, .odo { color: var(--gold); font-size: 28px; text-shadow: 0 0 8px var(--gold); font-weight: 400; }
 .clock { color: var(--cyan); font-size: 26px; text-align: right; text-shadow: 0 0 8px var(--cyan); }
-.tabs { display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 2px; }
+.tabs { display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 2px; align-items: center; }
+.tabs .tab-link {
+  color: var(--cyan);
+  text-decoration: none;
+  border: 1px solid rgba(0,255,255,0.35);
+  padding: 2px 8px;
+  font-size: 16px;
+}
 button, select, input {
   font-family: inherit; text-transform: uppercase; background: #090914; color: var(--cyan);
   border: 1px solid var(--cyan); padding: 2px 8px; cursor: pointer;
