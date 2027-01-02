@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T08:19:22Z",
+ "updated_utc": "2027-01-02T08:20:25Z",
  "equity": 735.51,
  "equity_at_entry": true,
  "cash": 735.51,
@@ -30,14 +30,9 @@
   "no-bundle": 1,
   "liquidity>=10k": 71,
   "volume-signal": 9,
-  "no-rebuy-30min": 2
+  "no-rebuy-30min": 3
  },
  "last_skips": [
-  {
-   "ts": 1798874625,
-   "symbol": "Rabbit",
-   "check": "liquidity>=10k"
-  },
   {
    "ts": 1798874814,
    "symbol": "VIBE",
@@ -82,6 +77,11 @@
    "ts": 1798877962,
    "symbol": "7orVKPoK",
    "check": "no-rebuy-30min"
+  },
+  {
+   "ts": 1798878025,
+   "symbol": "7orVKPoK",
+   "check": "no-rebuy-30min"
   }
  ],
  "gate_last": {
@@ -105,10 +105,6 @@
  },
  "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
  "journal_tail": [
-  "2027-01-02 08:16:03 [Publisher] challenge.json pushed equity $815.41 open 0 commit 2dec72ce",
-  "2027-01-02 08:17:04 [Scanner] 38 solana tokens surfaced",
-  "2027-01-02 08:17:16 [RugCheckAPI] unreachable/no-data 7orVKPoK: HTTPSConnectionPool(host='api.rugcheck.xyz', port=443): Read timed out. (read timeout=12) -> NOT_MEASURED",
-  "2027-01-02 08:17:16 [Gate6] AF pass=True stopping=None checks={'untrusted-metadata': 'PASS', 'slots-full': 'PASS', 'lp-locked>=95': 'NOT_MEASURED', 'mint-revoked': 'NOT_MEASURED', 'freeze-revoked': 'NOT_MEASURED', 'top10<20': 'NOT_MEASURED', 'tax<5': 'NOT_MEASURED', 'liq>=20k-recorded': 'FAIL', 'no-bundle': 'NOT_MEASURED'} lp=None top10=None tax=None liq=10509.79 crowd_sell_m5=41.8",
   "2027-01-02 08:17:16 [Executor] PAPER BUY AF $105.10 @ $0.00003089 liq=$10,510 fdv=$30,863 age=7m {'buys_h1': 1740, 'sells_h1': 1284, 'vol_h1': 42956, 'chg_h1_pct': 31.4, 'crowd_sell_pct_m5': 41.8, 'smart_wallet': 'NOT_MEASURED'}",
   "2027-01-02 08:17:16 [Logger] equity $813.83 cash $710.31 open 1 closed 1 wins 0",
   "2027-01-02 08:17:18 [Publisher] challenge.json pushed equity $813.83 open 1 commit 619155de",
@@ -119,6 +115,10 @@
   "2027-01-02 08:18:21 [Publisher] challenge.json pushed equity $735.51 open 0 commit 2e55afd6",
   "2027-01-02 08:19:22 [Scanner] 38 solana tokens surfaced",
   "2027-01-02 08:19:22 [SkipLog] SKIP 7orVKPoK stopping=no-rebuy-30min ",
-  "2027-01-02 08:19:22 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
+  "2027-01-02 08:19:22 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
+  "2027-01-02 08:19:24 [Publisher] challenge.json pushed equity $735.51 open 0 commit fd83253b",
+  "2027-01-02 08:20:25 [Scanner] 38 solana tokens surfaced",
+  "2027-01-02 08:20:25 [SkipLog] SKIP 7orVKPoK stopping=no-rebuy-30min ",
+  "2027-01-02 08:20:25 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
  ]
 }
