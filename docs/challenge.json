@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T03:17:23Z",
+ "updated_utc": "2027-01-02T06:15:42Z",
  "equity": 815.41,
  "equity_at_entry": true,
  "cash": 815.41,
@@ -95,13 +95,6 @@
  },
  "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
  "journal_tail": [
-  "2027-01-02 03:12:07 [Publisher] challenge.json pushed equity $815.41 open 0 commit e6e3b381",
-  "2027-01-02 03:13:08 [Scanner] 51 solana tokens surfaced",
-  "2027-01-02 03:13:08 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
-  "2027-01-02 03:13:10 [Publisher] challenge.json pushed equity $815.41 open 0 commit d6b2bacd",
-  "2027-01-02 03:14:11 [Scanner] 51 solana tokens surfaced",
-  "2027-01-02 03:14:11 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
-  "2027-01-02 03:14:15 [Publisher] challenge.json pushed equity $815.41 open 0 commit f4b34ab7",
   "2027-01-02 03:15:15 [Scanner] 51 solana tokens surfaced",
   "2027-01-02 03:15:15 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
   "2027-01-02 03:15:19 [Publisher] challenge.json pushed equity $815.41 open 0 commit add8d32d",
@@ -109,6 +102,13 @@
   "2027-01-02 03:16:19 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
   "2027-01-02 03:16:22 [Publisher] challenge.json pushed equity $815.41 open 0 commit 7cb75e32",
   "2027-01-02 03:17:23 [Scanner] 51 solana tokens surfaced",
-  "2027-01-02 03:17:23 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0"
+  "2027-01-02 03:17:23 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
+  "2027-01-02 03:17:25 [Publisher] challenge.json pushed equity $815.41 open 0 commit d61a23aa",
+  "2027-01-02 06:14:09 [Publisher] push failed HTTP 403: {'detail': 'proactivity_read_only_preparation', 'error': 'policy_denied', 'policy': 'hitl_domain_allow_github_com_5795964f', 'rule': 'PUT /repos/ramyradad1/grok-trading-system/contents/docs/challenge.",
+  "2027-01-02 06:14:09 [Scanner] /token-profiles/latest/v1 failed: HTTPSConnectionPool(host='api.dexscreener.com', port=443): Max retries exceeded with url: /token-profiles/latest/v1 (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden')))",
+  "2027-01-02 06:14:09 [Scanner] /token-boosts/latest/v1 failed: HTTPSConnectionPool(host='api.dexscreener.com', port=443): Max retries exceeded with url: /token-boosts/latest/v1 (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden')))",
+  "2027-01-02 06:14:09 [Scanner] 0 solana tokens surfaced",
+  "2027-01-02 06:14:09 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
+  "2027-01-02 06:14:11 [Publisher] push failed HTTP 403: {'detail': 'proactivity_read_only_preparation', 'error': 'policy_denied', 'policy': 'hitl_domain_allow_github_com_5795964f', 'rule': 'PUT /repos/ramyradad1/grok-trading-system/contents/docs/challenge."
  ]
 }
