@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T03:07:53Z",
+ "updated_utc": "2027-01-02T03:08:56Z",
  "equity": 815.41,
  "equity_at_entry": true,
  "cash": 815.41,
@@ -95,9 +95,6 @@
  },
  "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
  "journal_tail": [
-  "2027-01-02 03:03:40 [RugCheck] BLOCK CLOT failed=['liquidity>=10k', 'fdv/liq<=60'] {'liq': 0, 'fdv': 7212.68, 'age_min': 16}",
-  "2027-01-02 03:03:40 [SkipLog] SKIP CLOT stopping=liquidity>=10k {'liq': 0, 'fdv': 7212.68, 'age_min': 16}",
-  "2027-01-02 03:03:40 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
   "2027-01-02 03:03:42 [Publisher] challenge.json pushed equity $815.41 open 0 commit d61d5533",
   "2027-01-02 03:04:43 [Scanner] 51 solana tokens surfaced",
   "2027-01-02 03:04:43 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
@@ -109,6 +106,9 @@
   "2027-01-02 03:06:49 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
   "2027-01-02 03:06:53 [Publisher] challenge.json pushed equity $815.41 open 0 commit 87699b5e",
   "2027-01-02 03:07:53 [Scanner] 51 solana tokens surfaced",
-  "2027-01-02 03:07:53 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0"
+  "2027-01-02 03:07:53 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
+  "2027-01-02 03:07:56 [Publisher] challenge.json pushed equity $815.41 open 0 commit 5b178617",
+  "2027-01-02 03:08:56 [Scanner] 51 solana tokens surfaced",
+  "2027-01-02 03:08:56 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0"
  ]
 }
