@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T16:31:54Z",
+ "updated_utc": "2027-01-02T16:32:57Z",
  "equity": 735.51,
  "equity_at_entry": true,
  "cash": 735.51,
@@ -107,9 +107,6 @@
  },
  "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
  "journal_tail": [
-  "2027-01-02 16:27:42 [Gate6] MOAB pass=False stopping=lp-locked>=95-not-measured checks={'untrusted-metadata': 'PASS', 'slots-full': 'PASS', 'lp-locked>=95': 'NOT_MEASURED', 'mint-revoked': 'NOT_MEASURED', 'freeze-revoked': 'NOT_MEASURED', 'top10<20': 'NOT_MEASURED', 'tax<5': 'NOT_MEASURED', 'liq>=20k-recorded': 'FAIL', 'no-bundle': 'NOT_MEASURED'} lp=None top10=None tax=None liq=15161.16 crowd_sell_m5=37.2",
-  "2027-01-02 16:27:42 [SkipLog] SKIP MOAB stopping=lp-locked>=95-not-measured {'untrusted-metadata': 'PASS', 'slots-full': 'PASS', 'lp-locked>=95': 'NOT_MEASURED', 'mint-revoked': 'NOT_MEASURED', 'freeze-revoked': 'NOT_MEASURED', 'top10<20': 'NOT_MEASURED', 'tax<5': 'NOT_MEASURED', 'liq>=20k-recorded': 'FAIL', 'no-bundle': 'NOT_MEASURED'}",
-  "2027-01-02 16:27:42 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
   "2027-01-02 16:27:44 [Publisher] challenge.json pushed equity $735.51 open 0 commit 3bd5228d",
   "2027-01-02 16:28:44 [Scanner] 39 solana tokens surfaced",
   "2027-01-02 16:28:44 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
@@ -121,6 +118,9 @@
   "2027-01-02 16:30:50 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
   "2027-01-02 16:30:53 [Publisher] challenge.json pushed equity $735.51 open 0 commit c0e84640",
   "2027-01-02 16:31:54 [Scanner] 39 solana tokens surfaced",
-  "2027-01-02 16:31:54 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
+  "2027-01-02 16:31:54 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
+  "2027-01-02 16:31:56 [Publisher] challenge.json pushed equity $735.51 open 0 commit cfa41c07",
+  "2027-01-02 16:32:57 [Scanner] 39 solana tokens surfaced",
+  "2027-01-02 16:32:57 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
  ]
 }
