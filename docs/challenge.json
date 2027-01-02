@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T07:37:22Z",
+ "updated_utc": "2027-01-02T07:38:25Z",
  "equity": 815.41,
  "equity_at_entry": true,
  "cash": 815.41,
@@ -19,15 +19,10 @@
  "losses": 1,
  "skip_counts": {
   "no-bundle": 1,
-  "liquidity>=10k": 65,
+  "liquidity>=10k": 66,
   "volume-signal": 9
  },
  "last_skips": [
-  {
-   "ts": 1798872682,
-   "symbol": "WNN",
-   "check": "liquidity>=10k"
-  },
   {
    "ts": 1798873184,
    "symbol": "Darwin",
@@ -72,6 +67,11 @@
    "ts": 1798874814,
    "symbol": "VIBE",
    "check": "liquidity>=10k"
+  },
+  {
+   "ts": 1798875505,
+   "symbol": "ACN",
+   "check": "liquidity>=10k"
   }
  ],
  "gate_last": {
@@ -95,11 +95,6 @@
  },
  "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
  "journal_tail": [
-  "2027-01-02 07:32:10 [Publisher] challenge.json pushed equity $815.41 open 0 commit 9821295d",
-  "2027-01-02 07:33:11 [Scanner] 44 solana tokens surfaced",
-  "2027-01-02 07:33:11 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
-  "2027-01-02 07:33:14 [Publisher] challenge.json pushed equity $815.41 open 0 commit 2b3b5b0f",
-  "2027-01-02 07:34:14 [Scanner] 44 solana tokens surfaced",
   "2027-01-02 07:34:14 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
   "2027-01-02 07:34:16 [Publisher] challenge.json pushed equity $815.41 open 0 commit 8dcde4f1",
   "2027-01-02 07:35:17 [Scanner] 44 solana tokens surfaced",
@@ -109,6 +104,11 @@
   "2027-01-02 07:36:20 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
   "2027-01-02 07:36:22 [Publisher] challenge.json pushed equity $815.41 open 0 commit 822c55f4",
   "2027-01-02 07:37:22 [Scanner] 44 solana tokens surfaced",
-  "2027-01-02 07:37:22 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0"
+  "2027-01-02 07:37:22 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
+  "2027-01-02 07:37:24 [Publisher] challenge.json pushed equity $815.41 open 0 commit 2c2d33e1",
+  "2027-01-02 07:38:25 [Scanner] 44 solana tokens surfaced",
+  "2027-01-02 07:38:25 [RugCheck] BLOCK ACN failed=['liquidity>=10k', 'age>=5min'] {'liq': 8980.03, 'fdv': 23935, 'age_min': 4}",
+  "2027-01-02 07:38:25 [SkipLog] SKIP ACN stopping=liquidity>=10k {'liq': 8980.03, 'fdv': 23935, 'age_min': 4}",
+  "2027-01-02 07:38:25 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0"
  ]
 }
