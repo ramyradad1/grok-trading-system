@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T07:06:00Z",
+ "updated_utc": "2027-01-02T07:07:02Z",
  "equity": 815.41,
  "equity_at_entry": true,
  "cash": 815.41,
@@ -19,20 +19,10 @@
  "losses": 1,
  "skip_counts": {
   "no-bundle": 1,
-  "liquidity>=10k": 58,
+  "liquidity>=10k": 60,
   "volume-signal": 9
  },
  "last_skips": [
-  {
-   "ts": 1798870552,
-   "symbol": "FAUCAT",
-   "check": "volume-signal"
-  },
-  {
-   "ts": 1798870552,
-   "symbol": "AGIN",
-   "check": "liquidity>=10k"
-  },
   {
    "ts": 1798870552,
    "symbol": "worm",
@@ -72,6 +62,16 @@
    "ts": 1798873184,
    "symbol": "RAT",
    "check": "liquidity>=10k"
+  },
+  {
+   "ts": 1798873622,
+   "symbol": "HYDRA",
+   "check": "liquidity>=10k"
+  },
+  {
+   "ts": 1798873622,
+   "symbol": "OUTCOME",
+   "check": "liquidity>=10k"
   }
  ],
  "gate_last": {
@@ -95,13 +95,6 @@
  },
  "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
  "journal_tail": [
-  "2027-01-02 07:00:49 [Publisher] challenge.json pushed equity $815.41 open 0 commit 958b390f",
-  "2027-01-02 07:01:49 [Scanner] 48 solana tokens surfaced",
-  "2027-01-02 07:01:49 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
-  "2027-01-02 07:01:51 [Publisher] challenge.json pushed equity $815.41 open 0 commit 9d4e2076",
-  "2027-01-02 07:02:52 [Scanner] 48 solana tokens surfaced",
-  "2027-01-02 07:02:52 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
-  "2027-01-02 07:02:54 [Publisher] challenge.json pushed equity $815.41 open 0 commit af9dd03d",
   "2027-01-02 07:03:54 [Scanner] 48 solana tokens surfaced",
   "2027-01-02 07:03:54 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
   "2027-01-02 07:03:56 [Publisher] challenge.json pushed equity $815.41 open 0 commit c46aa06d",
@@ -109,6 +102,13 @@
   "2027-01-02 07:04:57 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
   "2027-01-02 07:04:59 [Publisher] challenge.json pushed equity $815.41 open 0 commit 63317aa3",
   "2027-01-02 07:06:00 [Scanner] 48 solana tokens surfaced",
-  "2027-01-02 07:06:00 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0"
+  "2027-01-02 07:06:00 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
+  "2027-01-02 07:06:02 [Publisher] challenge.json pushed equity $815.41 open 0 commit 36e41283",
+  "2027-01-02 07:07:02 [Scanner] 48 solana tokens surfaced",
+  "2027-01-02 07:07:02 [RugCheck] BLOCK HYDRA failed=['liquidity>=10k', 'age>=5min', 'fdv/liq<=60'] {'liq': 0, 'fdv': 3396.07, 'age_min': 2}",
+  "2027-01-02 07:07:02 [SkipLog] SKIP HYDRA stopping=liquidity>=10k {'liq': 0, 'fdv': 3396.07, 'age_min': 2}",
+  "2027-01-02 07:07:02 [RugCheck] BLOCK OUTCOME failed=['liquidity>=10k', 'age>=5min'] {'liq': 8228.48, 'fdv': 20815, 'age_min': 2}",
+  "2027-01-02 07:07:02 [SkipLog] SKIP OUTCOME stopping=liquidity>=10k {'liq': 8228.48, 'fdv': 20815, 'age_min': 2}",
+  "2027-01-02 07:07:02 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0"
  ]
 }
