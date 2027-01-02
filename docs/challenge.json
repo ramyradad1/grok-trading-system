@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T07:41:33Z",
+ "updated_utc": "2027-01-02T07:42:36Z",
  "equity": 815.41,
  "equity_at_entry": true,
  "cash": 815.41,
@@ -95,9 +95,6 @@
  },
  "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
  "journal_tail": [
-  "2027-01-02 07:38:25 [Scanner] 44 solana tokens surfaced",
-  "2027-01-02 07:38:25 [RugCheck] BLOCK ACN failed=['liquidity>=10k', 'age>=5min'] {'liq': 8980.03, 'fdv': 23935, 'age_min': 4}",
-  "2027-01-02 07:38:25 [SkipLog] SKIP ACN stopping=liquidity>=10k {'liq': 8980.03, 'fdv': 23935, 'age_min': 4}",
   "2027-01-02 07:38:25 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
   "2027-01-02 07:38:27 [Publisher] challenge.json pushed equity $815.41 open 0 commit 0c553f58",
   "2027-01-02 07:39:27 [Scanner] 44 solana tokens surfaced",
@@ -109,6 +106,9 @@
   "2027-01-02 07:41:33 [Scanner] 43 solana tokens surfaced",
   "2027-01-02 07:41:33 [RugCheck] BLOCK ANVIL failed=['liquidity>=10k', 'age>=5min', 'fdv/liq<=60'] {'liq': 0, 'fdv': 4780.07, 'age_min': 4}",
   "2027-01-02 07:41:33 [SkipLog] SKIP ANVIL stopping=liquidity>=10k {'liq': 0, 'fdv': 4780.07, 'age_min': 4}",
-  "2027-01-02 07:41:33 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0"
+  "2027-01-02 07:41:33 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
+  "2027-01-02 07:41:35 [Publisher] challenge.json pushed equity $815.41 open 0 commit 0ca022f9",
+  "2027-01-02 07:42:36 [Scanner] 43 solana tokens surfaced",
+  "2027-01-02 07:42:36 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0"
  ]
 }
