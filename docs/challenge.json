@@ -1,0 +1,114 @@
+{
+ "updated_utc": "2027-01-02T02:45:32Z",
+ "equity": 815.41,
+ "equity_at_entry": true,
+ "cash": 815.41,
+ "open_positions": [],
+ "closed": [
+  {
+   "symbol": "RSD",
+   "pnl": -184.59,
+   "reason": "StopGuard",
+   "exit": 1.208e-06,
+   "entry": 9.158e-05,
+   "cost": 186.98,
+   "ts": 1798843701.5932717
+  }
+ ],
+ "wins": 0,
+ "losses": 1,
+ "skip_counts": {
+  "no-bundle": 1,
+  "liquidity>=10k": 30,
+  "volume-signal": 3
+ },
+ "last_skips": [
+  {
+   "ts": 1798856919,
+   "symbol": "ALEA",
+   "check": "liquidity>=10k"
+  },
+  {
+   "ts": 1798856920,
+   "symbol": "TRENCHBLOX",
+   "check": "liquidity>=10k"
+  },
+  {
+   "ts": 1798856920,
+   "symbol": "Basket",
+   "check": "liquidity>=10k"
+  },
+  {
+   "ts": 1798856920,
+   "symbol": "Backed",
+   "check": "liquidity>=10k"
+  },
+  {
+   "ts": 1798856921,
+   "symbol": "IRAN",
+   "check": "volume-signal"
+  },
+  {
+   "ts": 1798856921,
+   "symbol": "$HAVHAV",
+   "check": "liquidity>=10k"
+  },
+  {
+   "ts": 1798856922,
+   "symbol": "ZOGE",
+   "check": "volume-signal"
+  },
+  {
+   "ts": 1798856985,
+   "symbol": "WarBros",
+   "check": "liquidity>=10k"
+  },
+  {
+   "ts": 1798857741,
+   "symbol": "AFK",
+   "check": "liquidity>=10k"
+  },
+  {
+   "ts": 1798857868,
+   "symbol": "Soldiers",
+   "check": "liquidity>=10k"
+  }
+ ],
+ "gate_last": {
+  "symbol": "WI",
+  "checks": {
+   "untrusted-metadata": "PASS",
+   "slots-full": "PASS",
+   "lp-locked>=95": "PASS",
+   "mint-revoked": "PASS",
+   "freeze-revoked": "PASS",
+   "top10<20": "PASS",
+   "tax<5": "PASS",
+   "liq>=20k-recorded": "FAIL",
+   "no-bundle": "FAIL"
+  },
+  "lp_locked_pct": 100,
+  "top10_pct": 19.71,
+  "tax_pct": 0,
+  "liq_usd": 15899.17,
+  "ts": 1798856909
+ },
+ "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
+ "journal_tail": [
+  "2027-01-02 02:42:21 [Scanner] 50 solana tokens surfaced",
+  "2027-01-02 02:42:21 [RugCheck] BLOCK AFK failed=['liquidity>=10k'] {'liq': 8288.78, 'fdv': 20744, 'age_min': 16}",
+  "2027-01-02 02:42:21 [SkipLog] SKIP AFK stopping=liquidity>=10k {'liq': 8288.78, 'fdv': 20744, 'age_min': 16}",
+  "2027-01-02 02:42:21 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
+  "2027-01-02 02:42:24 [Publisher] challenge.json pushed equity $815.41 open 0 commit bba20413",
+  "2027-01-02 02:43:25 [Scanner] 50 solana tokens surfaced",
+  "2027-01-02 02:43:25 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
+  "2027-01-02 02:43:27 [Publisher] challenge.json pushed equity $815.41 open 0 commit 99d5fa28",
+  "2027-01-02 02:44:28 [Scanner] 50 solana tokens surfaced",
+  "2027-01-02 02:44:28 [RugCheck] BLOCK Soldiers failed=['liquidity>=10k', 'fdv/liq<=60'] {'liq': 0, 'fdv': 13769.66, 'age_min': 7}",
+  "2027-01-02 02:44:28 [SkipLog] SKIP Soldiers stopping=liquidity>=10k {'liq': 0, 'fdv': 13769.66, 'age_min': 7}",
+  "2027-01-02 02:44:28 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
+  "2027-01-02 02:44:31 [Publisher] challenge.json pushed equity $815.41 open 0 commit b17c9650",
+  "2027-01-02 02:45:32 [Scanner] 50 solana tokens surfaced",
+  "2027-01-02 02:45:32 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0"
+ ]
+}
