@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T16:38:15Z",
+ "updated_utc": "2027-01-02T16:39:19Z",
  "equity": 735.51,
  "equity_at_entry": true,
  "cash": 735.51,
@@ -28,18 +28,13 @@
  "losses": 2,
  "skip_counts": {
   "no-bundle": 1,
-  "liquidity>=10k": 112,
+  "liquidity>=10k": 113,
   "volume-signal": 15,
   "no-rebuy-30min": 29,
   "lp-locked>=95-not-measured": 3,
   "fdv<=2M": 1
  },
  "last_skips": [
-  {
-   "ts": 1798906609,
-   "symbol": "FRIED",
-   "check": "liquidity>=10k"
-  },
   {
    "ts": 1798906609,
    "symbol": "SIP",
@@ -84,6 +79,11 @@
    "ts": 1798907639,
    "symbol": "STUDIO",
    "check": "liquidity>=10k"
+  },
+  {
+   "ts": 1798907959,
+   "symbol": "TITV",
+   "check": "liquidity>=10k"
   }
  ],
  "gate_last": {
@@ -107,11 +107,6 @@
  },
  "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
  "journal_tail": [
-  "2027-01-02 16:33:59 [RugCheck] BLOCK STUDIO failed=['liquidity>=10k', 'fdv/liq<=60'] {'liq': 0, 'fdv': 12163.28, 'age_min': 5}",
-  "2027-01-02 16:33:59 [SkipLog] SKIP STUDIO stopping=liquidity>=10k {'liq': 0, 'fdv': 12163.28, 'age_min': 5}",
-  "2027-01-02 16:33:59 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
-  "2027-01-02 16:34:02 [Publisher] challenge.json pushed equity $735.51 open 0 commit 8ef40541",
-  "2027-01-02 16:35:02 [Scanner] 39 solana tokens surfaced",
   "2027-01-02 16:35:02 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
   "2027-01-02 16:35:06 [Publisher] challenge.json pushed equity $735.51 open 0 commit 1af11aa2",
   "2027-01-02 16:36:06 [Scanner] 39 solana tokens surfaced",
@@ -121,6 +116,11 @@
   "2027-01-02 16:37:11 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
   "2027-01-02 16:37:14 [Publisher] challenge.json pushed equity $735.51 open 0 commit 2e092a98",
   "2027-01-02 16:38:15 [Scanner] 39 solana tokens surfaced",
-  "2027-01-02 16:38:15 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
+  "2027-01-02 16:38:15 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
+  "2027-01-02 16:38:18 [Publisher] challenge.json pushed equity $735.51 open 0 commit e0e34438",
+  "2027-01-02 16:39:18 [Scanner] 39 solana tokens surfaced",
+  "2027-01-02 16:39:19 [RugCheck] BLOCK TITV failed=['liquidity>=10k', 'fdv/liq<=60'] {'liq': 0, 'fdv': 9671.79, 'age_min': 13}",
+  "2027-01-02 16:39:19 [SkipLog] SKIP TITV stopping=liquidity>=10k {'liq': 0, 'fdv': 9671.79, 'age_min': 13}",
+  "2027-01-02 16:39:19 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
  ]
 }
