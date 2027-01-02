@@ -126,6 +126,11 @@ def index():
     return FileResponse(STATIC / "index.html")
 
 
+@app.get("/og.jpg")
+def og_image():
+    return FileResponse(STATIC / "og.jpg", media_type="image/jpeg")
+
+
 @app.get("/settings")
 def settings_page():
     return FileResponse(STATIC / "settings.html")
