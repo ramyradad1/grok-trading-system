@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T08:00:20Z",
+ "updated_utc": "2027-01-02T08:01:23Z",
  "equity": 815.41,
  "equity_at_entry": true,
  "cash": 815.41,
@@ -19,15 +19,10 @@
  "losses": 1,
  "skip_counts": {
   "no-bundle": 1,
-  "liquidity>=10k": 69,
+  "liquidity>=10k": 70,
   "volume-signal": 9
  },
  "last_skips": [
-  {
-   "ts": 1798873622,
-   "symbol": "OUTCOME",
-   "check": "liquidity>=10k"
-  },
   {
    "ts": 1798873811,
    "symbol": "CHUNKYBOY",
@@ -72,6 +67,11 @@
    "ts": 1798876632,
    "symbol": "RIG",
    "check": "liquidity>=10k"
+  },
+  {
+   "ts": 1798876883,
+   "symbol": "KUDZU",
+   "check": "liquidity>=10k"
   }
  ],
  "gate_last": {
@@ -95,11 +95,6 @@
  },
  "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
  "journal_tail": [
-  "2027-01-02 07:56:09 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
-  "2027-01-02 07:56:11 [Publisher] challenge.json pushed equity $815.41 open 0 commit 40d9c7bf",
-  "2027-01-02 07:57:12 [Scanner] 43 solana tokens surfaced",
-  "2027-01-02 07:57:12 [RugCheck] BLOCK RIG failed=['liquidity>=10k', 'age>=5min', 'fdv/liq<=60'] {'liq': 0, 'fdv': 8926.45, 'age_min': 4}",
-  "2027-01-02 07:57:12 [SkipLog] SKIP RIG stopping=liquidity>=10k {'liq': 0, 'fdv': 8926.45, 'age_min': 4}",
   "2027-01-02 07:57:12 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
   "2027-01-02 07:57:14 [Publisher] challenge.json pushed equity $815.41 open 0 commit 400ce539",
   "2027-01-02 07:58:15 [Scanner] 42 solana tokens surfaced",
@@ -109,6 +104,11 @@
   "2027-01-02 07:59:18 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
   "2027-01-02 07:59:20 [Publisher] challenge.json pushed equity $815.41 open 0 commit dfc149df",
   "2027-01-02 08:00:20 [Scanner] 42 solana tokens surfaced",
-  "2027-01-02 08:00:20 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0"
+  "2027-01-02 08:00:20 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
+  "2027-01-02 08:00:23 [Publisher] challenge.json pushed equity $815.41 open 0 commit 83d701e3",
+  "2027-01-02 08:01:23 [Scanner] 42 solana tokens surfaced",
+  "2027-01-02 08:01:23 [RugCheck] BLOCK KUDZU failed=['liquidity>=10k', 'age>=5min', 'fdv/liq<=60'] {'liq': 0, 'fdv': 4228.93, 'age_min': 3}",
+  "2027-01-02 08:01:23 [SkipLog] SKIP KUDZU stopping=liquidity>=10k {'liq': 0, 'fdv': 4228.93, 'age_min': 3}",
+  "2027-01-02 08:01:23 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0"
  ]
 }
