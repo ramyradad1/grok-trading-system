@@ -1,9 +1,18 @@
 {
- "updated_utc": "2027-01-02T08:16:01Z",
- "equity": 815.41,
+ "updated_utc": "2027-01-02T08:17:16Z",
+ "equity": 813.83,
  "equity_at_entry": true,
- "cash": 815.41,
- "open_positions": [],
+ "cash": 710.31,
+ "open_positions": [
+  {
+   "symbol": "AF",
+   "entry": 3.089e-05,
+   "cost": 105.1,
+   "peak": 3.089e-05,
+   "url": "https://dexscreener.com/solana/76hrenbtcmqtycjo96u9ahvl7yfqk5pgbxrpay9m9xqf",
+   "ts": 1798877836.3867989
+  }
+ ],
  "closed": [
   {
    "symbol": "RSD",
@@ -75,32 +84,26 @@
   }
  ],
  "gate_last": {
-  "symbol": "WI",
+  "symbol": "AF",
   "checks": {
    "untrusted-metadata": "PASS",
    "slots-full": "PASS",
-   "lp-locked>=95": "PASS",
-   "mint-revoked": "PASS",
-   "freeze-revoked": "PASS",
-   "top10<20": "PASS",
-   "tax<5": "PASS",
+   "lp-locked>=95": "NOT_MEASURED",
+   "mint-revoked": "NOT_MEASURED",
+   "freeze-revoked": "NOT_MEASURED",
+   "top10<20": "NOT_MEASURED",
+   "tax<5": "NOT_MEASURED",
    "liq>=20k-recorded": "FAIL",
-   "no-bundle": "FAIL"
+   "no-bundle": "NOT_MEASURED"
   },
-  "lp_locked_pct": 100,
-  "top10_pct": 19.71,
-  "tax_pct": 0,
-  "liq_usd": 15899.17,
-  "ts": 1798856909
+  "lp_locked_pct": null,
+  "top10_pct": null,
+  "tax_pct": null,
+  "liq_usd": 10509.79,
+  "ts": 1798877836
  },
  "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
  "journal_tail": [
-  "2027-01-02 08:11:50 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
-  "2027-01-02 08:11:52 [Publisher] challenge.json pushed equity $815.41 open 0 commit 9a25c42e",
-  "2027-01-02 08:12:53 [Scanner] 38 solana tokens surfaced",
-  "2027-01-02 08:12:53 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
-  "2027-01-02 08:12:55 [Publisher] challenge.json pushed equity $815.41 open 0 commit e5f03653",
-  "2027-01-02 08:13:55 [Scanner] 38 solana tokens surfaced",
   "2027-01-02 08:13:55 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
   "2027-01-02 08:13:57 [Publisher] challenge.json pushed equity $815.41 open 0 commit 5912c141",
   "2027-01-02 08:14:58 [Scanner] 38 solana tokens surfaced",
@@ -109,6 +112,12 @@
   "2027-01-02 08:16:01 [Scanner] 38 solana tokens surfaced",
   "2027-01-02 08:16:01 [RugCheck] BLOCK MOAB failed=['liquidity>=10k', 'age>=5min', 'fdv/liq<=60'] {'liq': 0, 'fdv': 9613.36, 'age_min': 0}",
   "2027-01-02 08:16:01 [SkipLog] SKIP MOAB stopping=liquidity>=10k {'liq': 0, 'fdv': 9613.36, 'age_min': 0}",
-  "2027-01-02 08:16:01 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0"
+  "2027-01-02 08:16:01 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
+  "2027-01-02 08:16:03 [Publisher] challenge.json pushed equity $815.41 open 0 commit 2dec72ce",
+  "2027-01-02 08:17:04 [Scanner] 38 solana tokens surfaced",
+  "2027-01-02 08:17:16 [RugCheckAPI] unreachable/no-data 7orVKPoK: HTTPSConnectionPool(host='api.rugcheck.xyz', port=443): Read timed out. (read timeout=12) -> NOT_MEASURED",
+  "2027-01-02 08:17:16 [Gate6] AF pass=True stopping=None checks={'untrusted-metadata': 'PASS', 'slots-full': 'PASS', 'lp-locked>=95': 'NOT_MEASURED', 'mint-revoked': 'NOT_MEASURED', 'freeze-revoked': 'NOT_MEASURED', 'top10<20': 'NOT_MEASURED', 'tax<5': 'NOT_MEASURED', 'liq>=20k-recorded': 'FAIL', 'no-bundle': 'NOT_MEASURED'} lp=None top10=None tax=None liq=10509.79 crowd_sell_m5=41.8",
+  "2027-01-02 08:17:16 [Executor] PAPER BUY AF $105.10 @ $0.00003089 liq=$10,510 fdv=$30,863 age=7m {'buys_h1': 1740, 'sells_h1': 1284, 'vol_h1': 42956, 'chg_h1_pct': 31.4, 'crowd_sell_pct_m5': 41.8, 'smart_wallet': 'NOT_MEASURED'}",
+  "2027-01-02 08:17:16 [Logger] equity $813.83 cash $710.31 open 1 closed 1 wins 0"
  ]
 }
