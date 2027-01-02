@@ -411,6 +411,31 @@ function renderDesk(data) {
       `<div><span>${name}</span><span>${s.stage || "research"}</span><span>${s.reason || ""}</span><span></span></div>`
     ).join("")
     : "<div>STAGES PENDING</div>";
+  const libs = data.libs || ((data.backtest || {}).heavy_libs) || {};
+  if ($("libsHint")) {
+    const names = ["freqtrade", "vectorbt", "quantstats", "skfolio"]
+      .map((k) => `${k.toUpperCase()}:${libs[k] ? "ON" : "SEED"}`)
+      .join(" · ");
+    $("libsHint").textContent = `LIBS ${names}${libs.note ? " · " + libs.note : " · RESULTS ON THIS DASHBOARD"}`;
+  }
+  const lab = data.research_lab || {};
+  const labSum = lab.summary || {};
+  if ($("labSummary")) {
+    $("labSummary").textContent = [
+      `EXPERIMENTS ${labSum.n_experiments ?? (lab.recent || []).length ?? 0}`,
+      `INTERESTING ${labSum.interesting ?? "—"}`,
+      `FAILED ${labSum.failed ?? "—"}`,
+      `LIBRARY ${labSum.library_size ?? "—"}`,
+    ].join(" · ");
+  }
+  const recent = lab.recent || lab.experiments || [];
+  if ($("labTable")) {
+    $("labTable").innerHTML = recent.length
+      ? recent.slice(0, 15).map((e) =>
+        `<div><span>${(e.kind || "").slice(0, 18)}</span><span>${(e.verdict || "").slice(0, 18)}</span><span>${(e.hypothesis || "").slice(0, 70)}</span><span>${e.ts ? new Date(e.ts).toISOString().slice(11, 19) : ""}</span></div>`
+      ).join("")
+      : "<div>LAB EMPTY — SEED OR NIGHTLY RUN PENDING</div>";
+  }
   const whales = ((data.whales || {}).wallets) || [];
   $("whaleTable").innerHTML = whales.length
     ? whales.map((w) => {

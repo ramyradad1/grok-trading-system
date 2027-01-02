@@ -2,8 +2,9 @@
 
 Paper and exchange-testnet crypto dashboard. Mainnet orders are refused in code.
 
-**Private Origin repo:** https://origin.cursor.com/git/ramy-code/trading-system.git  
-*(Agent tooling may still clone as `ramy-code/tmp-d520b4f182eeb245`; use that remote in this agent tree.)*
+**Origin:** https://origin.cursor.com/git/ramy-code/trading-system.git  
+**GitHub:** https://github.com/ramyradad1/grok-trading-system  
+*(Push to both remotes. Owner should set the GitHub repo Private in GitHub settings — agent token cannot change visibility.)*
 
 ## Documentation (handoff)
 

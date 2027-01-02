@@ -1,8 +1,11 @@
 # HANDOFF — GROK // TRADING SYSTEM v2.0
 
-**Repo (private Origin):** https://origin.cursor.com/git/ramy-code/trading-system.git  
-**Note:** `publish-repo` with name `grok-trading-system` was called again for this handoff; Origin reports the draft is already published as **`trading-system`** (tool cannot rename). Agent tools still grant the clone as `ramy-code/tmp-d520b4f182eeb245`; keep using that remote URL in agent tooling.  
-**Branch:** `cursor/grok-trading-system-0853` (base `main`)  
+**Origin repo:** https://origin.cursor.com/git/ramy-code/trading-system.git  
+**GitHub repo:** https://github.com/ramyradad1/grok-trading-system  
+**Note:** Origin `publish-repo` name `grok-trading-system` already resolved as **`trading-system`**. Agent Origin remote may still be `ramy-code/tmp-d520b4f182eeb245`.  
+**GitHub privacy:** code+docs are on `main` (current tip). Making the repo **private** via API failed (`Resource not accessible by integration` / no admin scope on the Cursor GitHub token). Owner must flip **Settings → General → Danger Zone → Change repository visibility → Private** on GitHub.  
+**Dual remotes:** push every change to **both** `origin` (Origin forge) and `github` (GitHub).  
+**Branch:** `cursor/grok-trading-system-0853` (also mirrored to GitHub `main`)  
 **Local preview:** `http://127.0.0.1:8765` (paper mode)
 
 ## Current status

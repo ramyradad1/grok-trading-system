@@ -123,3 +123,19 @@ Decisions made for GROK // TRADING SYSTEM. Reasons only; no secret values.
 **Decision:** Before further product work, write complete `docs/` handoff set (HANDOFF, ARCHITECTURE, DESIGN, STRATEGIES_AND_RISK, PROMPTS, DECISIONS), link from README, commit and push.
 
 **Why:** Owner: “do this NOW before anything else” so another developer or AI can continue without the current agent.
+
+---
+
+## 2027-01 — GitHub mirror `ramyradad1/grok-trading-system`
+
+**Decision:** Push full current branch history to GitHub as `main` (and keep `cursor/grok-trading-system-0853`). Keep pushing to Origin **and** GitHub thereafter.
+
+**Why:** Owner asked for code+docs on GitHub specifically under that name. Repo already existed (older public tree); force-updated `main` to this project tip. Attempt to set `private=true` via GitHub API failed — Cursor integration token lacks admin/visibility permission — owner must set Private in GitHub UI.
+
+---
+
+## 2027-01 — Research lab seed rehydrate + DESK panel
+
+**Decision:** On boot, if DuckDB `experiments` is empty, insert rows from `seed_lab.json`; show RESEARCH LAB panel + heavy-lib status on DESK.
+
+**Why:** Dashboard must show the growing experiment library and four-lib results without requiring a prior worker run on every host.

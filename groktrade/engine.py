@@ -681,6 +681,36 @@ def performance() -> dict:
     }
 
 
+def _rehydrate_seed_experiments(lab: dict) -> None:
+    """Ensure seeded experiments exist in DuckDB so recent_experiments() is never empty after boot."""
+    experiments = lab.get("experiments") or []
+    if not experiments:
+        return
+    try:
+        existing = int((store.query("SELECT COUNT(*) FROM experiments") or [[0]])[0][0])
+    except Exception:
+        existing = 0
+    if existing > 0:
+        return
+    for row in experiments:
+        try:
+            store.execute(
+                "INSERT INTO experiments VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    int(row.get("ts") or 0),
+                    str(row.get("experiment_id") or ""),
+                    str(row.get("hypothesis") or ""),
+                    json.dumps(row.get("params") or {}),
+                    json.dumps(row.get("result") or {}),
+                    str(row.get("verdict") or ""),
+                    str(row.get("engine") or "deterministic"),
+                    str(row.get("kind") or "seed"),
+                ],
+            )
+        except Exception:
+            continue
+
+
 def _load_seed_lab() -> None:
     if SEED_PATH.exists():
         try:
@@ -688,8 +718,19 @@ def _load_seed_lab() -> None:
             if data.get("backtest"):
                 STATE["backtest"] = data["backtest"]
                 STATE["caps"] = data["backtest"].get("caps") or STATE.get("caps") or {}
+                heavy = data["backtest"].get("heavy_libs") or {}
+                if heavy:
+                    STATE["libs"] = {
+                        "freqtrade": bool(heavy.get("freqtrade", True)),
+                        "vectorbt": bool(heavy.get("vectorbt", True)),
+                        "quantstats": bool(heavy.get("quantstats", True)),
+                        "skfolio": bool(heavy.get("skfolio", True)),
+                        "note": heavy.get("note")
+                        or "full libs used when installed (requirements-full); results always on this dashboard",
+                    }
             if data.get("research_lab"):
                 STATE["research_lab"] = data["research_lab"]
+                _rehydrate_seed_experiments(data["research_lab"])
             store.meta_set("seed_lab_loaded", str(data.get("ts") or int(time.time() * 1000)))
         except Exception as exc:
             print(f"seed lab: {type(exc).__name__}: {exc}")
