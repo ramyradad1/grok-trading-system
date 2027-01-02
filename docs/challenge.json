@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T17:06:45Z",
+ "updated_utc": "2027-01-02T17:07:49Z",
  "equity": 735.51,
  "equity_at_entry": true,
  "cash": 735.51,
@@ -29,17 +29,12 @@
  "skip_counts": {
   "no-bundle": 1,
   "liquidity>=10k": 116,
-  "volume-signal": 16,
+  "volume-signal": 17,
   "no-rebuy-30min": 29,
   "lp-locked>=95-not-measured": 3,
   "fdv<=2M": 1
  },
  "last_skips": [
-  {
-   "ts": 1798906610,
-   "symbol": "SSP",
-   "check": "liquidity>=10k"
-  },
   {
    "ts": 1798906611,
    "symbol": "ROY",
@@ -84,6 +79,11 @@
    "ts": 1798908781,
    "symbol": "ORB",
    "check": "volume-signal"
+  },
+  {
+   "ts": 1798909669,
+   "symbol": "MyCity",
+   "check": "volume-signal"
   }
  ],
  "gate_last": {
@@ -107,11 +107,6 @@
  },
  "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
  "journal_tail": [
-  "2027-01-02 17:01:29 [Publisher] challenge.json pushed equity $735.51 open 0 commit cd2353ca",
-  "2027-01-02 17:02:29 [Scanner] 40 solana tokens surfaced",
-  "2027-01-02 17:02:29 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
-  "2027-01-02 17:02:32 [Publisher] challenge.json pushed equity $735.51 open 0 commit 74a36044",
-  "2027-01-02 17:03:33 [Scanner] 40 solana tokens surfaced",
   "2027-01-02 17:03:33 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
   "2027-01-02 17:03:36 [Publisher] challenge.json pushed equity $735.51 open 0 commit d63a160a",
   "2027-01-02 17:04:37 [Scanner] 40 solana tokens surfaced",
@@ -121,6 +116,11 @@
   "2027-01-02 17:05:41 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
   "2027-01-02 17:05:44 [Publisher] challenge.json pushed equity $735.51 open 0 commit 4a1ef6e2",
   "2027-01-02 17:06:45 [Scanner] 40 solana tokens surfaced",
-  "2027-01-02 17:06:45 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
+  "2027-01-02 17:06:45 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
+  "2027-01-02 17:06:48 [Publisher] challenge.json pushed equity $735.51 open 0 commit 7b7b4613",
+  "2027-01-02 17:07:49 [Scanner] 40 solana tokens surfaced",
+  "2027-01-02 17:07:49 [Volume] skip MyCity {'buys_h1': 1833, 'sells_h1': 2367, 'vol_h1': 115648, 'chg_h1_pct': 128, 'crowd_sell_pct_m5': 57.3, 'smart_wallet': 'NOT_MEASURED'}",
+  "2027-01-02 17:07:49 [SkipLog] SKIP MyCity stopping=volume-signal {'buys_h1': 1833, 'sells_h1': 2367, 'vol_h1': 115648, 'chg_h1_pct': 128, 'crowd_sell_pct_m5': 57.3, 'smart_wallet': 'NOT_MEASURED'}",
+  "2027-01-02 17:07:49 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
  ]
 }
