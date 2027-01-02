@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T09:35:36Z",
+ "updated_utc": "2027-01-02T09:36:39Z",
  "equity": 735.51,
  "equity_at_entry": true,
  "cash": 735.51,
@@ -105,9 +105,6 @@
  },
  "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
  "journal_tail": [
-  "2027-01-02 09:30:25 [Publisher] challenge.json pushed equity $735.51 open 0 commit 9c1fc03d",
-  "2027-01-02 09:31:26 [Scanner] 37 solana tokens surfaced",
-  "2027-01-02 09:31:26 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
   "2027-01-02 09:31:28 [Publisher] challenge.json pushed equity $735.51 open 0 commit 70eb0deb",
   "2027-01-02 09:32:28 [Scanner] 37 solana tokens surfaced",
   "2027-01-02 09:32:28 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
@@ -119,6 +116,9 @@
   "2027-01-02 09:34:34 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
   "2027-01-02 09:34:36 [Publisher] challenge.json pushed equity $735.51 open 0 commit ede27d77",
   "2027-01-02 09:35:36 [Scanner] 37 solana tokens surfaced",
-  "2027-01-02 09:35:36 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
+  "2027-01-02 09:35:36 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
+  "2027-01-02 09:35:38 [Publisher] challenge.json pushed equity $735.51 open 0 commit ef931f08",
+  "2027-01-02 09:36:39 [Scanner] 37 solana tokens surfaced",
+  "2027-01-02 09:36:39 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
  ]
 }
