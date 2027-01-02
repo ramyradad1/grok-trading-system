@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T08:21:27Z",
+ "updated_utc": "2027-01-02T08:22:30Z",
  "equity": 735.51,
  "equity_at_entry": true,
  "cash": 735.51,
@@ -30,14 +30,9 @@
   "no-bundle": 1,
   "liquidity>=10k": 71,
   "volume-signal": 9,
-  "no-rebuy-30min": 4
+  "no-rebuy-30min": 5
  },
  "last_skips": [
-  {
-   "ts": 1798875505,
-   "symbol": "ACN",
-   "check": "liquidity>=10k"
-  },
   {
    "ts": 1798875693,
    "symbol": "ANVIL",
@@ -82,6 +77,11 @@
    "ts": 1798878087,
    "symbol": "7orVKPoK",
    "check": "no-rebuy-30min"
+  },
+  {
+   "ts": 1798878150,
+   "symbol": "7orVKPoK",
+   "check": "no-rebuy-30min"
   }
  ],
  "gate_last": {
@@ -105,10 +105,6 @@
  },
  "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
  "journal_tail": [
-  "2027-01-02 08:18:19 [Scanner] 38 solana tokens surfaced",
-  "2027-01-02 08:18:19 [SkipLog] SKIP 7orVKPoK stopping=no-rebuy-30min ",
-  "2027-01-02 08:18:19 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
-  "2027-01-02 08:18:21 [Publisher] challenge.json pushed equity $735.51 open 0 commit 2e55afd6",
   "2027-01-02 08:19:22 [Scanner] 38 solana tokens surfaced",
   "2027-01-02 08:19:22 [SkipLog] SKIP 7orVKPoK stopping=no-rebuy-30min ",
   "2027-01-02 08:19:22 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
@@ -119,6 +115,10 @@
   "2027-01-02 08:20:27 [Publisher] challenge.json pushed equity $735.51 open 0 commit f9e792b8",
   "2027-01-02 08:21:27 [Scanner] 38 solana tokens surfaced",
   "2027-01-02 08:21:27 [SkipLog] SKIP 7orVKPoK stopping=no-rebuy-30min ",
-  "2027-01-02 08:21:27 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
+  "2027-01-02 08:21:27 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
+  "2027-01-02 08:21:29 [Publisher] challenge.json pushed equity $735.51 open 0 commit 08360649",
+  "2027-01-02 08:22:30 [Scanner] 38 solana tokens surfaced",
+  "2027-01-02 08:22:30 [SkipLog] SKIP 7orVKPoK stopping=no-rebuy-30min ",
+  "2027-01-02 08:22:30 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
  ]
 }
