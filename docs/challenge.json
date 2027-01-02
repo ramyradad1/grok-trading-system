@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T09:40:51Z",
+ "updated_utc": "2027-01-02T09:41:54Z",
  "equity": 735.51,
  "equity_at_entry": true,
  "cash": 735.51,
@@ -28,16 +28,11 @@
  "losses": 2,
  "skip_counts": {
   "no-bundle": 1,
-  "liquidity>=10k": 76,
+  "liquidity>=10k": 77,
   "volume-signal": 10,
   "no-rebuy-30min": 29
  },
  "last_skips": [
-  {
-   "ts": 1798879403,
-   "symbol": "7orVKPoK",
-   "check": "no-rebuy-30min"
-  },
   {
    "ts": 1798879466,
    "symbol": "7orVKPoK",
@@ -82,6 +77,11 @@
    "ts": 1798882788,
    "symbol": "EVE",
    "check": "liquidity>=10k"
+  },
+  {
+   "ts": 1798882914,
+   "symbol": "AOH",
+   "check": "liquidity>=10k"
   }
  ],
  "gate_last": {
@@ -105,11 +105,6 @@
  },
  "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
  "journal_tail": [
-  "2027-01-02 09:36:39 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
-  "2027-01-02 09:36:41 [Publisher] challenge.json pushed equity $735.51 open 0 commit 456ea639",
-  "2027-01-02 09:37:42 [Scanner] 37 solana tokens surfaced",
-  "2027-01-02 09:37:42 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
-  "2027-01-02 09:37:44 [Publisher] challenge.json pushed equity $735.51 open 0 commit 498e4e47",
   "2027-01-02 09:38:45 [Scanner] 37 solana tokens surfaced",
   "2027-01-02 09:38:45 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
   "2027-01-02 09:38:47 [Publisher] challenge.json pushed equity $735.51 open 0 commit ad299afc",
@@ -119,6 +114,11 @@
   "2027-01-02 09:39:48 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
   "2027-01-02 09:39:50 [Publisher] challenge.json pushed equity $735.51 open 0 commit f9a4b623",
   "2027-01-02 09:40:51 [Scanner] 37 solana tokens surfaced",
-  "2027-01-02 09:40:51 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
+  "2027-01-02 09:40:51 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
+  "2027-01-02 09:40:53 [Publisher] challenge.json pushed equity $735.51 open 0 commit ff33d212",
+  "2027-01-02 09:41:54 [Scanner] 38 solana tokens surfaced",
+  "2027-01-02 09:41:54 [RugCheck] BLOCK AOH failed=['liquidity>=10k', 'fdv/liq<=60'] {'liq': 0, 'fdv': 10960.69, 'age_min': 6}",
+  "2027-01-02 09:41:54 [SkipLog] SKIP AOH stopping=liquidity>=10k {'liq': 0, 'fdv': 10960.69, 'age_min': 6}",
+  "2027-01-02 09:41:54 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
  ]
 }
