@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T08:49:40Z",
+ "updated_utc": "2027-01-02T08:50:43Z",
  "equity": 735.51,
  "equity_at_entry": true,
  "cash": 735.51,
@@ -29,15 +29,10 @@
  "skip_counts": {
   "no-bundle": 1,
   "liquidity>=10k": 72,
-  "volume-signal": 9,
+  "volume-signal": 10,
   "no-rebuy-30min": 29
  },
  "last_skips": [
-  {
-   "ts": 1798879089,
-   "symbol": "7orVKPoK",
-   "check": "no-rebuy-30min"
-  },
   {
    "ts": 1798879152,
    "symbol": "7orVKPoK",
@@ -82,6 +77,11 @@
    "ts": 1798879655,
    "symbol": "7orVKPoK",
    "check": "no-rebuy-30min"
+  },
+  {
+   "ts": 1798879843,
+   "symbol": "Greg",
+   "check": "volume-signal"
   }
  ],
  "gate_last": {
@@ -105,11 +105,6 @@
  },
  "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
  "journal_tail": [
-  "2027-01-02 08:45:30 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
-  "2027-01-02 08:45:32 [Publisher] challenge.json pushed equity $735.51 open 0 commit 65713675",
-  "2027-01-02 08:46:33 [Scanner] 38 solana tokens surfaced",
-  "2027-01-02 08:46:33 [SkipLog] SKIP 7orVKPoK stopping=no-rebuy-30min ",
-  "2027-01-02 08:46:33 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
   "2027-01-02 08:46:34 [Publisher] challenge.json pushed equity $735.51 open 0 commit f3560a5c",
   "2027-01-02 08:47:35 [Scanner] 38 solana tokens surfaced",
   "2027-01-02 08:47:35 [SkipLog] SKIP 7orVKPoK stopping=no-rebuy-30min ",
@@ -119,6 +114,11 @@
   "2027-01-02 08:48:37 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
   "2027-01-02 08:48:39 [Publisher] challenge.json pushed equity $735.51 open 0 commit 94d33dab",
   "2027-01-02 08:49:40 [Scanner] 38 solana tokens surfaced",
-  "2027-01-02 08:49:40 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
+  "2027-01-02 08:49:40 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
+  "2027-01-02 08:49:42 [Publisher] challenge.json pushed equity $735.51 open 0 commit 791f24cc",
+  "2027-01-02 08:50:42 [Scanner] 39 solana tokens surfaced",
+  "2027-01-02 08:50:43 [Volume] skip Greg {'buys_h1': 7211, 'sells_h1': 8072, 'vol_h1': 386127, 'chg_h1_pct': 312, 'crowd_sell_pct_m5': 48.2, 'smart_wallet': 'NOT_MEASURED'}",
+  "2027-01-02 08:50:43 [SkipLog] SKIP Greg stopping=volume-signal {'buys_h1': 7211, 'sells_h1': 8072, 'vol_h1': 386127, 'chg_h1_pct': 312, 'crowd_sell_pct_m5': 48.2, 'smart_wallet': 'NOT_MEASURED'}",
+  "2027-01-02 08:50:43 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
  ]
 }
