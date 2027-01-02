@@ -39,7 +39,8 @@
     const res = await fetch("/api/settings/llm", { headers: headers() });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-      gateMsg.textContent = data.error || "UNLOCK FAILED";
+      const wait = data.retry_after ? ` · RETRY IN ${data.retry_after}s` : "";
+      gateMsg.textContent = (data.error || "UNLOCK FAILED") + wait;
       return false;
     }
     const s = data.settings || {};

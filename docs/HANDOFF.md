@@ -68,7 +68,7 @@ Admin controls (DESK tab): header `X-Admin-Token` or body `token` = `TRADING_ADM
 
 | Name | Required | Purpose |
 |------|----------|---------|
-| `TRADING_ADMIN_TOKEN` | yes for controls | Pause/resume/kill/reset/mode switches |
+| `TRADING_ADMIN_TOKEN` | yes for controls /settings | Owner-chosen admin password (App Secrets — typed by owner, not generated). 5 fails / 15 min → IP lockout |
 | `BINANCE_TESTNET_API_KEY` | for Binance testnet | Spot testnet trading |
 | `BINANCE_TESTNET_API_SECRET` | for Binance testnet | Spot testnet trading |
 | `BYBIT_TESTNET_API_KEY` | optional | Alternate testnet |

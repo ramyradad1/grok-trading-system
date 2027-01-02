@@ -17,6 +17,12 @@ from groktrade import config, engine, llm, settings_store
 ROOT = Path(__file__).resolve().parent
 STATIC = ROOT / "static"
 _hits: dict[str, deque] = defaultdict(deque)
+# Failed admin-auth lockout (public site). Keyed by client IP.
+_admin_fails: dict[str, deque] = defaultdict(deque)
+_admin_lock_until: dict[str, float] = {}
+ADMIN_FAIL_WINDOW_SEC = 15 * 60
+ADMIN_FAIL_LIMIT = 5
+ADMIN_LOCKOUT_SEC = 15 * 60
 
 
 @asynccontextmanager
@@ -31,6 +37,10 @@ app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 
 def _client(request: Request) -> str:
+    # Prefer platform forward headers when present; fall back to socket peer.
+    fwd = (request.headers.get("x-forwarded-for") or "").split(",")[0].strip()
+    if fwd:
+        return fwd
     return request.client.host if request.client else "unknown"
 
 
@@ -45,6 +55,40 @@ def _rate_ok(request: Request, limit: int = 30) -> bool:
     return True
 
 
+def _admin_locked(request: Request) -> tuple[bool, int]:
+    """Return (locked, retry_after_seconds)."""
+    ip = _client(request)
+    now = time.time()
+    until = float(_admin_lock_until.get(ip) or 0)
+    if until > now:
+        return True, max(1, int(until - now))
+    if until and until <= now:
+        _admin_lock_until.pop(ip, None)
+        _admin_fails.pop(ip, None)
+    return False, 0
+
+
+def _register_admin_failure(request: Request) -> int:
+    """Record a failed admin login; may engage lockout. Returns retry_after if locked else 0."""
+    ip = _client(request)
+    now = time.time()
+    bucket = _admin_fails[ip]
+    while bucket and now - bucket[0] > ADMIN_FAIL_WINDOW_SEC:
+        bucket.popleft()
+    bucket.append(now)
+    if len(bucket) >= ADMIN_FAIL_LIMIT:
+        _admin_lock_until[ip] = now + ADMIN_LOCKOUT_SEC
+        bucket.clear()
+        return ADMIN_LOCKOUT_SEC
+    return 0
+
+
+def _clear_admin_failures(request: Request) -> None:
+    ip = _client(request)
+    _admin_fails.pop(ip, None)
+    _admin_lock_until.pop(ip, None)
+
+
 def _admin_ok(request: Request, body_token: str = "") -> bool:
     expected = config.admin_token()
     if not expected:
@@ -55,9 +99,40 @@ def _admin_ok(request: Request, body_token: str = "") -> bool:
     return hmac.compare_digest(got, expected)
 
 
+def _require_admin(request: Request, body_token: str = "") -> JSONResponse | None:
+    """Return an error response if admin auth fails / locked; None if OK."""
+    locked, retry = _admin_locked(request)
+    if locked:
+        return JSONResponse(
+            {"ok": False, "error": "too many failed admin attempts — locked out", "retry_after": retry},
+            status_code=429,
+            headers={"Cache-Control": "no-store", "Retry-After": str(retry)},
+        )
+    if not config.admin_token():
+        return JSONResponse(
+            {"ok": False, "error": "admin token not configured — set TRADING_ADMIN_TOKEN in App Secrets"},
+            status_code=503,
+            headers={"Cache-Control": "no-store"},
+        )
+    if not _admin_ok(request, body_token):
+        retry = _register_admin_failure(request)
+        if retry:
+            return JSONResponse(
+                {"ok": False, "error": "too many failed admin attempts — locked out", "retry_after": retry},
+                status_code=429,
+                headers={"Cache-Control": "no-store", "Retry-After": str(retry)},
+            )
+        return JSONResponse(
+            {"ok": False, "error": "admin token required"},
+            status_code=401,
+            headers={"Cache-Control": "no-store"},
+        )
+    _clear_admin_failures(request)
+    return None
+
+
 def _admin_denied() -> JSONResponse:
     return JSONResponse({"ok": False, "error": "admin token required"}, status_code=401, headers={"Cache-Control": "no-store"})
-
 
 @app.get("/")
 def index():
@@ -99,8 +174,9 @@ async def control(request: Request):
         body = {}
     if not isinstance(body, dict):
         return JSONResponse({"ok": False, "error": "bad request"}, status_code=400)
-    if not _admin_ok(request, str(body.get("token") or "")):
-        return _admin_denied()
+    denied = _require_admin(request, str(body.get("token") or ""))
+    if denied is not None:
+        return denied
     action = str(body.get("action") or "")
     # Never accept free-form payloads that could place arbitrary orders.
     allowed = {"pause", "resume", "kill", "reset", "mode_paper", "mode_testnet", "mode_hl_testnet"}
@@ -116,8 +192,9 @@ async def settings_llm_get(request: Request):
     if not _rate_ok(request, 30):
         return JSONResponse({"ok": False, "error": "rate limited"}, status_code=429)
     token = request.headers.get("x-admin-token") or request.query_params.get("token") or ""
-    if not _admin_ok(request, token):
-        return _admin_denied()
+    denied = _require_admin(request, token)
+    if denied is not None:
+        return denied
     view = settings_store.public_view()
     # Refresh model list when a key exists (settings or secret); never return the key.
     try:
@@ -146,8 +223,9 @@ async def settings_llm_save(request: Request):
         body = {}
     if not isinstance(body, dict):
         return JSONResponse({"ok": False, "error": "bad request"}, status_code=400)
-    if not _admin_ok(request, str(body.get("token") or "")):
-        return _admin_denied()
+    denied = _require_admin(request, str(body.get("token") or ""))
+    if denied is not None:
+        return denied
     raw_key = body.get("api_key")
     keep = bool(body.get("keep_existing_key", True))
     # Ignore placeholder / masked submissions so we never overwrite with "sk-…abcd".
@@ -182,8 +260,9 @@ async def settings_llm_test(request: Request):
         body = {}
     if not isinstance(body, dict):
         body = {}
-    if not _admin_ok(request, str(body.get("token") or "")):
-        return _admin_denied()
+    denied = _require_admin(request, str(body.get("token") or ""))
+    if denied is not None:
+        return denied
     # Optional: save first if fields provided (key only if non-masked).
     if any(k in body for k in ("base_url", "model", "fast_model", "api_key")):
         raw_key = body.get("api_key")
