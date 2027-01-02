@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T10:53:54Z",
+ "updated_utc": "2027-01-02T10:54:58Z",
  "equity": 735.51,
  "equity_at_entry": true,
  "cash": 735.51,
@@ -106,9 +106,6 @@
  },
  "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
  "journal_tail": [
-  "2027-01-02 10:49:32 [Publisher] challenge.json pushed equity $735.51 open 0 commit 7d0ca598",
-  "2027-01-02 10:50:33 [Scanner] 36 solana tokens surfaced",
-  "2027-01-02 10:50:33 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
   "2027-01-02 10:50:35 [Publisher] challenge.json pushed equity $735.51 open 0 commit 901a5f21",
   "2027-01-02 10:51:36 [Scanner] 36 solana tokens surfaced",
   "2027-01-02 10:51:36 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
@@ -120,6 +117,9 @@
   "2027-01-02 10:53:54 [RugCheckAPI] unreachable/no-data 2JgM3ZW2: HTTPSConnectionPool(host='api.rugcheck.xyz', port=443): Read timed out. (read timeout=12) -> NOT_MEASURED",
   "2027-01-02 10:53:54 [Gate6] SliTaz pass=False stopping=lp-locked>=95-not-measured checks={'untrusted-metadata': 'PASS', 'slots-full': 'PASS', 'lp-locked>=95': 'NOT_MEASURED', 'mint-revoked': 'NOT_MEASURED', 'freeze-revoked': 'NOT_MEASURED', 'top10<20': 'NOT_MEASURED', 'tax<5': 'NOT_MEASURED', 'liq>=20k-recorded': 'FAIL', 'no-bundle': 'NOT_MEASURED'} lp=None top10=None tax=None liq=10077.3 crowd_sell_m5=58.9",
   "2027-01-02 10:53:54 [SkipLog] SKIP SliTaz stopping=lp-locked>=95-not-measured {'untrusted-metadata': 'PASS', 'slots-full': 'PASS', 'lp-locked>=95': 'NOT_MEASURED', 'mint-revoked': 'NOT_MEASURED', 'freeze-revoked': 'NOT_MEASURED', 'top10<20': 'NOT_MEASURED', 'tax<5': 'NOT_MEASURED', 'liq>=20k-recorded': 'FAIL', 'no-bundle': 'NOT_MEASURED'}",
-  "2027-01-02 10:53:54 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
+  "2027-01-02 10:53:54 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
+  "2027-01-02 10:53:57 [Publisher] challenge.json pushed equity $735.51 open 0 commit 8391b280",
+  "2027-01-02 10:54:58 [Scanner] 36 solana tokens surfaced",
+  "2027-01-02 10:54:58 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
  ]
 }
