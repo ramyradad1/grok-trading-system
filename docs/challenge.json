@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T08:14:58Z",
+ "updated_utc": "2027-01-02T08:16:01Z",
  "equity": 815.41,
  "equity_at_entry": true,
  "cash": 815.41,
@@ -19,15 +19,10 @@
  "losses": 1,
  "skip_counts": {
   "no-bundle": 1,
-  "liquidity>=10k": 70,
+  "liquidity>=10k": 71,
   "volume-signal": 9
  },
  "last_skips": [
-  {
-   "ts": 1798873811,
-   "symbol": "CHUNKYBOY",
-   "check": "liquidity>=10k"
-  },
   {
    "ts": 1798874249,
    "symbol": "SAME",
@@ -72,6 +67,11 @@
    "ts": 1798876883,
    "symbol": "KUDZU",
    "check": "liquidity>=10k"
+  },
+  {
+   "ts": 1798877761,
+   "symbol": "MOAB",
+   "check": "liquidity>=10k"
   }
  ],
  "gate_last": {
@@ -95,11 +95,6 @@
  },
  "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
  "journal_tail": [
-  "2027-01-02 08:09:47 [Publisher] challenge.json pushed equity $815.41 open 0 commit b5aba4ef",
-  "2027-01-02 08:10:47 [Scanner] 38 solana tokens surfaced",
-  "2027-01-02 08:10:47 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
-  "2027-01-02 08:10:49 [Publisher] challenge.json pushed equity $815.41 open 0 commit 8b3a36cd",
-  "2027-01-02 08:11:50 [Scanner] 38 solana tokens surfaced",
   "2027-01-02 08:11:50 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
   "2027-01-02 08:11:52 [Publisher] challenge.json pushed equity $815.41 open 0 commit 9a25c42e",
   "2027-01-02 08:12:53 [Scanner] 38 solana tokens surfaced",
@@ -109,6 +104,11 @@
   "2027-01-02 08:13:55 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
   "2027-01-02 08:13:57 [Publisher] challenge.json pushed equity $815.41 open 0 commit 5912c141",
   "2027-01-02 08:14:58 [Scanner] 38 solana tokens surfaced",
-  "2027-01-02 08:14:58 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0"
+  "2027-01-02 08:14:58 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
+  "2027-01-02 08:15:00 [Publisher] challenge.json pushed equity $815.41 open 0 commit 18a4f35e",
+  "2027-01-02 08:16:01 [Scanner] 38 solana tokens surfaced",
+  "2027-01-02 08:16:01 [RugCheck] BLOCK MOAB failed=['liquidity>=10k', 'age>=5min', 'fdv/liq<=60'] {'liq': 0, 'fdv': 9613.36, 'age_min': 0}",
+  "2027-01-02 08:16:01 [SkipLog] SKIP MOAB stopping=liquidity>=10k {'liq': 0, 'fdv': 9613.36, 'age_min': 0}",
+  "2027-01-02 08:16:01 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0"
  ]
 }
