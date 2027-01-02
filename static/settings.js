@@ -24,9 +24,14 @@
     if (!models.length) {
       ["claude-opus-5", "claude-sonnet-5", "claude-opus-4-8", "claude-haiku-4-5-20251001"].forEach((m) => models.push(m));
     }
-    selectEl.innerHTML = models.map((m) =>
-      `<option value="${m}" ${m === selected ? "selected" : ""}>${m}</option>`
-    ).join("");
+    selectEl.replaceChildren();
+    models.forEach((m) => {
+      const opt = document.createElement("option");
+      opt.value = m;
+      opt.textContent = m;
+      if (m === selected) opt.selected = true;
+      selectEl.appendChild(opt);
+    });
   }
 
   function showForm() {
@@ -64,7 +69,6 @@
 
   function bodyFromForm(includeKey) {
     const payload = {
-      token: token(),
       base_url: $("baseUrl").value.trim(),
       model: modelPick.value,
       fast_model: fastModelPick.value,

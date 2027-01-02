@@ -13,7 +13,7 @@ import urllib.error
 import urllib.request
 from typing import Any
 
-from groktrade import config
+from groktrade import config, llm_url
 
 _lock = threading.RLock()
 _STATE: dict[str, Any] = {
@@ -47,6 +47,7 @@ def _headers(api_key: str, anthropic: bool = False) -> dict[str, str]:
 
 
 def _http_json(method: str, url: str, headers: dict, body: dict | None = None, timeout: float = 30) -> tuple[int, dict | list | str]:
+    llm_url.assert_outbound_llm_url(url)
     data = None if body is None else json.dumps(body).encode("utf-8")
     req = urllib.request.Request(url, data=data, headers=headers, method=method)
     try:

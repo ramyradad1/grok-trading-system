@@ -89,17 +89,17 @@ def _clear_admin_failures(request: Request) -> None:
     _admin_lock_until.pop(ip, None)
 
 
-def _admin_ok(request: Request, body_token: str = "") -> bool:
+def _admin_ok(request: Request) -> bool:
     expected = config.admin_token()
     if not expected:
         return False
-    got = request.headers.get("x-admin-token") or body_token or ""
+    got = request.headers.get("x-admin-token") or ""
     if not got or len(got) != len(expected):
         return False
     return hmac.compare_digest(got, expected)
 
 
-def _require_admin(request: Request, body_token: str = "") -> JSONResponse | None:
+def _require_admin(request: Request) -> JSONResponse | None:
     """Return an error response if admin auth fails / locked; None if OK."""
     locked, retry = _admin_locked(request)
     if locked:
@@ -114,7 +114,7 @@ def _require_admin(request: Request, body_token: str = "") -> JSONResponse | Non
             status_code=503,
             headers={"Cache-Control": "no-store"},
         )
-    if not _admin_ok(request, body_token):
+    if not _admin_ok(request):
         retry = _register_admin_failure(request)
         if retry:
             return JSONResponse(
@@ -174,7 +174,7 @@ async def control(request: Request):
         body = {}
     if not isinstance(body, dict):
         return JSONResponse({"ok": False, "error": "bad request"}, status_code=400)
-    denied = _require_admin(request, str(body.get("token") or ""))
+    denied = _require_admin(request)
     if denied is not None:
         return denied
     action = str(body.get("action") or "")
@@ -191,8 +191,7 @@ async def control(request: Request):
 async def settings_llm_get(request: Request):
     if not _rate_ok(request, 30):
         return JSONResponse({"ok": False, "error": "rate limited"}, status_code=429)
-    token = request.headers.get("x-admin-token") or request.query_params.get("token") or ""
-    denied = _require_admin(request, token)
+    denied = _require_admin(request)
     if denied is not None:
         return denied
     view = settings_store.public_view()
@@ -223,7 +222,7 @@ async def settings_llm_save(request: Request):
         body = {}
     if not isinstance(body, dict):
         return JSONResponse({"ok": False, "error": "bad request"}, status_code=400)
-    denied = _require_admin(request, str(body.get("token") or ""))
+    denied = _require_admin(request)
     if denied is not None:
         return denied
     raw_key = body.get("api_key")
@@ -241,6 +240,10 @@ async def settings_llm_save(request: Request):
             keep_existing_key=keep,
         )
         llm.refresh_models()
+    except ValueError as exc:
+        return JSONResponse({"ok": False, "error": str(exc)}, status_code=400)
+    except RuntimeError as exc:
+        return JSONResponse({"ok": False, "error": str(exc)}, status_code=503)
     except Exception as exc:
         # Never include exception details that might echo secrets.
         return JSONResponse({"ok": False, "error": f"save failed: {type(exc).__name__}"}, status_code=500)
@@ -260,7 +263,7 @@ async def settings_llm_test(request: Request):
         body = {}
     if not isinstance(body, dict):
         body = {}
-    denied = _require_admin(request, str(body.get("token") or ""))
+    denied = _require_admin(request)
     if denied is not None:
         return denied
     # Optional: save first if fields provided (key only if non-masked).
@@ -278,6 +281,10 @@ async def settings_llm_test(request: Request):
                 fast_model=str(body.get("fast_model") or settings_store.public_view()["fast_model"]),
                 keep_existing_key=keep,
             )
+        except ValueError as exc:
+            return JSONResponse({"ok": False, "error": str(exc)}, status_code=400)
+        except RuntimeError as exc:
+            return JSONResponse({"ok": False, "error": str(exc)}, status_code=503)
         except Exception as exc:
             return JSONResponse({"ok": False, "error": f"save failed: {type(exc).__name__}"}, status_code=500)
     result = llm.test_connection()

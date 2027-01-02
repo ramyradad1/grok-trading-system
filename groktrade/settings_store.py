@@ -12,21 +12,25 @@ from typing import Any
 
 from cryptography.fernet import Fernet, InvalidToken
 
-from groktrade import config, store
+from groktrade import config, llm_url, store
 
 _META_KEY = "llm_settings_enc"
 _lock = threading.RLock()
 _cache: dict[str, Any] | None = None
 
 
+def _encryption_material() -> str:
+    host_key = config.env("SETTINGS_ENCRYPTION_KEY")
+    if host_key:
+        return host_key
+    if config.published():
+        raise RuntimeError("SETTINGS_ENCRYPTION_KEY must be set for published apps")
+    # Local dev only — never used on the public host.
+    return config.admin_token() or config.env("CURSOR_APP_ID") or "grok-trading-local-dev-only"
+
+
 def _fernet() -> Fernet:
-    # Prefer a durable host secret; fall back to admin-token-derived key for local/dev.
-    material = (
-        config.env("SETTINGS_ENCRYPTION_KEY")
-        or config.admin_token()
-        or config.env("CURSOR_APP_ID")
-        or "grok-trading-local-dev-only"
-    )
+    material = _encryption_material()
     digest = hashlib.sha256(material.encode("utf-8")).digest()
     return Fernet(base64.urlsafe_b64encode(digest))
 
@@ -86,9 +90,12 @@ def save(*, api_key: str | None, base_url: str, model: str, fast_model: str, kee
         elif not keep_existing_key and api_key is not None and str(api_key).strip() == "":
             # Explicit clear only when client sends empty and keep_existing_key is False.
             key = ""
+        normalized_base = llm_url.validate_llm_base_url(
+            base_url or config.LLM_BASE_URL_DEFAULT
+        )
         payload = {
             "api_key": key,
-            "base_url": (base_url or config.LLM_BASE_URL_DEFAULT).strip().rstrip("/") or config.LLM_BASE_URL_DEFAULT,
+            "base_url": normalized_base,
             "model": (model or config.LLM_MODEL_DEFAULT).strip() or config.LLM_MODEL_DEFAULT,
             "fast_model": (fast_model or config.LLM_FAST_MODEL_DEFAULT).strip() or config.LLM_FAST_MODEL_DEFAULT,
         }
@@ -134,7 +141,11 @@ def effective_api_key() -> str:
 
 def effective_base_url() -> str:
     data = load()
-    return str(data.get("base_url") or config.env("LLM_BASE_URL") or config.LLM_BASE_URL_DEFAULT).rstrip("/")
+    raw = str(data.get("base_url") or config.env("LLM_BASE_URL") or config.LLM_BASE_URL_DEFAULT)
+    try:
+        return llm_url.validate_llm_base_url(raw)
+    except ValueError:
+        return llm_url.validate_llm_base_url(config.LLM_BASE_URL_DEFAULT)
 
 
 def effective_model() -> str:
