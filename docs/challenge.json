@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T08:27:44Z",
+ "updated_utc": "2027-01-02T08:28:47Z",
  "equity": 735.51,
  "equity_at_entry": true,
  "cash": 735.51,
@@ -30,14 +30,9 @@
   "no-bundle": 1,
   "liquidity>=10k": 72,
   "volume-signal": 9,
-  "no-rebuy-30min": 10
+  "no-rebuy-30min": 11
  },
  "last_skips": [
-  {
-   "ts": 1798877962,
-   "symbol": "7orVKPoK",
-   "check": "no-rebuy-30min"
-  },
   {
    "ts": 1798878025,
    "symbol": "7orVKPoK",
@@ -82,6 +77,11 @@
    "ts": 1798878464,
    "symbol": "7orVKPoK",
    "check": "no-rebuy-30min"
+  },
+  {
+   "ts": 1798878527,
+   "symbol": "7orVKPoK",
+   "check": "no-rebuy-30min"
   }
  ],
  "gate_last": {
@@ -105,10 +105,6 @@
  },
  "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
  "journal_tail": [
-  "2027-01-02 08:24:36 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
-  "2027-01-02 08:24:38 [Publisher] challenge.json pushed equity $735.51 open 0 commit 1d99536b",
-  "2027-01-02 08:25:38 [Scanner] 38 solana tokens surfaced",
-  "2027-01-02 08:25:39 [RugCheck] BLOCK SKYPAD failed=['liquidity>=10k', 'age>=5min', 'fdv/liq<=60'] {'liq': 0, 'fdv': 5724.33, 'age_min': 4}",
   "2027-01-02 08:25:39 [SkipLog] SKIP SKYPAD stopping=liquidity>=10k {'liq': 0, 'fdv': 5724.33, 'age_min': 4}",
   "2027-01-02 08:25:39 [SkipLog] SKIP 7orVKPoK stopping=no-rebuy-30min ",
   "2027-01-02 08:25:39 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
@@ -119,6 +115,10 @@
   "2027-01-02 08:26:43 [Publisher] challenge.json pushed equity $735.51 open 0 commit 62e2f685",
   "2027-01-02 08:27:44 [Scanner] 38 solana tokens surfaced",
   "2027-01-02 08:27:44 [SkipLog] SKIP 7orVKPoK stopping=no-rebuy-30min ",
-  "2027-01-02 08:27:44 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
+  "2027-01-02 08:27:44 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
+  "2027-01-02 08:27:46 [Publisher] challenge.json pushed equity $735.51 open 0 commit e2adca89",
+  "2027-01-02 08:28:47 [Scanner] 38 solana tokens surfaced",
+  "2027-01-02 08:28:47 [SkipLog] SKIP 7orVKPoK stopping=no-rebuy-30min ",
+  "2027-01-02 08:28:47 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
  ]
 }
