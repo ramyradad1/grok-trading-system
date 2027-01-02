@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T17:21:46Z",
+ "updated_utc": "2027-01-02T17:22:49Z",
  "equity": 735.51,
  "equity_at_entry": true,
  "cash": 735.51,
@@ -108,9 +108,6 @@
  },
  "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
  "journal_tail": [
-  "2027-01-02 17:18:25 [Scanner] 42 solana tokens surfaced",
-  "2027-01-02 17:18:36 [Gate6] Grokterminal pass=False stopping=lp-locked>=95 checks={'untrusted-metadata': 'PASS', 'slots-full': 'PASS', 'lp-locked>=95': 'FAIL', 'mint-revoked': 'PASS', 'freeze-revoked': 'PASS', 'top10<20': 'PASS', 'tax<5': 'PASS', 'liq>=20k-recorded': 'PASS', 'no-bundle': 'FAIL'} lp=0 top10=18.97 tax=0 liq=20543.9 crowd_sell_m5=43.6",
-  "2027-01-02 17:18:36 [SkipLog] SKIP Grokterminal stopping=lp-locked>=95 {'untrusted-metadata': 'PASS', 'slots-full': 'PASS', 'lp-locked>=95': 'FAIL', 'mint-revoked': 'PASS', 'freeze-revoked': 'PASS', 'top10<20': 'PASS', 'tax<5': 'PASS', 'liq>=20k-recorded': 'PASS', 'no-bundle': 'FAIL'}",
   "2027-01-02 17:18:37 [Volume] skip zerocoin {'buys_h1': 590, 'sells_h1': 401, 'vol_h1': 110056, 'chg_h1_pct': 561, 'crowd_sell_pct_m5': 41.5, 'smart_wallet': 'NOT_MEASURED'}",
   "2027-01-02 17:18:37 [SkipLog] SKIP zerocoin stopping=volume-signal {'buys_h1': 590, 'sells_h1': 401, 'vol_h1': 110056, 'chg_h1_pct': 561, 'crowd_sell_pct_m5': 41.5, 'smart_wallet': 'NOT_MEASURED'}",
   "2027-01-02 17:18:37 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
@@ -122,6 +119,9 @@
   "2027-01-02 17:20:43 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
   "2027-01-02 17:20:45 [Publisher] challenge.json pushed equity $735.51 open 0 commit 584fc760",
   "2027-01-02 17:21:46 [Scanner] 41 solana tokens surfaced",
-  "2027-01-02 17:21:46 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
+  "2027-01-02 17:21:46 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
+  "2027-01-02 17:21:48 [Publisher] challenge.json pushed equity $735.51 open 0 commit be498e15",
+  "2027-01-02 17:22:49 [Scanner] 41 solana tokens surfaced",
+  "2027-01-02 17:22:49 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
  ]
 }
