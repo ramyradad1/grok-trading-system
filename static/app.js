@@ -428,6 +428,18 @@ function renderDesk(data) {
   const tn = data.testnet || {};
   const hl = ((data.hyperliquid || {}).testnet) || {};
   $("controlHint").textContent = `BINANCE TN ${tn.binance_reachable ? "OK" : (tn.binance_error || "—")} · KEYS ${tn.binance_keys ? "YES" : "NO"} · HL TN ${hl.ready ? "OK" : (hl.error || "NO KEY")} · MAINNET REFUSED`;
+  const llm = data.llm || {};
+  if ($("llmHint")) {
+    const bits = [
+      `LLM ${llm.mode || "rules"}`,
+      llm.selected_model || llm.model || "",
+      llm.has_key ? "KEY SET" : "NO KEY",
+      llm.protocol || "",
+    ];
+    if (llm.quota) bits.push(`QUOTA ${llm.quota}`);
+    else if (llm.error) bits.push(String(llm.error).slice(0, 100));
+    $("llmHint").textContent = bits.filter(Boolean).join(" · ");
+  }
   renderMeme(data);
 }
 

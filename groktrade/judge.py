@@ -3,57 +3,72 @@ from __future__ import annotations
 
 import json
 import time
-import urllib.request
 
-from groktrade import config
+from groktrade import llm
+
+
+def _safe_candidate(candidate: dict) -> dict:
+    """Strip balances/keys before any LLM call. AI cannot change risk or place orders."""
+    allow = {
+        "symbol", "side", "strength", "regime", "rsi", "finder", "expected_value",
+        "stop_pct", "take_pct", "asset_class", "adx", "atr",
+    }
+    return {k: candidate.get(k) for k in allow if k in candidate}
 
 
 def _llm_debate(candidate: dict) -> dict | None:
-    provider, key = config.llm_key()
-    if not key:
-        return None
+    safe = _safe_candidate(candidate)
     prompt = (
         "You are a trading JUDGE. Run a short BULL vs BEAR debate on this candidate trade. "
         "Reply JSON only: {\"bull\": \"...\", \"bear\": \"...\", \"verdict\": \"approve\"|\"reject\", \"reason\": \"...\"}. "
-        "Prefer reject when edge is unclear after fees.\n\nCANDIDATE:\n"
-        + json.dumps(candidate, default=str)[:3000]
+        "Prefer reject when edge is unclear after fees. "
+        "You cannot approve risk-limit changes or place orders.\n\nCANDIDATE:\n"
+        + json.dumps(safe, default=str)[:2500]
     )
-    try:
-        if provider == "xai":
-            url = "https://api.x.ai/v1/chat/completions"
-            model = "grok-2-latest"
-        else:
-            url = "https://api.openai.com/v1/chat/completions"
-            model = "gpt-4o-mini"
-        body = json.dumps({
-            "model": model,
-            "messages": [
-                {"role": "system", "content": "Return strict JSON only."},
-                {"role": "user", "content": prompt},
-            ],
-            "temperature": 0.2,
-        }).encode("utf-8")
-        req = urllib.request.Request(
-            url, data=body,
-            headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"},
-            method="POST",
-        )
-        with urllib.request.urlopen(req, timeout=25) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-        text = data["choices"][0]["message"]["content"]
-        start, end = text.find("{"), text.rfind("}")
-        if start >= 0 and end > start:
+    result = llm.chat(
+        [
+            {"role": "system", "content": "Return strict JSON only. Never request keys or balances."},
+            {"role": "user", "content": prompt},
+        ],
+        fast=False,  # opus-class for debate
+        temperature=0.2,
+        max_tokens=350,
+        purpose="judge_debate",
+    )
+    if not result.get("ok"):
+        if result.get("error"):
+            return {
+                "mode": "llm_error",
+                "verdict": "reject",
+                "reason": f"llm fallback: {result.get('error')}",
+                "bull": "",
+                "bear": result.get("quota") or result.get("error") or "",
+                "quota": result.get("quota") or "",
+            }
+        return None
+    text = result.get("text") or ""
+    start, end = text.find("{"), text.rfind("}")
+    if start >= 0 and end > start:
+        try:
             parsed = json.loads(text[start : end + 1])
             parsed["mode"] = "llm"
-            parsed["provider"] = provider
+            parsed["provider"] = "compatible"
+            parsed["model"] = result.get("model")
+            parsed["protocol"] = result.get("protocol")
             return parsed
-    except Exception as exc:
-        return {"mode": "llm_error", "verdict": "reject", "reason": f"llm failed: {type(exc).__name__}", "bull": "", "bear": str(exc)}
-    return None
+        except Exception:
+            pass
+    return {
+        "mode": "llm_parse_error",
+        "verdict": "reject",
+        "reason": "could not parse debate JSON",
+        "bull": "",
+        "bear": text[:240],
+    }
 
 
 def _rule_debate(candidate: dict) -> dict:
-    """Rule-based bull/bear when no LLM key — explicitly disclosed."""
+    """Rule-based bull/bear when no LLM key / quota — explicitly disclosed."""
     side = candidate.get("side") or "buy"
     strength = float(candidate.get("strength") or 0)
     regime = candidate.get("regime") or ""
@@ -80,26 +95,40 @@ def _rule_debate(candidate: dict) -> dict:
             bear_bits.append(f"RSI {rsi} oversold for short")
         if side == "buy" and 40 <= rsi <= 65:
             bull_bits.append(f"RSI {rsi} not extreme")
-    # Finder never approves: judge is separate. Default reject on any bear point or non-positive EV.
     reject = (ev <= 0) or (len(bear_bits) > len(bull_bits)) or strength < 0.4
+    st = llm.status()
+    note = "No LLM key — rule-based bull/bear debate (TradingAgents pattern)"
+    if st.get("quota"):
+        note = f"LLM quota/rate-limit — rule-based debate ({st['quota']})"
+    elif st.get("error") and st.get("has_key"):
+        note = f"LLM error — rule-based debate ({st['error'][:120]})"
     return {
         "mode": "rule_based",
-        "note": "No LLM key — rule-based bull/bear debate (TradingAgents pattern, degraded brain)",
+        "note": note,
         "bull": "; ".join(bull_bits) or "No strong bull case",
         "bear": "; ".join(bear_bits) or "No strong bear case",
         "verdict": "reject" if reject else "approve",
         "reason": "bear case wins or EV<=0" if reject else "bull case clears costs",
+        "quota": st.get("quota") or "",
     }
 
 
 def debate(candidate: dict) -> dict:
     """Returns transcript + verdict. Reject is final for this idea."""
-    result = _llm_debate(candidate) or _rule_debate(candidate)
+    result = _llm_debate(candidate)
+    if result is None or result.get("mode") == "llm_error":
+        # On hard LLM failure with partial payload, still prefer structured rule debate for verdict,
+        # but keep the error note visible.
+        ruled = _rule_debate(candidate)
+        if result and result.get("mode") == "llm_error":
+            ruled["note"] = result.get("reason") or ruled.get("note")
+            ruled["quota"] = result.get("quota") or ruled.get("quota")
+        result = ruled
     result["ts"] = int(time.time() * 1000)
     result["role"] = "JUDGE"
     result["symbol"] = candidate.get("symbol")
     result["side"] = candidate.get("side")
-    result["finder"] = candidate.get("finder")  # agent that found it — never self-approves
+    result["finder"] = candidate.get("finder")
     result["approved"] = str(result.get("verdict", "")).lower() == "approve"
     result["transcript"] = (
         f"BULL: {result.get('bull', '')}\nBEAR: {result.get('bear', '')}\n"

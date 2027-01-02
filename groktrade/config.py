@@ -181,12 +181,35 @@ def bybit_testnet_keys() -> tuple[str, str]:
     return env("BYBIT_TESTNET_API_KEY"), env("BYBIT_TESTNET_API_SECRET")
 
 
+# Provider-agnostic LLM (OpenAI-compatible + Anthropic /messages). Default: mwapi Claude.
+LLM_BASE_URL_DEFAULT = "https://api.mwapi.dev/v1"
+LLM_MODEL_DEFAULT = "claude-opus-5"  # debate / research
+LLM_FAST_MODEL_DEFAULT = "claude-sonnet-5"  # frequent cheap calls
+
+
+def llm_base_url() -> str:
+    return env("LLM_BASE_URL") or LLM_BASE_URL_DEFAULT
+
+
+def llm_api_key() -> str:
+    # Prefer LLM_API_KEY; legacy names kept only as silent fallbacks (not asked on Secrets card).
+    return env("LLM_API_KEY") or env("ANTHROPIC_API_KEY") or env("OPENAI_API_KEY") or env("XAI_API_KEY")
+
+
+def llm_model() -> str:
+    return env("LLM_MODEL") or LLM_MODEL_DEFAULT
+
+
+def llm_fast_model() -> str:
+    return env("LLM_FAST_MODEL") or LLM_FAST_MODEL_DEFAULT
+
+
 def llm_key() -> tuple[str, str]:
-    if env("XAI_API_KEY"):
-        return "xai", env("XAI_API_KEY")
-    if env("OPENAI_API_KEY"):
-        return "openai", env("OPENAI_API_KEY")
-    return "", ""
+    """Backward-compatible: (provider_label, api_key). Prefer llm_api_key() + llm module."""
+    key = llm_api_key()
+    if not key:
+        return "", ""
+    return "compatible", key
 
 
 def hyperliquid_testnet_key() -> str:

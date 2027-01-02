@@ -190,21 +190,42 @@ def recent_experiments(limit: int = 40) -> list[dict]:
 
 
 def run_nightly(candle_map: dict[str, list[list]]) -> dict:
-    """Deterministic lab run. AI may propose hypotheses later; numbers always computed here."""
+    """Deterministic lab run. AI may propose hypotheses; numbers always computed here."""
     started = int(time.time() * 1000)
     studies = []
     studies.extend(event_study_btc_drop(candle_map))
     studies.extend(event_study_volume_spike(candle_map))
+    planned: list[str] = []
+    try:
+        from groktrade import llm
+        planned = llm.plan_research_hypotheses({
+            "symbols": list(candle_map.keys())[:12],
+            "regimes": {},
+            "funding_extremes": [],
+        })
+        for hyp in planned:
+            # Record the plan; verdict pending until a numeric engine study exists.
+            studies.append(_record(
+                hyp,
+                {"source": "llm_plan", "executed": False},
+                {"n": 0, "note": "hypothesis logged; deterministic engine must compute before use"},
+                "planned_only",
+                kind="llm_planned_hypothesis",
+            ))
+    except Exception as exc:
+        planned = []
+        print(f"research plan llm skipped: {type(exc).__name__}")
     summary = {
         "ts": started,
         "n_experiments": len(studies),
         "interesting": sum(1 for s in studies if s["verdict"] == "interesting"),
         "failed": sum(1 for s in studies if s["verdict"] == "weak_or_failed"),
+        "planned": planned,
         "library_size": hypothesis_count(),
         "role_split": {
             "ai": "plans/picks hypotheses/interprets only",
             "engine": "computes all numbers; same data+params=same result",
-            "ai_cannot": ["change risk limits", "edit results"],
+            "ai_cannot": ["change risk limits", "edit results", "place orders"],
         },
     }
     store.meta_set("research_lab", json.dumps(summary))

@@ -19,6 +19,7 @@ from groktrade import (
     execution,
     futures_data,
     hyperliquid_feed,
+    llm,
     market,
     meme_scanner,
     pipeline,
@@ -859,6 +860,7 @@ def snapshot() -> dict:
                 "recent": research_lab.recent_experiments(15),
             },
             "libs": STATE.get("libs") or {},
+            "llm": llm.status(),
             "symbols": config.SYMBOLS,
             "equity_symbols": config.EQUITY_SYMBOLS,
             "risk": {
@@ -1038,6 +1040,10 @@ def start() -> None:
         "quantstats": _lib_ok("quantstats"),
         "skfolio": _lib_ok("skfolio"),
     }
+    try:
+        llm.refresh_models()
+    except Exception as exc:
+        print(f"llm refresh: {type(exc).__name__}: {exc}")
     try:
         registry.refresh()
     except Exception:
