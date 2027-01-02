@@ -153,15 +153,22 @@ def whale_watch(addresses: tuple[str, ...] | None = None, limit: int = 25) -> di
     out = {"ts": int(time.time() * 1000), "wallets": [], "error": "", "copy_trading": False, "note": "research only"}
     try:
         info = _info(testnet=False)
+        if not addresses:
+            out["error"] = "no whale wallets configured"
+            return out
         for addr in addresses:
             fills = []
             state = {}
             try:
                 fills = info.user_fills(addr) or []
+                if not isinstance(fills, list):
+                    fills = []
             except Exception as exc:
-                fills = [{"error": f"{type(exc).__name__}"}]
+                fills = [{"error": f"{type(exc).__name__}: {exc}"}]
             try:
                 state = info.user_state(addr) or {}
+                if not isinstance(state, dict):
+                    state = {"raw": state}
             except Exception as exc:
                 state = {"error": f"{type(exc).__name__}: {exc}"}
             margin = state.get("marginSummary") or {}
