@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T16:51:57Z",
+ "updated_utc": "2027-01-02T16:53:01Z",
  "equity": 735.51,
  "equity_at_entry": true,
  "cash": 735.51,
@@ -28,28 +28,13 @@
  "losses": 2,
  "skip_counts": {
   "no-bundle": 1,
-  "liquidity>=10k": 114,
-  "volume-signal": 15,
+  "liquidity>=10k": 116,
+  "volume-signal": 16,
   "no-rebuy-30min": 29,
   "lp-locked>=95-not-measured": 3,
   "fdv<=2M": 1
  },
  "last_skips": [
-  {
-   "ts": 1798906609,
-   "symbol": "FRAG",
-   "check": "liquidity>=10k"
-  },
-  {
-   "ts": 1798906610,
-   "symbol": "SHEAF",
-   "check": "liquidity>=10k"
-  },
-  {
-   "ts": 1798906610,
-   "symbol": "BASK",
-   "check": "liquidity>=10k"
-  },
   {
    "ts": 1798906610,
    "symbol": "SSP",
@@ -84,6 +69,21 @@
    "ts": 1798908400,
    "symbol": "SRL",
    "check": "liquidity>=10k"
+  },
+  {
+   "ts": 1798908780,
+   "symbol": "SPEAKBUILD",
+   "check": "liquidity>=10k"
+  },
+  {
+   "ts": 1798908780,
+   "symbol": "GS3",
+   "check": "liquidity>=10k"
+  },
+  {
+   "ts": 1798908781,
+   "symbol": "ORB",
+   "check": "volume-signal"
   }
  ],
  "gate_last": {
@@ -107,20 +107,20 @@
  },
  "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
  "journal_tail": [
-  "2027-01-02 16:46:43 [Publisher] challenge.json pushed equity $735.51 open 0 commit a8abb9f9",
-  "2027-01-02 16:47:44 [Scanner] 40 solana tokens surfaced",
-  "2027-01-02 16:47:44 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
-  "2027-01-02 16:47:46 [Publisher] challenge.json pushed equity $735.51 open 0 commit edced5ad",
-  "2027-01-02 16:48:47 [Scanner] 40 solana tokens surfaced",
-  "2027-01-02 16:48:47 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
-  "2027-01-02 16:48:50 [Publisher] challenge.json pushed equity $735.51 open 0 commit 75fdcd0c",
-  "2027-01-02 16:49:50 [Scanner] 40 solana tokens surfaced",
-  "2027-01-02 16:49:50 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
   "2027-01-02 16:49:53 [Publisher] challenge.json pushed equity $735.51 open 0 commit 00ec930c",
   "2027-01-02 16:50:54 [Scanner] 40 solana tokens surfaced",
   "2027-01-02 16:50:54 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
   "2027-01-02 16:50:56 [Publisher] challenge.json pushed equity $735.51 open 0 commit 72188e30",
   "2027-01-02 16:51:57 [Scanner] 40 solana tokens surfaced",
-  "2027-01-02 16:51:57 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
+  "2027-01-02 16:51:57 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
+  "2027-01-02 16:51:59 [Publisher] challenge.json pushed equity $735.51 open 0 commit ed7c564f",
+  "2027-01-02 16:53:00 [Scanner] 40 solana tokens surfaced",
+  "2027-01-02 16:53:00 [RugCheck] BLOCK SPEAKBUILD failed=['liquidity>=10k', 'age>=5min', 'fdv/liq<=60'] {'liq': 0, 'fdv': 8976.18, 'age_min': 4}",
+  "2027-01-02 16:53:00 [SkipLog] SKIP SPEAKBUILD stopping=liquidity>=10k {'liq': 0, 'fdv': 8976.18, 'age_min': 4}",
+  "2027-01-02 16:53:00 [RugCheck] BLOCK GS3 failed=['liquidity>=10k', 'age>=5min', 'fdv/liq<=60'] {'liq': 1.09, 'fdv': 16303, 'age_min': 2}",
+  "2027-01-02 16:53:00 [SkipLog] SKIP GS3 stopping=liquidity>=10k {'liq': 1.09, 'fdv': 16303, 'age_min': 2}",
+  "2027-01-02 16:53:01 [Volume] skip ORB {'buys_h1': 2193, 'sells_h1': 2785, 'vol_h1': 113205, 'chg_h1_pct': 223, 'crowd_sell_pct_m5': 51.8, 'smart_wallet': 'NOT_MEASURED'}",
+  "2027-01-02 16:53:01 [SkipLog] SKIP ORB stopping=volume-signal {'buys_h1': 2193, 'sells_h1': 2785, 'vol_h1': 113205, 'chg_h1_pct': 223, 'crowd_sell_pct_m5': 51.8, 'smart_wallet': 'NOT_MEASURED'}",
+  "2027-01-02 16:53:01 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
  ]
 }
