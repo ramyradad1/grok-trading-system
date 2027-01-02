@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T17:27:02Z",
+ "updated_utc": "2027-01-02T17:28:06Z",
  "equity": 735.51,
  "equity_at_entry": true,
  "cash": 735.51,
@@ -28,7 +28,7 @@
  "losses": 2,
  "skip_counts": {
   "no-bundle": 1,
-  "liquidity>=10k": 120,
+  "liquidity>=10k": 121,
   "volume-signal": 19,
   "no-rebuy-30min": 29,
   "lp-locked>=95-not-measured": 3,
@@ -36,11 +36,6 @@
   "lp-locked>=95": 1
  },
  "last_skips": [
-  {
-   "ts": 1798908780,
-   "symbol": "GS3",
-   "check": "liquidity>=10k"
-  },
   {
    "ts": 1798908781,
    "symbol": "ORB",
@@ -85,6 +80,11 @@
    "ts": 1798910317,
    "symbol": "zerocoin",
    "check": "volume-signal"
+  },
+  {
+   "ts": 1798910886,
+   "symbol": "VibeShip",
+   "check": "liquidity>=10k"
   }
  ],
  "gate_last": {
@@ -108,11 +108,6 @@
  },
  "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
  "journal_tail": [
-  "2027-01-02 17:21:48 [Publisher] challenge.json pushed equity $735.51 open 0 commit be498e15",
-  "2027-01-02 17:22:49 [Scanner] 41 solana tokens surfaced",
-  "2027-01-02 17:22:49 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
-  "2027-01-02 17:22:51 [Publisher] challenge.json pushed equity $735.51 open 0 commit 854c4708",
-  "2027-01-02 17:23:52 [Scanner] 41 solana tokens surfaced",
   "2027-01-02 17:23:52 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
   "2027-01-02 17:23:55 [Publisher] challenge.json pushed equity $735.51 open 0 commit f0e3f7e1",
   "2027-01-02 17:24:56 [Scanner] 41 solana tokens surfaced",
@@ -122,6 +117,11 @@
   "2027-01-02 17:25:59 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
   "2027-01-02 17:26:01 [Publisher] challenge.json pushed equity $735.51 open 0 commit b06b0259",
   "2027-01-02 17:27:02 [Scanner] 41 solana tokens surfaced",
-  "2027-01-02 17:27:02 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
+  "2027-01-02 17:27:02 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
+  "2027-01-02 17:27:05 [Publisher] challenge.json pushed equity $735.51 open 0 commit 44f80bd4",
+  "2027-01-02 17:28:06 [Scanner] 41 solana tokens surfaced",
+  "2027-01-02 17:28:06 [RugCheck] BLOCK VibeShip failed=['liquidity>=10k', 'age>=5min'] {'liq': 7489.36, 'fdv': 17603, 'age_min': 2}",
+  "2027-01-02 17:28:06 [SkipLog] SKIP VibeShip stopping=liquidity>=10k {'liq': 7489.36, 'fdv': 17603, 'age_min': 2}",
+  "2027-01-02 17:28:06 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
  ]
 }
