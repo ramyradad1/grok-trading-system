@@ -118,11 +118,59 @@ def market_symbol(symbol: str) -> str:
     return symbol
 
 
-def fetch_ohlcv(symbol: str, limit: int = 300) -> list[list]:
+def fetch_ohlcv(symbol: str, limit: int = 300, timeframe: str | None = None) -> list[list]:
     ex = exchange()
     mapped = market_symbol(symbol)
-    rows = ex.fetch_ohlcv(mapped, config.TIMEFRAME, limit=limit)
+    rows = ex.fetch_ohlcv(mapped, timeframe or config.TIMEFRAME, limit=limit)
     return rows or []
+
+
+def fetch_equity_ohlcv(symbol: str, limit: int = 120) -> list[list]:
+    """Daily equity bars for SPY/QQQ/NVDA — scout + paper signals only, never executed."""
+    try:
+        import yfinance as yf
+        hist = yf.Ticker(symbol).history(period="6mo", interval="1d")
+        if hist is None or hist.empty:
+            return []
+        rows = []
+        for ts, row in hist.tail(limit).iterrows():
+            rows.append([
+                int(ts.timestamp() * 1000),
+                float(row["Open"]), float(row["High"]), float(row["Low"]),
+                float(row["Close"]), float(row.get("Volume") or 0),
+            ])
+        return rows
+    except Exception as exc:
+        print(f"equity {symbol}: {type(exc).__name__}: {exc}")
+        return _equity_stooq(symbol, limit)
+
+
+def _equity_stooq(symbol: str, limit: int) -> list[list]:
+    import csv
+    import io
+    import urllib.request
+    url = f"https://stooq.com/q/d/l/?s={symbol.lower()}.us&i=d"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "grok-trading-system/2.0"})
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            text = resp.read().decode("utf-8", errors="ignore")
+        reader = csv.DictReader(io.StringIO(text))
+        rows = []
+        for row in reader:
+            try:
+                from datetime import datetime, timezone
+                dt = datetime.strptime(row["Date"], "%Y-%m-%d").replace(tzinfo=timezone.utc)
+                rows.append([
+                    int(dt.timestamp() * 1000),
+                    float(row["Open"]), float(row["High"]), float(row["Low"]),
+                    float(row["Close"]), float(row.get("Volume") or 0),
+                ])
+            except Exception:
+                continue
+        return rows[-limit:]
+    except Exception as exc:
+        print(f"stooq {symbol}: {type(exc).__name__}")
+        return []
 
 
 def refresh_tickers() -> None:

@@ -27,6 +27,7 @@
       <div class="tabs">
         <button id="tabHud" class="on" type="button">HUD</button>
         <button id="tabDesk" type="button">DESK</button>
+        <button id="tabMeme" type="button">MEME</button>
       </div>
       <div class="clock" id="clock">00:00:00 UTC</div>
     </div>
@@ -44,6 +45,7 @@
         <h2>AI / AGENTS</h2>
         <div class="big odo" data-odo="conf">0</div>
         <div class="sqgrid agents" id="agentGrid"></div>
+        <div class="agent-legend" id="agentLegend"></div>
       </section>
       <section class="panel grow">
         <h2>ENCRYPTION</h2>
@@ -110,15 +112,26 @@
       <div class="table" id="fillTable"></div>
     </section>
     <section class="panel">
-      <h2>TRADE JOURNAL</h2>
+      <h2>TRADE JOURNAL // JUDGE</h2>
       <div class="table" id="journalTable"></div>
     </section>
     <section class="panel">
-      <h2>BACKTEST // WALK-FORWARD</h2>
-      <div class="table" id="btTable"></div>
+      <h2>BRIEFS // MORNING REPORT</h2>
+      <div class="table" id="briefTable"></div>
+      <p class="comment" id="morningBox"></p>
     </section>
     <section class="panel">
-      <h2>METRICS</h2>
+      <h2>BACKTEST // VALIDATOR // STAGES</h2>
+      <div class="table" id="btTable"></div>
+      <div class="table" id="stageTable"></div>
+    </section>
+    <section class="panel">
+      <h2>WHALE WATCH // READ-ONLY</h2>
+      <div class="table" id="whaleTable"></div>
+      <p class="hint">No copy-trading. Public Hyperliquid fills / PnL only.</p>
+    </section>
+    <section class="panel">
+      <h2>METRICS // CONTROLS</h2>
       <div class="metrics" id="metricsBox"></div>
       <p class="comment" id="commentBox"></p>
       <div class="controls">
@@ -128,18 +141,29 @@
         <button type="button" data-act="kill">KILL</button>
         <button type="button" data-act="reset">RESET PAPER</button>
         <button type="button" data-act="mode_paper">PAPER</button>
-        <button type="button" data-act="mode_testnet">TESTNET</button>
+        <button type="button" data-act="mode_testnet">BINANCE TESTNET</button>
+        <button type="button" data-act="mode_hl_testnet">HL TESTNET</button>
       </div>
-      <p class="hint" id="controlHint">CONTROLS NEED THE ADMIN TOKEN. TESTNET STAYS OFF UNTIL SANDBOX KEYS WORK.</p>
+      <p class="hint" id="controlHint">CONTROLS NEED THE ADMIN TOKEN. MAINNET REFUSED.</p>
+    </section>
+  </main>
+
+  <main id="meme" class="desk hidden">
+    <section class="panel wide">
+      <h2>SOLANA MEMECOIN SCANNER // PAPER ONLY</h2>
+      <p class="hint" id="memeStatus">Checking DexScreener / Rugcheck…</p>
+      <div class="table" id="memeOk"></div>
+      <h2>REJECTED</h2>
+      <div class="table" id="memeBad"></div>
     </section>
   </main>
 
   <footer class="foot">
     <span class="pill">GROK BOT</span>
-    <span class="pill">SIX AGENTS - ONE PROFIT</span>
+    <span class="pill">SEVEN AGENTS · ONE DESK</span>
     <span class="pill">SPREAD <b class="odo" data-odo="spread">0</b></span>
     <span class="pill" id="feedPill">FEED —</span>
-    <span class="pill" id="riskPill">RISK 1% / TRADE</span>
+    <span class="pill" id="riskPill">RISK 1% / TRADE · HALT 2%</span>
   </footer>
 
   <script src="/static/vendor/three.min.js"></script>

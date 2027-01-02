@@ -1,15 +1,17 @@
+# Published live service (dashboard + paper/testnet). Stays under host size limits.
+# The four analysis libraries are in requirements-full.txt and run via the in-repo
+# research worker; results are served on this same dashboard (no separate site).
 fastapi==0.170.9
 uvicorn==0.58.0
 ccxt==4.6.0
 cryptofeed==2.5.0
 duckdb==2.0.1
 APScheduler==3.11.4
-TA-Lib==0.8.4
-quantstats==0.0.86
-skfolio==1.18.8
-vectorbt==1.2.3
-freqtrade==2026.12
 pandas
 numpy
+scipy
 psycopg[binary]
 httpx
+yfinance==1.9.0
+hyperliquid-python-sdk==0.20.0
+eth-account

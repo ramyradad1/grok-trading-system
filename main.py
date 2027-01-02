@@ -72,7 +72,8 @@ def state():
 
 @app.get("/api/candles")
 def candles(symbol: str = "BTC/USDT"):
-    if symbol not in config.SYMBOLS:
+    allowed = set(config.SYMBOLS) | set(config.EQUITY_SYMBOLS)
+    if symbol not in allowed:
         return JSONResponse({"error": "unknown symbol"}, status_code=400)
     return JSONResponse(engine.candles_for(symbol), headers={"Cache-Control": "no-store"})
 

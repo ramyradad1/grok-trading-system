@@ -1,0 +1,9 @@
+# Full local / research environment — all four analysis libraries (unchanged).
+-r requirements.txt
+TA-Lib==0.8.4
+quantstats==0.0.86
+skfolio==1.18.8
+vectorbt==1.2.3
+freqtrade==2026.12
+hyperliquid-python-sdk==0.20.0
+eth-account

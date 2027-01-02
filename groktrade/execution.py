@@ -124,34 +124,89 @@ class PaperBroker:
     def equity(self, prices: dict[str, float]) -> float:
         total = self.cash
         for symbol, pos in self.positions.items():
-            total += pos["qty"] * float(prices.get(symbol) or pos["entry"])
+            mark = float(prices.get(symbol) or pos["entry"])
+            side = pos.get("side") or "buy"
+            lev = float(pos.get("leverage") or 1)
+            if side == "short":
+                # Margin locked + unrealized PnL
+                margin = float(pos.get("margin") or (pos["qty"] * pos["entry"] / lev))
+                total += margin + (pos["entry"] - mark) * pos["qty"]
+            else:
+                total += pos["qty"] * mark
         return total
 
-    def buy(self, symbol: str, qty: float, price: float, reason: str) -> dict:
+    def buy(self, symbol: str, qty: float, price: float, reason: str, leverage: float = 1.0) -> dict:
+        lev = max(1.0, min(float(leverage or 1.0), config.PAPER_MAX_LEVERAGE))
         fill_price = price * (1 + config.PAPER_SLIPPAGE)
-        cost = qty * fill_price
-        fee = cost * config.PAPER_FEE
-        if cost + fee > self.cash + 1e-9:
+        notional = qty * fill_price
+        margin = notional / lev
+        fee = notional * config.PAPER_FEE
+        if margin + fee > self.cash + 1e-9:
             raise RuntimeError("insufficient paper cash")
-        self.cash -= cost + fee
+        self.cash -= margin + fee
         self.positions[symbol] = {
             "qty": qty,
             "entry": fill_price,
             "stop": 0.0,
             "take": 0.0,
             "opened_ts": int(time.time() * 1000),
+            "side": "buy",
+            "leverage": lev,
+            "margin": margin,
         }
-        return _fill(symbol, "buy", qty, fill_price, fee, "paper", reason)
+        fill = _fill(symbol, "buy", qty, fill_price, fee, "paper", reason)
+        fill["leverage"] = lev
+        fill["slippage"] = config.PAPER_SLIPPAGE
+        return fill
+
+    def short(self, symbol: str, qty: float, price: float, reason: str, leverage: float = 1.0) -> dict:
+        """Paper-only short. Spot testnet cannot short."""
+        lev = max(1.0, min(float(leverage or 1.0), config.PAPER_MAX_LEVERAGE))
+        fill_price = price * (1 - config.PAPER_SLIPPAGE)
+        notional = qty * fill_price
+        margin = notional / lev
+        fee = notional * config.PAPER_FEE
+        if margin + fee > self.cash + 1e-9:
+            raise RuntimeError("insufficient paper cash")
+        self.cash -= margin + fee
+        self.positions[symbol] = {
+            "qty": qty,
+            "entry": fill_price,
+            "stop": 0.0,
+            "take": 0.0,
+            "opened_ts": int(time.time() * 1000),
+            "side": "short",
+            "leverage": lev,
+            "margin": margin,
+        }
+        fill = _fill(symbol, "short", qty, fill_price, fee, "paper", reason)
+        fill["leverage"] = lev
+        fill["slippage"] = config.PAPER_SLIPPAGE
+        return fill
 
     def sell(self, symbol: str, price: float, reason: str) -> dict:
         pos = self.positions.pop(symbol)
-        fill_price = price * (1 - config.PAPER_SLIPPAGE)
-        proceeds = pos["qty"] * fill_price
-        fee = proceeds * config.PAPER_FEE
-        self.cash += proceeds - fee
-        fill = _fill(symbol, "sell", pos["qty"], fill_price, fee, "paper", reason)
+        side = pos.get("side") or "buy"
+        lev = float(pos.get("leverage") or 1)
+        margin = float(pos.get("margin") or (pos["qty"] * pos["entry"] / max(lev, 1)))
+        if side == "short":
+            fill_price = price * (1 + config.PAPER_SLIPPAGE)
+            fee = abs(pos["qty"] * fill_price) * config.PAPER_FEE
+            pnl = (pos["entry"] - fill_price) * pos["qty"] - fee
+            self.cash += margin + pnl
+            fill = _fill(symbol, "cover", pos["qty"], fill_price, fee, "paper", reason)
+        else:
+            fill_price = price * (1 - config.PAPER_SLIPPAGE)
+            proceeds = pos["qty"] * fill_price
+            fee = proceeds * config.PAPER_FEE
+            # Return mark-to-market: release leftover after margin accounting
+            pnl = (fill_price - pos["entry"]) * pos["qty"] - fee
+            self.cash += margin + pnl
+            fill = _fill(symbol, "sell", pos["qty"], fill_price, fee, "paper", reason)
         fill["entry"] = pos["entry"]
-        fill["pnl"] = (fill_price - pos["entry"]) * pos["qty"] - fee
+        fill["pnl"] = pnl
+        fill["leverage"] = lev
+        fill["slippage"] = config.PAPER_SLIPPAGE
         return fill
 
 

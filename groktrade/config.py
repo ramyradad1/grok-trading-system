@@ -5,6 +5,7 @@ import os
 
 APP_NAME = "GROK // TRADING SYSTEM v2.0"
 
+# Crypto watchlist (spot / paper). Includes Breakout15 focus names.
 SYMBOLS = [
     "BTC/USDT",
     "ETH/USDT",
@@ -15,28 +16,89 @@ SYMBOLS = [
     "DOGE/USDT",
     "AVAX/USDT",
     "LINK/USDT",
+    "XLM/USDT",
+    "UNI/USDT",
+    "HBAR/USDT",
 ]
 
+# Equities: scout + paper signals only. Never sent to exchange execution.
+EQUITY_SYMBOLS = ["SPY", "QQQ", "NVDA"]
+
 TIMEFRAME = "5m"
+BREAKOUT_TIMEFRAME = "15m"
 STARTING_BALANCE = 10_000.0
 
-# Risk limits enforced in risk.py, independent of strategy votes.
+# Risk limits enforced in risk.py / desk Risk Officer. Independent of AI.
 RISK_PER_TRADE = 0.01
 ATR_STOP_MULT = 1.6
 ATR_TAKE_MULT = 2.8
 MAX_POSITION_PCT = 0.18
 MAX_GROSS_EXPOSURE = 0.55
 MAX_CONCURRENT = 4
-DAILY_LOSS_LIMIT = 0.03
+DAILY_LOSS_LIMIT = 0.02  # Risk Officer: 2% daily loss halt
+MAX_DRAWDOWN = 0.15
 COOLDOWN_SECONDS = 20 * 60
 COOLDOWN_AFTER_LOSSES = 2
 PAPER_FEE = 0.001
 PAPER_SLIPPAGE = 0.0005
+PAPER_MAX_LEVERAGE = 3.0  # never 20x; article recommends lower leverage
+TRUST_AFTER_TRADES = 30  # Source C: wait for 30+ closed trades before trusting
+
+# Breakout15 (Source B). TP +2.2% as requested; stop 1.5%.
+BREAKOUT15 = {
+    "lookback": 1,  # prior 15m bar high/low
+    "volume_mult": 2.5,
+    "volume_avg_bars": 2,  # 30 minutes on 15m bars
+    "stop_pct": 0.015,
+    "take_pct": 0.022,
+    "btc_against_bars": 2,
+}
 
 # Adaptive coordinator weights stay inside these bounds.
 WEIGHT_MIN = 0.08
 WEIGHT_MAX = 0.40
 WEIGHT_MAX_STEP = 0.03
+
+# Research / validator gates (Source A) + anti-overfit (Virginia / pukocharts)
+RESEARCH_MIN_TRADES = 20
+RESEARCH_MIN_SHARPE_IS = 0.0
+RESEARCH_MIN_SHARPE_OOS = 0.3
+RESEARCH_MAX_DRAWDOWN = 0.35
+RESEARCH_MIN_WF_STABILITY = 0.0  # OOS/IS sharpe ratio floor when IS > 0
+RESEARCH_MIN_DSR = 0.5
+VALIDATOR_COST_MULT = 1.5
+VALIDATOR_MIN_TRADES = 20
+VALIDATOR_MIN_SHARPE_OOS = 0.5
+VALIDATOR_MIN_STRESS_SHARPE = 0.0
+VALIDATOR_MIN_DSR = 0.90
+VALIDATOR_MAX_DRIFT_Z = -2.0
+PORTFOLIO_CORR_CAP = 0.70
+MONTE_CARLO_SHUFFLES = 200
+MONTE_CARLO_PCTL = 0.95  # real result must beat ~95% of shuffles
+PARAM_NEIGHBOR_TOL = 0.15  # neighbouring params must also work within this band
+HYPOTHESIS_PENALTY_FLOOR = 1  # DSR / multiple-testing uses tested hypothesis count
+
+# Staged deployment (research -> paper -> testnet_small -> testnet_normal)
+STAGE_ORDER = ("research", "paper", "testnet_small", "testnet_normal")
+STAGE_DEMOTE_DRAWDOWN = 0.08
+STAGE_PROMOTE_MIN_TRADES = 30
+STAGE_PROMOTE_MIN_SHARPE = 0.4
+TESTNET_SMALL_NOTIONAL_CAP = 50.0  # USDT per order while in testnet_small
+
+# Futures public signals (no keys)
+FUTURES_FUNDING_EXTREME = 0.001  # |funding| >= 0.1%
+FUTURES_OI_SPIKE_PCT = 0.08
+FUTURES_LIQ_CASCADE_MULT = 3.0
+
+# Memecoin scanner (Solana, paper only)
+MEME_MIN_LIQUIDITY_USD = 50_000
+MEME_SCAN_ENABLED = True
+DEXSCREENER_BASE = "https://api.dexscreener.com/latest/dex"
+RUGCHECK_BASE = "https://api.rugcheck.xyz/v1"
+
+# Event-study defaults for nightly research lab
+EVENT_BTC_DROP_PCTS = (0.02, 0.03)
+EVENT_HORIZONS_H = (4, 12, 24)
 
 # Mainnet is refused in code. There is no switch that turns it on.
 ALLOW_MAINNET = False
@@ -56,14 +118,46 @@ MAINNET_HOST_MARKERS = (
     "api.bytick.com",
 )
 
-AGENT_IDS = ("trend", "meanrev", "breakout", "momentum", "volatility")
+# Signal strategies the Strategy Researcher pitches (plus Breakout15).
+SIGNAL_IDS = ("trend", "meanrev", "breakout", "momentum", "volatility", "breakout15")
+
+# Seven-role desk (Source A). UI shows 00-06.
+DESK_AGENTS = {
+    "00": {"id": "chief", "label": "00 CHIEF", "role": "Chief of Staff"},
+    "01": {"id": "scout", "label": "01 SCOUT", "role": "Market Scout"},
+    "02": {"id": "research", "label": "02 RESEARCH", "role": "Strategy Researcher"},
+    "03": {"id": "validate", "label": "03 VALIDATE", "role": "Validator"},
+    "04": {"id": "portfolio", "label": "04 PORTFOLIO", "role": "Portfolio Manager"},
+    "05": {"id": "risk", "label": "05 RISK", "role": "Risk Officer"},
+    "06": {"id": "execute", "label": "06 EXECUTE", "role": "Execution Trader"},
+}
+
+# Source C pipeline labels mapped onto the desk (separation of duties).
+PIPELINE = ("SCOUT", "DOUBT", "SIZE", "EXIT", "DIARY")
+
+# Dredd0x hedge-fund pipeline folded into the 7-agent desk (one NO kills the idea).
+# BOSS=00, analysts under 01/02, GUARD+JUDGE=03, BANKER=05, SNIPER=06, SCRIBE=diary.
+HF_PIPELINE = ("ANALYST", "GUARD", "JUDGE", "BANKER", "SNIPER", "SCRIBE", "BOSS")
+ASSET_ANALYSTS = ("crypto", "stocks", "gold")
+WATCH_MINUTES_BEFORE_TRADE = 60  # never trade a market not watched ≥60 minutes
+WHALE_WALLETS = (
+    "0xe657c2b5c2c985f40d1dda3bab6b10220cf3f300",
+)
+
+# Hyperliquid — public data always; TESTNET execution optional; mainnet refused.
+HYPERLIQUID_TESTNET_URL = "https://api.hyperliquid-testnet.xyz"
+HYPERLIQUID_MAINNET_URL = "https://api.hyperliquid.xyz"  # data OK; trading refused
+HL_WATCH = ("BTC", "ETH", "SOL", "NVDA", "TSLA", "GOLD")  # perps if listed
+
+AGENT_IDS = SIGNAL_IDS  # backward-compatible weights keys
 AGENT_LABELS = {
-    "trend": "01 TREND",
-    "meanrev": "02 MEANREV",
-    "breakout": "03 BREAKOUT",
-    "momentum": "04 MOMENTUM",
-    "volatility": "05 VOLATILITY",
-    "coordinator": "06 COORDINATOR",
+    "trend": "TREND",
+    "meanrev": "MEANREV",
+    "breakout": "BREAKOUT",
+    "momentum": "MOMENTUM",
+    "volatility": "VOLATILITY",
+    "breakout15": "BREAKOUT15",
+    "coordinator": "COORDINATOR",
 }
 
 
@@ -93,3 +187,16 @@ def llm_key() -> tuple[str, str]:
     if env("OPENAI_API_KEY"):
         return "openai", env("OPENAI_API_KEY")
     return "", ""
+
+
+def telegram_bot_token() -> str:
+    return env("TELEGRAM_BOT_TOKEN")
+
+
+def telegram_chat_id() -> str:
+    return env("TELEGRAM_CHAT_ID")
+
+
+def hyperliquid_testnet_key() -> str:
+    """Optional Hyperliquid TESTNET private key. Never used against mainnet."""
+    return env("HYPERLIQUID_TESTNET_PRIVATE_KEY")

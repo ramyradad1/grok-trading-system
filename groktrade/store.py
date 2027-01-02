@@ -53,6 +53,26 @@ CREATE TABLE IF NOT EXISTS backtests (
 CREATE TABLE IF NOT EXISTS commentary (
   ts BIGINT, source TEXT, text TEXT
 );
+CREATE TABLE IF NOT EXISTS experiments (
+  ts BIGINT,
+  experiment_id TEXT,
+  hypothesis TEXT,
+  params TEXT,
+  result TEXT,
+  verdict TEXT,
+  engine TEXT,
+  kind TEXT
+);
+CREATE TABLE IF NOT EXISTS strategy_stages (
+  agent TEXT PRIMARY KEY,
+  stage TEXT,
+  updated_ts BIGINT,
+  metrics TEXT,
+  reason TEXT
+);
+CREATE TABLE IF NOT EXISTS briefs (
+  id TEXT PRIMARY KEY, ts BIGINT, kind TEXT, role TEXT, text TEXT, payload TEXT
+);
 CREATE TABLE IF NOT EXISTS meta (
   key TEXT PRIMARY KEY, value TEXT
 );

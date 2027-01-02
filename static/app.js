@@ -320,18 +320,24 @@ function renderHud(data) {
 
   const agents = $("agentGrid");
   agents.innerHTML = "";
-  const btcVotes = (data.votes || {})["BTC/USDT"] || {};
-  ["trend", "meanrev", "breakout", "momentum", "volatility"].forEach((name, i) => {
-    const v = btcVotes[name] || { side: "flat" };
+  const deskAgents = ((data.desk || {}).agents) || [];
+  const fallback = [
+    { code: "00", status: data.killed ? "sell" : "buy" },
+    { code: "01", status: "flat" }, { code: "02", status: "flat" }, { code: "03", status: "flat" },
+    { code: "04", status: "flat" }, { code: "05", status: (data.risk && data.risk.daily_loss_limit === 0.02) ? "buy" : "flat" },
+    { code: "06", status: (data.confidence || 0) > 20 ? "buy" : "flat" },
+  ];
+  (deskAgents.length ? deskAgents : fallback).forEach((a) => {
     const sq = document.createElement("div");
-    sq.className = "sq agent " + (v.side === "buy" ? "buy" : v.side === "sell" ? "sell" : "");
-    sq.textContent = String(i + 1).padStart(2, "0");
+    const st = a.status || "flat";
+    sq.className = "sq agent " + (st === "buy" ? "buy" : st === "sell" ? "sell" : "");
+    sq.title = (a.label || a.code) + " — " + (a.detail || a.role || "");
+    sq.textContent = a.code || "00";
     agents.appendChild(sq);
   });
-  const coord = document.createElement("div");
-  coord.className = "sq agent " + ((data.confidence || 0) > 20 ? "buy" : "");
-  coord.textContent = "06";
-  agents.appendChild(coord);
+  if ($("agentLegend")) {
+    $("agentLegend").textContent = deskAgents.map((a) => a.label || a.code).join(" · ") || "00–06 DESK";
+  }
 
   const hashes = (data.fills || []).slice(0, 12).map((f) => hashOf(`${f.id}${f.symbol}${f.price}`) + " " + f.symbol);
   if (!hashes.length) hashes.push(hashOf(String(data.utc)) + " IDLE");
@@ -369,34 +375,80 @@ function renderHud(data) {
   if (btcPx) push(series.tape, btcPx);
   push(series.nodes, (data.feed && data.feed.updates) || 0);
 
-  if (!$("desk").classList.contains("hidden")) renderDesk(data);
+  if (!$("desk").classList.contains("hidden") || !$("meme").classList.contains("hidden")) renderDesk(data);
 }
 
 function renderDesk(data) {
   const pos = $("posTable");
   pos.innerHTML = (data.positions || []).map((p) =>
-    `<div><span>${p.symbol}</span><span>${fmt(p.qty, 5)}</span><span>${fmt(p.entry, 2)}</span><span class="${p.upnl >= 0 ? "up" : "dn"}">${fmt(p.upnl, 2)}</span></div>`
+    `<div><span>${p.symbol} ${p.side || "buy"}</span><span>${fmt(p.qty, 5)}</span><span>${fmt(p.entry, 2)}</span><span class="${p.upnl >= 0 ? "up" : "dn"}">${fmt(p.upnl, 2)}</span></div>`
   ).join("") || "<div>NO OPEN POSITIONS</div>";
   $("fillTable").innerHTML = (data.fills || []).map((f) =>
     `<div><span>${f.symbol}</span><span>${f.side}</span><span>${fmt(f.price, 2)}</span><span>${fmt(f.qty, 5)}</span></div>`
   ).join("") || "<div>NO FILLS YET</div>";
-  $("journalTable").innerHTML = (data.journal || []).map((j) =>
-    `<div><span>${j.symbol}</span><span>${j.action}</span><span>${j.reason}</span><span>${new Date(j.ts).toISOString().slice(11, 19)}</span></div>`
-  ).join("") || "<div>JOURNAL EMPTY</div>";
+  $("journalTable").innerHTML = (data.journal || []).map((j) => {
+    const debate = j.payload && j.payload.transcript ? String(j.payload.transcript).slice(0, 80) : j.reason;
+    return `<div><span>${j.symbol}</span><span>${j.action}</span><span>${debate}</span><span>${new Date(j.ts).toISOString().slice(11, 19)}</span></div>`;
+  }).join("") || "<div>JOURNAL EMPTY</div>";
+  const briefs = data.briefs || [];
+  $("briefTable").innerHTML = briefs.slice(0, 12).map((b) =>
+    `<div><span>${b.kind || ""}</span><span>${b.role || ""}</span><span>${(b.text || "").slice(0, 90)}</span><span>${b.ts ? new Date(b.ts).toISOString().slice(11, 19) : ""}</span></div>`
+  ).join("") || "<div>NO BRIEFS YET</div>";
+  $("morningBox").textContent = ((data.morning_report || {}).lines || []).join(" · ") || "";
+  const validator = ((data.backtest || {}).validator) || {};
   const reports = ((data.backtest || {}).reports || []);
-  $("btTable").innerHTML = reports.map((r) => {
-    const trend = (((r.agents || {}).trend || {}).out_of_sample) || {};
-    return `<div><span>${r.symbol || ""}</span><span>OOS SH ${trend.sharpe ?? "—"}</span><span>PNL ${trend.total_pnl ?? "—"}</span><span>DD ${trend.max_drawdown ?? "—"}</span></div>`;
-  }).join("") || "<div>BACKTEST RUNNING</div>";
+  $("btTable").innerHTML = Object.keys(validator).length
+    ? Object.entries(validator).map(([name, v]) =>
+      `<div><span>${name}</span><span>${v.validated ? "PASS" : "REJECT"}</span><span>OOS ${(v.avg_oos_sharpe ?? "—")}</span><span>stress ${(v.avg_stress_sharpe ?? "—")}</span></div>`
+    ).join("")
+    : (reports.map((r) => {
+        const b15 = (((r.agents || {}).breakout15 || {}).out_of_sample) || (((r.agents || {}).trend || {}).out_of_sample) || {});
+        return `<div><span>${r.symbol || ""}</span><span>OOS SH ${b15.sharpe ?? "—"}</span><span>PNL ${b15.total_pnl ?? "—"}</span><span>DD ${b15.max_drawdown ?? "—"}</span></div>`;
+      }).join("") || "<div>BACKTEST RUNNING</div>");
+  const stages = ((data.stages || {}).stages) || {};
+  $("stageTable").innerHTML = Object.keys(stages).length
+    ? Object.entries(stages).map(([name, s]) =>
+      `<div><span>${name}</span><span>${s.stage || "research"}</span><span>${s.reason || ""}</span><span></span></div>`
+    ).join("")
+    : "<div>STAGES PENDING</div>";
+  const whales = ((data.whales || {}).wallets) || [];
+  $("whaleTable").innerHTML = whales.length
+    ? whales.map((w) => {
+        const fill = (w.fills || [])[0];
+        return `<div><span>${(w.address || "").slice(0, 10)}…</span><span>AV ${w.account_value ?? "—"}</span><span>${fill ? (fill.coin + " " + fill.side) : "no fills"}</span><span>${fill && fill.closedPnl != null ? fill.closedPnl : ""}</span></div>`;
+      }).join("")
+    : `<div>${(data.whales || {}).error || "WHALE WATCH LOADING / UNREACHABLE"}</div>`;
   const m = data.metrics || {};
   $("metricsBox").innerHTML = [
     ["EQUITY", fmt(m.equity, 2)], ["PNL", fmt(m.pnl, 2)], ["WIN RATE", fmt((m.win_rate || 0) * 100, 1) + "%"],
     ["SHARPE", fmt(m.sharpe, 3)], ["MAX DD", fmt((m.max_drawdown || 0) * 100, 2) + "%"],
-    ["VOL", fmt(m.volatility, 3)], ["TRADES", m.trades || 0], ["OPEN", m.open_positions || 0],
+    ["VOL", fmt(m.volatility, 3)], ["TRADES", m.trades || 0], ["TRUSTED", m.trusted ? "YES" : "NO (<30)"],
   ].map(([k, v]) => `<div>${k} <b>${v}</b></div>`).join("");
   $("commentBox").textContent = (data.commentary && data.commentary.text) || "";
   const tn = data.testnet || {};
-  $("controlHint").textContent = `TESTNET BINANCE ${tn.binance_reachable ? "REACHABLE" : (tn.binance_error || "WAITING")} · KEYS ${tn.binance_keys ? "PRESENT" : "MISSING"} · MAINNET REFUSED`;
+  const hl = ((data.hyperliquid || {}).testnet) || {};
+  $("controlHint").textContent = `BINANCE TN ${tn.binance_reachable ? "OK" : (tn.binance_error || "—")} · KEYS ${tn.binance_keys ? "YES" : "NO"} · HL TN ${hl.ready ? "OK" : (hl.error || "NO KEY")} · MAINNET REFUSED`;
+  renderMeme(data);
+}
+
+function renderMeme(data) {
+  const meme = data.meme || {};
+  if ($("memeStatus")) {
+    $("memeStatus").textContent = meme.reachable === false
+      ? (`Public data unreachable — scanner skipped. ${meme.error || ""}`)
+      : (meme.ok ? `Paper only · min liquidity $${(meme.min_liquidity_usd || 50000).toLocaleString()} · fully at risk`
+        : (meme.error || "Scanner idle"));
+  }
+  if ($("memeOk")) {
+    $("memeOk").innerHTML = (meme.candidates || []).map((c) =>
+      `<div><span>${c.name}</span><span>$${fmt(c.liquidity_usd || 0, 0)}</span><span>${(c.mint || "").slice(0, 8)}…</span><span>OK</span></div>`
+    ).join("") || "<div>NO PASSING CANDIDATES</div>";
+  }
+  if ($("memeBad")) {
+    $("memeBad").innerHTML = (meme.rejected || []).slice(0, 20).map((c) =>
+      `<div><span>${c.name}</span><span>$${(c.liquidity_usd || 0).toFixed?.(0) || c.liquidity_usd}</span><span>${(c.reasons || []).join("; ").slice(0, 60)}</span><span>REJECT</span></div>`
+    ).join("") || "<div>NO REJECTS YET</div>";
+  }
 }
 
 let chart, candleSeries, emaFast, emaSlow;
@@ -467,15 +519,24 @@ function clock() {
   $("clock").textContent = d.toISOString().slice(11, 19) + " UTC";
 }
 
+function showTab(name) {
+  ["hud", "desk", "meme"].forEach((id) => $(id) && $(id).classList.add("hidden"));
+  ["tabHud", "tabDesk", "tabMeme"].forEach((id) => $(id) && $(id).classList.remove("on"));
+  if (name === "desk") { $("desk").classList.remove("hidden"); $("tabDesk").classList.add("on"); loadCandles(); }
+  else if (name === "meme") { $("meme").classList.remove("hidden"); $("tabMeme").classList.add("on"); }
+  else { $("hud").classList.remove("hidden"); $("tabHud").classList.add("on"); }
+}
+
 function boot() {
   const pick = $("symbolPick");
-  ["BTC/USDT","ETH/USDT","SOL/USDT","BNB/USDT","XRP/USDT","ADA/USDT","DOGE/USDT","AVAX/USDT","LINK/USDT"].forEach((s) => {
+  ["BTC/USDT","ETH/USDT","SOL/USDT","BNB/USDT","XRP/USDT","ADA/USDT","DOGE/USDT","AVAX/USDT","LINK/USDT","XLM/USDT","UNI/USDT","HBAR/USDT","SPY","QQQ","NVDA"].forEach((s) => {
     const o = document.createElement("option");
     o.value = s; o.textContent = s; pick.appendChild(o);
   });
   pick.onchange = () => { state.symbol = pick.value; loadCandles(); };
-  $("tabHud").onclick = () => { $("hud").classList.remove("hidden"); $("desk").classList.add("hidden"); $("tabHud").classList.add("on"); $("tabDesk").classList.remove("on"); };
-  $("tabDesk").onclick = () => { $("desk").classList.remove("hidden"); $("hud").classList.add("hidden"); $("tabDesk").classList.add("on"); $("tabHud").classList.remove("on"); loadCandles(); };
+  $("tabHud").onclick = () => showTab("hud");
+  $("tabDesk").onclick = () => showTab("desk");
+  if ($("tabMeme")) $("tabMeme").onclick = () => showTab("meme");
   document.querySelectorAll("[data-act]").forEach((btn) => btn.onclick = () => sendControl(btn.dataset.act));
   initTorus();
   clock();
@@ -484,7 +545,8 @@ function boot() {
   setInterval(() => { if (!$("desk").classList.contains("hidden")) loadCandles(); }, 8000);
   if (!REDUCED) setInterval(tickOdo, 80);
   const view = new URLSearchParams(location.search).get("view");
-  if (view === "desk") $("tabDesk").click();
+  if (view === "desk") showTab("desk");
+  if (view === "meme") showTab("meme");
   seedCharts();
   poll();
   requestAnimationFrame(frame);

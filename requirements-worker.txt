@@ -1,0 +1,4 @@
+# Same stack as requirements.txt. Kept so a background research process can share
+# one codebase if the host ever needs an invisible second process — same DB,
+# same dashboard, no separate site.
+-r requirements.txt
