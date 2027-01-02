@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T11:30:57Z",
+ "updated_utc": "2027-01-02T11:32:00Z",
  "equity": 735.51,
  "equity_at_entry": true,
  "cash": 735.51,
@@ -31,14 +31,10 @@
   "liquidity>=10k": 84,
   "volume-signal": 12,
   "no-rebuy-30min": 29,
-  "lp-locked>=95-not-measured": 1
+  "lp-locked>=95-not-measured": 1,
+  "fdv<=2M": 1
  },
  "last_skips": [
-  {
-   "ts": 1798884952,
-   "symbol": "FAUCET",
-   "check": "liquidity>=10k"
-  },
   {
    "ts": 1798884952,
    "symbol": "FRONTLINE",
@@ -83,6 +79,11 @@
    "ts": 1798888631,
    "symbol": "Geeked",
    "check": "liquidity>=10k"
+  },
+  {
+   "ts": 1798889520,
+   "symbol": "CBUCKS",
+   "check": "fdv<=2M"
   }
  ],
  "gate_last": {
@@ -106,11 +107,6 @@
  },
  "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
  "journal_tail": [
-  "2027-01-02 11:25:42 [Publisher] challenge.json pushed equity $735.51 open 0 commit 4f831748",
-  "2027-01-02 11:26:43 [Scanner] 34 solana tokens surfaced",
-  "2027-01-02 11:26:43 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
-  "2027-01-02 11:26:47 [Publisher] challenge.json pushed equity $735.51 open 0 commit 524c4628",
-  "2027-01-02 11:27:47 [Scanner] 34 solana tokens surfaced",
   "2027-01-02 11:27:47 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
   "2027-01-02 11:27:50 [Publisher] challenge.json pushed equity $735.51 open 0 commit ebb62fe4",
   "2027-01-02 11:28:50 [Scanner] 34 solana tokens surfaced",
@@ -120,6 +116,11 @@
   "2027-01-02 11:29:54 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
   "2027-01-02 11:29:56 [Publisher] challenge.json pushed equity $735.51 open 0 commit 7a2f5268",
   "2027-01-02 11:30:57 [Scanner] 34 solana tokens surfaced",
-  "2027-01-02 11:30:57 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
+  "2027-01-02 11:30:57 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
+  "2027-01-02 11:30:59 [Publisher] challenge.json pushed equity $735.51 open 0 commit 6db7d571",
+  "2027-01-02 11:32:00 [Scanner] 35 solana tokens surfaced",
+  "2027-01-02 11:32:00 [RugCheck] BLOCK CBUCKS failed=['fdv<=2M'] {'liq': 211437.06, 'fdv': 3103555, 'age_min': 126302}",
+  "2027-01-02 11:32:00 [SkipLog] SKIP CBUCKS stopping=fdv<=2M {'liq': 211437.06, 'fdv': 3103555, 'age_min': 126302}",
+  "2027-01-02 11:32:00 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
  ]
 }
