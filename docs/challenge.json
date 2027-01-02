@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T08:32:57Z",
+ "updated_utc": "2027-01-02T08:34:00Z",
  "equity": 735.51,
  "equity_at_entry": true,
  "cash": 735.51,
@@ -30,14 +30,9 @@
   "no-bundle": 1,
   "liquidity>=10k": 72,
   "volume-signal": 9,
-  "no-rebuy-30min": 15
+  "no-rebuy-30min": 16
  },
  "last_skips": [
-  {
-   "ts": 1798878276,
-   "symbol": "7orVKPoK",
-   "check": "no-rebuy-30min"
-  },
   {
    "ts": 1798878339,
    "symbol": "SKYPAD",
@@ -82,6 +77,11 @@
    "ts": 1798878777,
    "symbol": "7orVKPoK",
    "check": "no-rebuy-30min"
+  },
+  {
+   "ts": 1798878840,
+   "symbol": "7orVKPoK",
+   "check": "no-rebuy-30min"
   }
  ],
  "gate_last": {
@@ -105,10 +105,6 @@
  },
  "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
  "journal_tail": [
-  "2027-01-02 08:29:49 [Scanner] 38 solana tokens surfaced",
-  "2027-01-02 08:29:49 [SkipLog] SKIP 7orVKPoK stopping=no-rebuy-30min ",
-  "2027-01-02 08:29:49 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
-  "2027-01-02 08:29:51 [Publisher] challenge.json pushed equity $735.51 open 0 commit 917092cb",
   "2027-01-02 08:30:51 [Scanner] 38 solana tokens surfaced",
   "2027-01-02 08:30:51 [SkipLog] SKIP 7orVKPoK stopping=no-rebuy-30min ",
   "2027-01-02 08:30:51 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
@@ -119,6 +115,10 @@
   "2027-01-02 08:31:56 [Publisher] challenge.json pushed equity $735.51 open 0 commit c2798f97",
   "2027-01-02 08:32:57 [Scanner] 38 solana tokens surfaced",
   "2027-01-02 08:32:57 [SkipLog] SKIP 7orVKPoK stopping=no-rebuy-30min ",
-  "2027-01-02 08:32:57 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
+  "2027-01-02 08:32:57 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
+  "2027-01-02 08:32:59 [Publisher] challenge.json pushed equity $735.51 open 0 commit 21419325",
+  "2027-01-02 08:34:00 [Scanner] 38 solana tokens surfaced",
+  "2027-01-02 08:34:00 [SkipLog] SKIP 7orVKPoK stopping=no-rebuy-30min ",
+  "2027-01-02 08:34:00 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
  ]
 }
