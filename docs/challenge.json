@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T07:10:11Z",
+ "updated_utc": "2027-01-02T07:11:13Z",
  "equity": 815.41,
  "equity_at_entry": true,
  "cash": 815.41,
@@ -95,9 +95,6 @@
  },
  "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
  "journal_tail": [
-  "2027-01-02 07:07:02 [SkipLog] SKIP HYDRA stopping=liquidity>=10k {'liq': 0, 'fdv': 3396.07, 'age_min': 2}",
-  "2027-01-02 07:07:02 [RugCheck] BLOCK OUTCOME failed=['liquidity>=10k', 'age>=5min'] {'liq': 8228.48, 'fdv': 20815, 'age_min': 2}",
-  "2027-01-02 07:07:02 [SkipLog] SKIP OUTCOME stopping=liquidity>=10k {'liq': 8228.48, 'fdv': 20815, 'age_min': 2}",
   "2027-01-02 07:07:02 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
   "2027-01-02 07:07:04 [Publisher] challenge.json pushed equity $815.41 open 0 commit 23664b97",
   "2027-01-02 07:08:05 [Scanner] 48 solana tokens surfaced",
@@ -109,6 +106,9 @@
   "2027-01-02 07:10:10 [Scanner] 48 solana tokens surfaced",
   "2027-01-02 07:10:11 [RugCheck] BLOCK CHUNKYBOY failed=['liquidity>=10k', 'fdv/liq<=60'] {'liq': 0, 'fdv': 7801.65, 'age_min': 9}",
   "2027-01-02 07:10:11 [SkipLog] SKIP CHUNKYBOY stopping=liquidity>=10k {'liq': 0, 'fdv': 7801.65, 'age_min': 9}",
-  "2027-01-02 07:10:11 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0"
+  "2027-01-02 07:10:11 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
+  "2027-01-02 07:10:13 [Publisher] challenge.json pushed equity $815.41 open 0 commit 16c83b63",
+  "2027-01-02 07:11:13 [Scanner] 48 solana tokens surfaced",
+  "2027-01-02 07:11:13 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0"
  ]
 }
