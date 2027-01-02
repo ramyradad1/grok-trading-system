@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T10:19:04Z",
+ "updated_utc": "2027-01-02T10:20:07Z",
  "equity": 735.51,
  "equity_at_entry": true,
  "cash": 735.51,
@@ -105,9 +105,6 @@
  },
  "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
  "journal_tail": [
-  "2027-01-02 10:15:52 [SkipLog] SKIP MONSTEAD stopping=volume-signal {'buys_h1': 1449, 'sells_h1': 1743, 'vol_h1': 59917, 'chg_h1_pct': 71.76, 'crowd_sell_pct_m5': 60.3, 'smart_wallet': 'NOT_MEASURED'}",
-  "2027-01-02 10:15:52 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
-  "2027-01-02 10:15:55 [Publisher] challenge.json pushed equity $735.51 open 0 commit 8bb993d6",
   "2027-01-02 10:16:56 [Scanner] 37 solana tokens surfaced",
   "2027-01-02 10:16:56 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
   "2027-01-02 10:16:58 [Publisher] challenge.json pushed equity $735.51 open 0 commit c9543bd1",
@@ -119,6 +116,9 @@
   "2027-01-02 10:18:00 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
   "2027-01-02 10:18:03 [Publisher] challenge.json pushed equity $735.51 open 0 commit c5776300",
   "2027-01-02 10:19:04 [Scanner] 37 solana tokens surfaced",
-  "2027-01-02 10:19:04 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
+  "2027-01-02 10:19:04 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
+  "2027-01-02 10:19:07 [Publisher] challenge.json pushed equity $735.51 open 0 commit 9ad8e8d4",
+  "2027-01-02 10:20:07 [Scanner] 37 solana tokens surfaced",
+  "2027-01-02 10:20:07 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
  ]
 }
