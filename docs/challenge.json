@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T16:21:08Z",
+ "updated_utc": "2027-01-02T16:22:11Z",
  "equity": 735.51,
  "equity_at_entry": true,
  "cash": 735.51,
@@ -28,18 +28,13 @@
  "losses": 2,
  "skip_counts": {
   "no-bundle": 1,
-  "liquidity>=10k": 110,
+  "liquidity>=10k": 111,
   "volume-signal": 15,
   "no-rebuy-30min": 29,
   "lp-locked>=95-not-measured": 2,
   "fdv<=2M": 1
  },
  "last_skips": [
-  {
-   "ts": 1798906608,
-   "symbol": "GROKCADE",
-   "check": "volume-signal"
-  },
   {
    "ts": 1798906608,
    "symbol": "code",
@@ -84,6 +79,11 @@
    "ts": 1798906611,
    "symbol": "ROY",
    "check": "liquidity>=10k"
+  },
+  {
+   "ts": 1798906931,
+   "symbol": "BitHub",
+   "check": "liquidity>=10k"
   }
  ],
  "gate_last": {
@@ -107,11 +107,6 @@
  },
  "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
  "journal_tail": [
-  "2027-01-02 16:16:51 [RugCheck] BLOCK ROY failed=['liquidity>=10k', 'fdv/liq<=60'] {'liq': 0, 'fdv': 18061.89, 'age_min': 977}",
-  "2027-01-02 16:16:51 [SkipLog] SKIP ROY stopping=liquidity>=10k {'liq': 0, 'fdv': 18061.89, 'age_min': 977}",
-  "2027-01-02 16:16:51 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
-  "2027-01-02 16:16:55 [Publisher] challenge.json pushed equity $735.51 open 0 commit 55ec0382",
-  "2027-01-02 16:17:55 [Scanner] 40 solana tokens surfaced",
   "2027-01-02 16:17:55 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
   "2027-01-02 16:17:59 [Publisher] challenge.json pushed equity $735.51 open 0 commit a86000d0",
   "2027-01-02 16:19:00 [Scanner] 40 solana tokens surfaced",
@@ -121,6 +116,11 @@
   "2027-01-02 16:20:04 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
   "2027-01-02 16:20:07 [Publisher] challenge.json pushed equity $735.51 open 0 commit 0c723d78",
   "2027-01-02 16:21:08 [Scanner] 40 solana tokens surfaced",
-  "2027-01-02 16:21:08 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
+  "2027-01-02 16:21:08 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
+  "2027-01-02 16:21:10 [Publisher] challenge.json pushed equity $735.51 open 0 commit 906c518c",
+  "2027-01-02 16:22:11 [Scanner] 39 solana tokens surfaced",
+  "2027-01-02 16:22:11 [RugCheck] BLOCK BitHub failed=['liquidity>=10k', 'age>=5min'] {'liq': 8940.23, 'fdv': 24019, 'age_min': 1}",
+  "2027-01-02 16:22:11 [SkipLog] SKIP BitHub stopping=liquidity>=10k {'liq': 8940.23, 'fdv': 24019, 'age_min': 1}",
+  "2027-01-02 16:22:11 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
  ]
 }
