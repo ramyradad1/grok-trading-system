@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T16:16:25Z",
+ "updated_utc": "2027-01-02T16:16:51Z",
  "equity": 735.51,
  "equity_at_entry": true,
  "cash": 735.51,
@@ -28,66 +28,66 @@
  "losses": 2,
  "skip_counts": {
   "no-bundle": 1,
-  "liquidity>=10k": 85,
-  "volume-signal": 12,
+  "liquidity>=10k": 110,
+  "volume-signal": 15,
   "no-rebuy-30min": 29,
-  "lp-locked>=95-not-measured": 1,
+  "lp-locked>=95-not-measured": 2,
   "fdv<=2M": 1
  },
  "last_skips": [
   {
-   "ts": 1798884952,
-   "symbol": "MONSTEAD",
+   "ts": 1798906608,
+   "symbol": "GROKCADE",
    "check": "volume-signal"
   },
   {
-   "ts": 1798885079,
-   "symbol": "cigcat",
+   "ts": 1798906608,
+   "symbol": "code",
    "check": "liquidity>=10k"
   },
   {
-   "ts": 1798885080,
-   "symbol": "Rush",
-   "check": "volume-signal"
-  },
-  {
-   "ts": 1798885461,
-   "symbol": "matrix",
+   "ts": 1798906609,
+   "symbol": "QUBI",
    "check": "liquidity>=10k"
   },
   {
-   "ts": 1798885461,
-   "symbol": "IPO",
+   "ts": 1798906609,
+   "symbol": "FRIED",
    "check": "liquidity>=10k"
   },
   {
-   "ts": 1798887234,
-   "symbol": "SliTaz",
-   "check": "lp-locked>=95-not-measured"
-  },
-  {
-   "ts": 1798887739,
-   "symbol": "Bool",
+   "ts": 1798906609,
+   "symbol": "SIP",
    "check": "liquidity>=10k"
   },
   {
-   "ts": 1798888631,
-   "symbol": "Geeked",
+   "ts": 1798906609,
+   "symbol": "FRAG",
    "check": "liquidity>=10k"
   },
   {
-   "ts": 1798889520,
-   "symbol": "CBUCKS",
-   "check": "fdv<=2M"
+   "ts": 1798906610,
+   "symbol": "SHEAF",
+   "check": "liquidity>=10k"
   },
   {
-   "ts": 1798889583,
-   "symbol": "Burpee",
+   "ts": 1798906610,
+   "symbol": "BASK",
+   "check": "liquidity>=10k"
+  },
+  {
+   "ts": 1798906610,
+   "symbol": "SSP",
+   "check": "liquidity>=10k"
+  },
+  {
+   "ts": 1798906611,
+   "symbol": "ROY",
    "check": "liquidity>=10k"
   }
  ],
  "gate_last": {
-  "symbol": "SliTaz",
+  "symbol": "League",
   "checks": {
    "untrusted-metadata": "PASS",
    "slots-full": "PASS",
@@ -102,25 +102,25 @@
   "lp_locked_pct": null,
   "top10_pct": null,
   "tax_pct": null,
-  "liq_usd": 10077.3,
-  "ts": 1798887234
+  "liq_usd": 14752.5,
+  "ts": 1798906602
  },
  "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
  "journal_tail": [
-  "2027-01-02 12:00:32 [Publisher] challenge.json pushed equity $735.51 open 0 commit 44c81fd8",
-  "2027-01-02 12:01:32 [Scanner] 36 solana tokens surfaced",
-  "2027-01-02 12:01:32 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
-  "2027-01-02 12:01:34 [Publisher] publish failed (loop continues): list index out of range",
-  "2027-01-02 16:15:04 [Publisher] publish failed (loop continues): list index out of range",
-  "2027-01-02 16:15:04 [Scanner] /token-profiles/latest/v1 failed: HTTPSConnectionPool(host='api.dexscreener.com', port=443): Max retries exceeded with url: /token-profiles/latest/v1 (Caused by SSLError(SSLError(1, '[SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1000)')))",
-  "2027-01-02 16:15:04 [Scanner] /token-boosts/latest/v1 failed: HTTPSConnectionPool(host='api.dexscreener.com', port=443): Max retries exceeded with url: /token-boosts/latest/v1 (Caused by SSLError(SSLError(1, '[SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1000)')))",
-  "2027-01-02 16:15:04 [Scanner] 0 solana tokens surfaced",
-  "2027-01-02 16:15:04 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
-  "2027-01-02 16:15:04 [Publisher] publish failed (loop continues): list index out of range",
-  "2027-01-02 16:16:04 [Scanner] /token-profiles/latest/v1 failed: HTTPSConnectionPool(host='api.dexscreener.com', port=443): Max retries exceeded with url: /token-profiles/latest/v1 (Caused by SSLError(SSLError(1, '[SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1000)')))",
-  "2027-01-02 16:16:04 [Scanner] /token-boosts/latest/v1 failed: HTTPSConnectionPool(host='api.dexscreener.com', port=443): Max retries exceeded with url: /token-boosts/latest/v1 (Caused by SSLError(SSLError(1, '[SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1000)')))",
-  "2027-01-02 16:16:04 [Scanner] 0 solana tokens surfaced",
-  "2027-01-02 16:16:04 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
-  "2027-01-02 16:16:04 [Publisher] publish failed (loop continues): list index out of range"
+  "2027-01-02 16:16:49 [RugCheck] BLOCK FRIED failed=['liquidity>=10k'] {'liq': 8619.12, 'fdv': 22951, 'age_min': 2549}",
+  "2027-01-02 16:16:49 [SkipLog] SKIP FRIED stopping=liquidity>=10k {'liq': 8619.12, 'fdv': 22951, 'age_min': 2549}",
+  "2027-01-02 16:16:49 [RugCheck] BLOCK SIP failed=['liquidity>=10k'] {'liq': 6369.51, 'fdv': 12961, 'age_min': 452}",
+  "2027-01-02 16:16:49 [SkipLog] SKIP SIP stopping=liquidity>=10k {'liq': 6369.51, 'fdv': 12961, 'age_min': 452}",
+  "2027-01-02 16:16:49 [RugCheck] BLOCK FRAG failed=['liquidity>=10k'] {'liq': 7019.38, 'fdv': 11827, 'age_min': 143}",
+  "2027-01-02 16:16:49 [SkipLog] SKIP FRAG stopping=liquidity>=10k {'liq': 7019.38, 'fdv': 11827, 'age_min': 143}",
+  "2027-01-02 16:16:50 [RugCheck] BLOCK SHEAF failed=['liquidity>=10k', 'fdv/liq<=60'] {'liq': 0, 'fdv': 1638.27, 'age_min': 165}",
+  "2027-01-02 16:16:50 [SkipLog] SKIP SHEAF stopping=liquidity>=10k {'liq': 0, 'fdv': 1638.27, 'age_min': 165}",
+  "2027-01-02 16:16:50 [RugCheck] BLOCK BASK failed=['liquidity>=10k'] {'liq': 7154.31, 'fdv': 15550, 'age_min': 214}",
+  "2027-01-02 16:16:50 [SkipLog] SKIP BASK stopping=liquidity>=10k {'liq': 7154.31, 'fdv': 15550, 'age_min': 214}",
+  "2027-01-02 16:16:50 [RugCheck] BLOCK SSP failed=['liquidity>=10k'] {'liq': 5827.46, 'fdv': 9108, 'age_min': 1708}",
+  "2027-01-02 16:16:50 [SkipLog] SKIP SSP stopping=liquidity>=10k {'liq': 5827.46, 'fdv': 9108, 'age_min': 1708}",
+  "2027-01-02 16:16:51 [RugCheck] BLOCK ROY failed=['liquidity>=10k', 'fdv/liq<=60'] {'liq': 0, 'fdv': 18061.89, 'age_min': 977}",
+  "2027-01-02 16:16:51 [SkipLog] SKIP ROY stopping=liquidity>=10k {'liq': 0, 'fdv': 18061.89, 'age_min': 977}",
+  "2027-01-02 16:16:51 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
  ]
 }
