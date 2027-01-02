@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T17:42:03Z",
+ "updated_utc": "2027-01-02T17:43:06Z",
  "equity": 735.51,
  "equity_at_entry": true,
  "cash": 735.51,
@@ -108,9 +108,6 @@
  },
  "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
  "journal_tail": [
-  "2027-01-02 17:38:50 [Scanner] 40 solana tokens surfaced",
-  "2027-01-02 17:38:50 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
-  "2027-01-02 17:38:55 [Publisher] challenge.json pushed equity $735.51 open 0 commit a7032c0d",
   "2027-01-02 17:39:55 [Scanner] 40 solana tokens surfaced",
   "2027-01-02 17:39:55 [RugCheck] BLOCK Specto failed=['liquidity>=10k', 'fdv/liq<=60'] {'liq': 0, 'fdv': 8041.24, 'age_min': 6}",
   "2027-01-02 17:39:55 [SkipLog] SKIP Specto stopping=liquidity>=10k {'liq': 0, 'fdv': 8041.24, 'age_min': 6}",
@@ -122,6 +119,9 @@
   "2027-01-02 17:42:03 [Scanner] 40 solana tokens surfaced",
   "2027-01-02 17:42:03 [RugCheck] BLOCK gUrl failed=['liquidity>=10k', 'fdv/liq<=60'] {'liq': 2.92, 'fdv': 4808, 'age_min': 935}",
   "2027-01-02 17:42:03 [SkipLog] SKIP gUrl stopping=liquidity>=10k {'liq': 2.92, 'fdv': 4808, 'age_min': 935}",
-  "2027-01-02 17:42:03 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
+  "2027-01-02 17:42:03 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0",
+  "2027-01-02 17:42:05 [Publisher] challenge.json pushed equity $735.51 open 0 commit cea1139a",
+  "2027-01-02 17:43:06 [Scanner] 40 solana tokens surfaced",
+  "2027-01-02 17:43:06 [Logger] equity $735.51 cash $735.51 open 0 closed 2 wins 0"
  ]
 }
