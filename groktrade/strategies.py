@@ -186,11 +186,16 @@ class Breakout15Strategy(_Base):
         dataframe["prior_high"] = dataframe["high"].shift(1)
         dataframe["prior_low"] = dataframe["low"].shift(1)
         avg_n = max(2, int(cfg["volume_avg_bars"]))
-        dataframe["vol_avg30"] = dataframe["volume"].rolling(avg_n).mean()
+        # Prior completed bars only — avoids look-ahead in the 30m volume average.
+        dataframe["vol_avg30"] = dataframe["volume"].shift(1).rolling(avg_n).mean()
         if "btc_close" in dataframe.columns:
             dataframe["btc_ret"] = dataframe["btc_close"].pct_change(cfg["btc_against_bars"])
         else:
             dataframe["btc_ret"] = 0.0
+        dataframe["enter_long"] = 0
+        dataframe["enter_short"] = 0
+        dataframe["exit_long"] = 0
+        dataframe["exit_short"] = 0
         return dataframe
 
     def populate_entry_trend(self, dataframe: pd.DataFrame, metadata: dict) -> pd.DataFrame:

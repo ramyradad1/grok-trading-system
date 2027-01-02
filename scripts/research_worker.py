@@ -27,8 +27,8 @@ def main() -> None:
     candles_15m = {}
     for symbol in symbols:
         try:
-            candles[symbol] = market.fetch_ohlcv(symbol, limit=320)
-            candles_15m[symbol] = market.fetch_ohlcv(symbol, limit=320, timeframe=config.BREAKOUT_TIMEFRAME)
+            candles[symbol] = market.fetch_ohlcv(symbol, limit=1000)
+            candles_15m[symbol] = market.fetch_ohlcv(symbol, limit=1000, timeframe=config.BREAKOUT_TIMEFRAME)
             print(f"fetched {symbol} {len(candles[symbol])} 5m / {len(candles_15m[symbol])} 15m")
         except Exception as exc:
             print(f"{symbol}: {type(exc).__name__}: {exc}")

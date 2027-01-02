@@ -189,14 +189,6 @@ def llm_key() -> tuple[str, str]:
     return "", ""
 
 
-def telegram_bot_token() -> str:
-    return env("TELEGRAM_BOT_TOKEN")
-
-
-def telegram_chat_id() -> str:
-    return env("TELEGRAM_CHAT_ID")
-
-
 def hyperliquid_testnet_key() -> str:
     """Optional Hyperliquid TESTNET private key. Never used against mainnet."""
     return env("HYPERLIQUID_TESTNET_PRIVATE_KEY")

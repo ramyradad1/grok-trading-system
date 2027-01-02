@@ -21,7 +21,6 @@ from groktrade import (
     hyperliquid_feed,
     market,
     meme_scanner,
-    notify,
     pipeline,
     registry,
     research_lab,
@@ -556,15 +555,12 @@ def _maybe_briefs() -> None:
     if flags["pre_us_open"]:
         brief = desk.build_brief("pre_us_open", scout, risk_s, metrics, equities)
         briefs = desk.append_brief(briefs, brief)
-        notify.send(brief["text"])
     if flags["post_us_close"]:
         brief = desk.build_brief("post_us_close", scout, risk_s, metrics, equities)
         briefs = desk.append_brief(briefs, brief)
-        notify.send(brief["text"])
     if flags["sunday_report"]:
         brief = desk.build_brief("sunday", scout, risk_s, metrics, equities)
         briefs = desk.append_brief(briefs, brief)
-        notify.send(brief["text"])
     # Morning diary once per UTC day
     morning_key = f"morning-{_today()}"
     if not store.meta_get(morning_key):
@@ -575,7 +571,6 @@ def _maybe_briefs() -> None:
         brief["text"] = " | ".join(brief["lines"])
         briefs = desk.append_brief(briefs, brief)
         store.meta_set(morning_key, json.dumps(report))
-        notify.send(brief["text"])
     STATE["briefs"] = briefs
 
 
@@ -863,7 +858,6 @@ def snapshot() -> dict:
                 "summary": (STATE.get("research_lab") or {}).get("summary"),
                 "recent": research_lab.recent_experiments(15),
             },
-            "notify": notify.status(),
             "libs": STATE.get("libs") or {},
             "symbols": config.SYMBOLS,
             "equity_symbols": config.EQUITY_SYMBOLS,
