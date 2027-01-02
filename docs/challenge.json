@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T06:50:20Z",
+ "updated_utc": "2027-01-02T06:51:22Z",
  "equity": 815.41,
  "equity_at_entry": true,
  "cash": 815.41,
@@ -19,15 +19,10 @@
  "losses": 1,
  "skip_counts": {
   "no-bundle": 1,
-  "liquidity>=10k": 55,
+  "liquidity>=10k": 56,
   "volume-signal": 9
  },
  "last_skips": [
-  {
-   "ts": 1798870550,
-   "symbol": "$MSHK",
-   "check": "liquidity>=10k"
-  },
   {
    "ts": 1798870551,
    "symbol": "CLONE",
@@ -72,6 +67,11 @@
    "ts": 1798872057,
    "symbol": "IPG",
    "check": "volume-signal"
+  },
+  {
+   "ts": 1798872682,
+   "symbol": "WNN",
+   "check": "liquidity>=10k"
   }
  ],
  "gate_last": {
@@ -95,11 +95,6 @@
  },
  "smart_wallet": "NOT_MEASURED (DexScreener has no per-wallet data)",
  "journal_tail": [
-  "2027-01-02 06:45:09 [Publisher] challenge.json pushed equity $815.41 open 0 commit d4ee6b28",
-  "2027-01-02 06:46:09 [Scanner] 48 solana tokens surfaced",
-  "2027-01-02 06:46:09 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
-  "2027-01-02 06:46:11 [Publisher] challenge.json pushed equity $815.41 open 0 commit d019236a",
-  "2027-01-02 06:47:12 [Scanner] 48 solana tokens surfaced",
   "2027-01-02 06:47:12 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
   "2027-01-02 06:47:14 [Publisher] challenge.json pushed equity $815.41 open 0 commit 3760b99a",
   "2027-01-02 06:48:15 [Scanner] 48 solana tokens surfaced",
@@ -109,6 +104,11 @@
   "2027-01-02 06:49:17 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
   "2027-01-02 06:49:19 [Publisher] challenge.json pushed equity $815.41 open 0 commit c3fc0bf4",
   "2027-01-02 06:50:20 [Scanner] 48 solana tokens surfaced",
-  "2027-01-02 06:50:20 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0"
+  "2027-01-02 06:50:20 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0",
+  "2027-01-02 06:50:22 [Publisher] challenge.json pushed equity $815.41 open 0 commit 6280d16e",
+  "2027-01-02 06:51:22 [Scanner] 48 solana tokens surfaced",
+  "2027-01-02 06:51:22 [RugCheck] BLOCK WNN failed=['liquidity>=10k', 'age>=5min'] {'liq': 5727.57, 'fdv': 10850, 'age_min': 2}",
+  "2027-01-02 06:51:22 [SkipLog] SKIP WNN stopping=liquidity>=10k {'liq': 5727.57, 'fdv': 10850, 'age_min': 2}",
+  "2027-01-02 06:51:22 [Logger] equity $815.41 cash $815.41 open 0 closed 1 wins 0"
  ]
 }
